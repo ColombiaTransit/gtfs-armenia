@@ -24,8 +24,7 @@ if not (p/'osm.json').exists():
     if not endpoint.endswith('/interpreter'):
         endpoint += '/interpreter'
     headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'}
-    cid, secret = os.environ.get('CF_ACCESS_CLIENT_ID'), os.environ.get('CF_ACCESS_CLIENT_SECRET')
-    print('Private Overpass config: API_OVERPASS set; CF_ACCESS_CLIENT_ID present:',bool(cid),'; CF_ACCESS_CLIENT_SECRET present:',bool(secret))
+    print('Private Overpass config: API_OVERPASS set')
     # An HTML response can also be the Overpass web root, not necessarily
     # an authentication error. Probe only the same configured private host.
     parts=urllib.parse.urlsplit(endpoint)
@@ -33,8 +32,6 @@ if not (p/'osm.json').exists():
     if parts.path=='/interpreter':
         candidates.append(urllib.parse.urlunsplit(parts._replace(path='/api/interpreter')))
     print('Private Overpass endpoint path:',parts.path)
-    if cid and secret:
-        headers.update({'CF-Access-Client-Id':cid,'CF-Access-Client-Secret':secret})
     try:
         data=None
         for url in candidates:
