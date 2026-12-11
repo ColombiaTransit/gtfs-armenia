@@ -29,3 +29,7 @@ User confirmed BASA website API supplies route descriptions only, no additional 
 ## Future GTFS-Realtime (parked)
 
 BasaMaps vehicle endpoint https://logirastreo.com/moviles_buses_armenia.php is a candidate for GTFS-RT VehiclePositions. Before implementation verify usage/redistribution permission, timestamps/freshness, stable non-sensitive vehicle identifiers, route mapping (especially shared Expresa identifier), direction and shape matching. TripUpdates require reliable trip assignment and predictions; not established. No polling workflow or realtime implementation now.
+
+## Additional targeted review 2026-12-11
+
+2011 Ficha Básica Municipal, printed p.96, indexed table: the 80 ordinary / 55 holiday Calarcá dispatches follow COOBURQUIN's Circasia row, not BUSES ARMENIA's La Tebaida row. Do not assign those counts to BASA. Direct PDF page image was unavailable for verification; retain this as a text-extract reading, not definitive row-span validation. Source: https://observatorio.quindio.gov.co/images/fichas_basicas_municipales/Armenia_FBM_2011.pdf#page=96 . COOMOCAL's own current website identifies a separate 19-seat microbus service on Calarcá–Armenia terminal (https://coomocalcalarca.com/vehiculos/); not BASA. Rome2Rio's line 50 timetable cannot be identified as R24 or R25. No new verified BASA headway or dispatch window found. Independently audit both operator circuits, preserving their distinct shapes and reporting accepted routing coverage and candidate stop passages. Keep frequency and service-day fields unknown.
