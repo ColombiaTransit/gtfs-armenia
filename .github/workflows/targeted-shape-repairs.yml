@@ -1,0 +1,34 @@
+name: Repair selected Armenia shape segments
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/repair_long_segments.py
+      - tests/test_targeted_repairs.py
+      - .github/workflows/targeted-shape-repairs.yml
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Route selected long segments
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/repair_long_segments.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-targeted-shape-repairs
+          path: research-output/targeted-repairs/
+          if-no-files-found: warn
