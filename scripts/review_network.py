@@ -51,6 +51,15 @@ def stop_nodes(osm):
             nodes[e["id"]]=e
     return nodes
 
+def load_stop_inventory(data):
+    if (data/"osm.json").is_file():
+        return stop_nodes(json.loads((data/"osm.json").read_text())), {"source":"private_overpass"}
+    if (data/"stop-candidates.json").is_file():
+        d=json.loads((data/"stop-candidates.json").read_text())
+        if d["source"]!="previous_review_candidate_subset":raise ValueError("Unexpected stop snapshot provenance")
+        return {x["id"]:x for x in d["nodes"]},{k:v for k,v in d.items() if k!="nodes"}
+    return {},{"source":"unavailable"}
+
 def write(path,rows,fields):
     with path.open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
@@ -62,9 +71,8 @@ def audit(root=ROOT,out=None):
     catalog=json.loads((data/"routes.json").read_text())
     raw=defaultdict(list)
     for x in json.loads((data/"shapes.json").read_text()):raw[x["ruta"]].append(x)
-    osm_available=(data/"osm.json").is_file()
-    osm=json.loads((data/"osm.json").read_text()) if osm_available else {"elements":[]}
-    nodes=stop_nodes(osm)
+    nodes,stop_source=load_stop_inventory(data)
+    osm_available=stop_source["source"]!="unavailable"
     pts={k:Point(T.transform(x["lon"],x["lat"])) for k,x in nodes.items()}
     with (root/"research/basa-operating-parameters-2023.csv").open() as f:
         hist={r["route_id"]:r for r in csv.DictReader(f)}
@@ -115,7 +123,7 @@ def audit(root=ROOT,out=None):
     write(out/"stop-passages.csv",passrows,["route_id","osm_stop_id","name","pass_count","segment_index","distance_m","chainage_m","latitude","longitude","classification","verified"])
     write(out/"long-segments.csv",jumps,["route_id","segment_index","length_m","start_lon","start_lat","end_lon","end_lat"])
     (out/"network-review.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features},ensure_ascii=False))
-    result={"scope":"BASA only; proximity candidates, not verified boarding","route_count":len(summary),"active_catalog_routes":sum(r["source_status"]=="Activo" for r in summary),"osm_available":osm_available,"physical_osm_candidates":len(nodes) if osm_available else None,"geometry_review_counts":dict(Counter(r["geometry_review"] for r in summary)),"routes":summary}
+    result={"scope":"BASA only; proximity candidates, not verified boarding","route_count":len(summary),"active_catalog_routes":sum(r["source_status"]=="Activo" for r in summary),"osm_available":stop_source["source"]=="private_overpass","stop_source":stop_source,"physical_osm_candidates":len(nodes) if osm_available else None,"geometry_review_counts":dict(Counter(r["geometry_review"] for r in summary)),"routes":summary}
     (out/"network-qa.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print("NETWORK_QA",json.dumps(result,ensure_ascii=False))
     return result
