@@ -41,8 +41,15 @@ jobs:
       - name: Audit full route catalogue and stop passages
         if: always() && hashFiles('data/routes.json') != ''
         run: python scripts/review_network.py
+      - name: Build constrained R33 and R35 repair candidates
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/repair_long_segments.py
       - name: Generate research draft
-        run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates
+        run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates --repair-folder research-output/targeted-repairs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -69,6 +76,7 @@ jobs:
             gtfs-armenia-draft.report.json
             validation/
             research-output/network-qa/
+            research-output/targeted-repairs/
             data/osm.json
             data/stop-candidates.json
           if-no-files-found: warn
