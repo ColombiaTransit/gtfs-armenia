@@ -32,9 +32,10 @@ def roadmatch(w,typ,num):
     names=road_names(w)
     return bool(re.search(r"\b(?:"+typ+r")\s*"+str(num)+r"\b",names))
 def coords(w):return [[v["lon"],v["lat"]] for v in w.get("geometry",[]) if v]
-roads=overpass('[out:json][timeout:180];way["highway"](4.395,-75.79,4.55,-75.66);out body geom;')
+roads=overpass('[out:json][timeout:120];way["highway"](4.395,-75.79,4.55,-75.66);out body geom;')
+(OUT/"osm-roads.json").write_text(json.dumps(roads,ensure_ascii=False))
 roads=[w for w in roads if w.get("type")=="way" and len(coords(w))>1 and w.get("tags",{}).get("highway") not in {"footway","path","steps","pedestrian","cycleway","construction","proposed","track","bridleway"} and w.get("tags",{}).get("access") not in {"private","no"} and w.get("tags",{}).get("motor_vehicle")!="no"]
-pois=overpass('[out:json][timeout:90];(nwr["name"~"Portugalito|B.scula|Caimo|Jardines de Armenia|San Pedro|Tres Esquinas|Cejita|Caza.*Pesca|Tiro.*Pesca",i](4.395,-75.79,4.55,-75.66);node(703492500,703492570,4322327208);way(308547109,294432279););out center;')
+pois=overpass('[out:json][timeout:90];(nwr["name"~"Portugalito|B.scula|Caimo|Jardines de Armenia|San Pedro|Tres Esquinas|Cejita|Caza.*Pesca|Tiro.*Pesca",i](4.395,-75.79,4.55,-75.66);node(id:703492500,703492570,4322327208);way(id:308547109,294432279););out center;')
 (OUT/"osm-landmarks.json").write_text(json.dumps(pois,ensure_ascii=False,indent=2))
 report={"status":"UNVERIFIED_RESEARCH_ONLY","source":"BASA website itinerary; OSM road candidates; historical target 43 km","anchors":{},"warnings":[]}
 def store(key,p,source,**extra):
@@ -95,6 +96,8 @@ ret18=intersection("Calle26_Carrera18",26,18,[-75.678,4.532])
 sequence=[start,out16,out26,cejita,c19,tres,calle51,jardines,granada,caimo]+([bascula] if bascula else [])+[port]+([bascula] if bascula else [])+[caimo,granada,jardines,c8,club,ret50,ret18,end26,start]
 report["required_anchors_resolved"]=all(p is not None for p in sequence)
 report["ordered_points"]=sequence
+report["unresolved_required_anchors"]=[k for k,p in zip(["start","out16","out26","La_Cejita","Carrera19","Tres_Esquinas","Calle51","Jardines","Granada","El_Caimo"]+(["La_Bascula"] if bascula else [])+["Portugalito"]+(["La_Bascula_return"] if bascula else [])+["El_Caimo_return","Granada_return","Jardines_return","Carrera8","Club","Calle50_Carrera18","Calle26_Carrera18","Calle26_Carrera17","start_return"],sequence) if p is None]
+report["bascula_resolved"]=bascula is not None
 def save():
     (OUT/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print(json.dumps(report,ensure_ascii=False,indent=2))
@@ -103,12 +106,13 @@ if not report["required_anchors_resolved"]:
     print("Required urban or rural anchor unresolved; no complete shape generated.")
 else:
     points=[p for i,p in enumerate(sequence) if i==0 or dist(p,sequence[i-1])>1]
-    payload={"profile":"bus","points":points,"points_encoded":False,"instructions":False,"calc_points":True}
+    payload={"profile":"bus","points":points,"points_encoded":False,"instructions":False,"calc_points":True,"details":["street_name","road_class"]}
     result=request("GRAPHHOPPER_URL","route",json.dumps(payload).encode(),"application/json")
     path=result["paths"][0]
     line=path["points"]["coordinates"]
     if len(line)<3:raise SystemExit("GraphHopper returned no usable geometry")
     report.update(distance_km=round(path["distance"]/1000,3),historical_target_km=43,deviation_km=round(path["distance"]/1000-43,3),travel_minutes=round(path["time"]/60000,1))
+    report["road_details"]=path.get("details",{})
     report["warnings"].append("GraphHopper candidate: check snapped points, street directions, turnaround and La Bascula before acceptance. No timetable inferred.")
     geo={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"route":"R-PORTUGALITO","status":"UNVERIFIED_RESEARCH_ONLY"},"geometry":{"type":"LineString","coordinates":line}}]+[{"type":"Feature","properties":{"anchor":k,**{a:b for a,b in v.items() if a!="point_lon_lat"}},"geometry":{"type":"Point","coordinates":v["point_lon_lat"]}} for k,v in report["anchors"].items()]}
     (OUT/"candidate.geojson").write_text(json.dumps(geo,ensure_ascii=False))
