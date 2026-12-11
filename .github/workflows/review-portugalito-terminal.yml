@@ -1,0 +1,43 @@
+name: Review Portugalito terminal
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/review_portugalito_terminal.py
+      - .github/workflows/review-portugalito-terminal.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: portugalito-reconstruction
+          run-id: 48802080054
+          github-token: ${{ github.token }}
+          path: build/portugalito
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-research-draft
+          run-id: 48833694344
+          github-token: ${{ github.token }}
+          path: build/stop-inventory
+      - name: Review the specific rural junction and terminal
+        env:
+          API_OVERPASS: ${{ vars.API_OVERPASS }}
+        run: python scripts/review_portugalito_terminal.py --prior build/portugalito --stops build/stop-inventory/data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portugalito-terminal-review
+          path: research-output/portugalito-terminal/
+          if-no-files-found: warn
