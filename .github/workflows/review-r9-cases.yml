@@ -1,0 +1,46 @@
+name: Review 14 individual R9 cases
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/review_r9_cases.py
+      - .github/workflows/review-r9-cases.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-r9-local-review
+          run-id: 48782309868
+          github-token: ${{ github.token }}
+          path: build/r9-local
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-r9-carriageway-review
+          run-id: 48788768412
+          github-token: ${{ github.token }}
+          path: build/r9-prior
+      - name: Review each pinned case
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/review_r9_cases.py --local build/r9-local --prior build/r9-prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-r9-individual-review
+          path: research-output/r9-individual/
+          if-no-files-found: warn
