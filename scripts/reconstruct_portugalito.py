@@ -10,8 +10,10 @@ def request(base,suffix,payload,content_type):
     if not base.startswith("https://"): raise SystemExit("Private HTTPS endpoint is not configured")
     url=base if base.endswith("/"+suffix) else base+"/"+suffix
     h={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"application/json","Content-Type":content_type}
-    for key in ("CF_ACCESS_CLIENT_ID","CF_ACCESS_CLIENT_SECRET"):
-        if os.getenv(key):h[key.replace("_","-")]=os.environ[key]
+    # Overpass needs no Cloudflare Access credentials; preserve the separate GraphHopper configuration.
+    if suffix != "interpreter":
+        for key in ("CF_ACCESS_CLIENT_ID","CF_ACCESS_CLIENT_SECRET"):
+            if os.getenv(key):h[key.replace("_","-")]=os.environ[key]
     try:
         with urllib.request.urlopen(urllib.request.Request(url,data=payload,headers=h,method="POST"),timeout=240) as r:return json.load(r)
     except Exception as exc:raise SystemExit(f"Private {suffix} request failed: {type(exc).__name__} HTTP {getattr(exc,'code','n/a')}") from None
