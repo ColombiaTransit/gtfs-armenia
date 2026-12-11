@@ -3,7 +3,6 @@ import os
 from pathlib import Path
 import urllib.request
 import urllib.parse
-import urllib.error
 import requests
 
 p=Path(__file__).resolve().parent/'data'
@@ -21,21 +20,37 @@ if not (p/'osm.json').exists():
     if not endpoint: raise SystemExit('Missing organization variable API_OVERPASS; public fallback disabled')
     if not endpoint.startswith('https://'): raise SystemExit('API_OVERPASS must use HTTPS')
     endpoint=endpoint.rstrip('/')
+    # Same private endpoint convention as Yopal and San Gil.
     if not endpoint.endswith('/interpreter'):
         endpoint += '/interpreter'
-    headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json, text/plain, */*','Accept-Language':'es-CO,es;q=0.9,en;q=0.8','Content-Type':'application/x-www-form-urlencoded'}
+    headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'}
     cid, secret = os.environ.get('CF_ACCESS_CLIENT_ID'), os.environ.get('CF_ACCESS_CLIENT_SECRET')
-    print('Private Overpass authentication configured:', bool(cid and secret))
+    print('Private Overpass config: API_OVERPASS set; CF_ACCESS_CLIENT_ID present:',bool(cid),'; CF_ACCESS_CLIENT_SECRET present:',bool(secret))
+    # An HTML response can also be the Overpass web root, not necessarily
+    # an authentication error. Probe only the same configured private host.
+    parts=urllib.parse.urlsplit(endpoint)
+    candidates=[endpoint]
+    if parts.path=='/interpreter':
+        candidates.append(urllib.parse.urlunsplit(parts._replace(path='/api/interpreter')))
+    print('Private Overpass endpoint path:',parts.path)
     if cid and secret:
         headers.update({'CF-Access-Client-Id':cid,'CF-Access-Client-Secret':secret})
     try:
-        response=requests.post(endpoint,data={'data':query},headers=headers,timeout=(15,240),allow_redirects=False)
-        if response.status_code!=200:
-            raise SystemExit(f'Private Overpass HTTP {response.status_code}; redirects disabled')
-        try:
-            data=response.json()
-        except ValueError:
-            raise SystemExit('Private Overpass non-JSON response; content type: '+response.headers.get('Content-Type','unknown')) from None
+        data=None
+        for url in candidates:
+            response=requests.post(url,data={'data':query},headers=headers,timeout=(15,240),allow_redirects=False)
+            print('Private Overpass response:',urllib.parse.urlsplit(url).path,response.status_code,response.headers.get('Content-Type','unknown'))
+            if response.status_code in (401,403) or 300<=response.status_code<400:
+                raise SystemExit('Private Overpass authentication/access or redirect failure; no public fallback')
+            if response.status_code!=200:
+                if response.status_code==404:continue
+                raise SystemExit(f'Private Overpass HTTP {response.status_code}')
+            try:
+                data=response.json()
+                break
+            except ValueError:
+                continue
+        if data is None:raise SystemExit('Private Overpass returned no JSON from configured API path(s)')
     except requests.RequestException as exc:
         raise SystemExit(f'Private Overpass request failed ({type(exc).__name__})') from None
     if not isinstance(data,dict) or not data.get('elements') or data.get('remark'):
