@@ -57,4 +57,5 @@ jobs:
             gtfs-armenia-draft.report.json
             validation/
             research-output/network-qa/
+            data/osm.json
           if-no-files-found: warn
