@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import date,timedelta
 from shapely.geometry import Point,LineString
 from pyproj import Transformer
-from scripts.review_network import shape_coords, stop_passages, stop_nodes
+from scripts.review_network import shape_coords, stop_passages, load_stop_inventory
 P=Path(__file__).resolve().parent
 T=Transformer.from_crs(4326,32618,always_xy=True)
 OPS={'R1':(95,11),'R2':(120,10),'R3':(60,3),'R4':(115,14),'R5':(86,5),'R6':(92,5),'R7':(78,3),'R9':(96,8),'R18':(110,11),'R28':(100,10),'R31':(80,2),'R32':(100,5),'R35':(75,13),'R36':(95,12),'R37':(93,7)}
@@ -26,8 +26,8 @@ def hh(s):return f'{s//3600:02}:{s//60%60:02}:{s%60:02}'
 def build(out,start,end,first,last):
     catalog=load('routes.json'); raw=defaultdict(list)
     for x in load('shapes.json'):raw[x['ruta']].append(x)
-    osm=load('osm.json')['elements']; nodes={x['id']:x for x in osm if x['type']=='node'}
-    stops=stop_nodes({'elements':osm})
+    stops,stop_source=load_stop_inventory(P/'data')
+    if not stops:raise ValueError('No stop evidence available')
     tables=defaultdict(list); report=[]; used=set()
     def add(f,**kw):tables[f].append(kw)
     add('agency',agency_id='BASA',agency_name='Buses Armenia S.A.',agency_url='https://www.busesarmenia.com.co/',agency_timezone='America/Bogota',agency_lang='es')
@@ -113,7 +113,7 @@ def build(out,start,end,first,last):
         for name,rows in tables.items():
             if not rows:continue
             b=io.StringIO(); w=csv.DictWriter(b,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows);z.writestr(name+'.txt',b.getvalue())
-    result={'draft_only':True,'counts':{k:len(v) for k,v in tables.items()},'routes':report,'physical_osm_candidates':len(stops),'basic_checks':'passed'}
+    result={'draft_only':True,'stop_source':stop_source,'counts':{k:len(v) for k,v in tables.items()},'routes':report,'physical_osm_candidates':len(stops),'basic_checks':'passed'}
     out.with_suffix('.report.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=P/'gtfs-armenia-draft.zip');p.add_argument('--start',type=date.fromisoformat,required=True);p.add_argument('--end',type=date.fromisoformat,required=True);p.add_argument('--first',default='05:00:00');p.add_argument('--last',default='22:00:00');p.add_argument('--allow-estimates',action='store_true');a=p.parse_args()
