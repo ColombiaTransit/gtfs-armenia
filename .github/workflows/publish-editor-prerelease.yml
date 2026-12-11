@@ -1,0 +1,80 @@
+name: Publish Armenia editor prerelease
+on:
+  push:
+    branches:
+      - publish-armenia-v0.1.0-alpha.1
+    paths:
+      - .github/workflows/publish-editor-prerelease.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-research-draft
+          run-id: 48860077927
+          github-token: ${{ github.token }}
+          path: build
+      - name: Verify and package approved preview
+        run: |
+          set -euo pipefail
+          mkdir release
+          python - <<'PY'
+          import json, pathlib, shutil, zipfile, csv, io, hashlib
+          p=pathlib.Path('build')
+          dest=pathlib.Path('release')
+          def one(name):
+              matches=list(p.rglob(name))
+              assert len(matches)==1, (name,matches)
+              return matches[0]
+          report=one('gtfs-armenia-draft.report.json')
+          feed=one('gtfs-armenia-draft.zip')
+          validation=p/'validation'/'report.json'
+          r=json.loads(report.read_text())
+          v=json.loads(validation.read_text())
+          assert r['draft_only'] is True and r['counts']['routes']==20
+          assert not any(n['totalNotices'] for n in v['notices'] if n['severity']=='ERROR')
+          with zipfile.ZipFile(feed) as z:
+              routes=list(csv.DictReader(io.StringIO(z.read('routes.txt').decode())))
+              ids={x['route_id'] for x in routes}
+              assert len(ids)==20 and {'R24','R25'}<=ids and 'R-PORTUGALITO' not in ids
+              freq=list(csv.DictReader(io.StringIO(z.read('frequencies.txt').decode())))
+              assert any(x['trip_id']=='R24_draft' and x['headway_secs']=='720' for x in freq)
+              assert any(x['trip_id']=='R25_draft' and x['headway_secs']=='1200' for x in freq)
+              print('CALENDAR',z.read('calendar.txt').decode())
+          shutil.copyfile(feed,dest/'gtfs-armenia-editor-preview.zip')
+          shutil.copyfile(report,dest/'editor-preview-report.json')
+          shutil.copyfile(validation,dest/'validator-report.json')
+          # Retain geometry/stop evidence in a separate research archive.
+          with zipfile.ZipFile(dest/'armenia-editor-review.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for f in sorted((p/'research-output').rglob('*')):
+                  if f.is_file():z.write(f,f.relative_to(p))
+              for name in ('routes.json','routes.provenance.json','osm.json','stop-candidates.json'):
+                  f=p/'data'/name
+                  if f.is_file():z.write(f,f.relative_to(p))
+          (dest/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name+'\n' for f in sorted(dest.iterdir())))
+          print((dest/'SHA256SUMS.txt').read_text())
+          PY
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'EOF'
+          First research/editor preview of the BASA bus network in Armenia, Quindío, Colombia.
+
+          - 20 of 21 routes, including R24 and R25; Portugalito excluded (terminal and departures unresolved).
+          - Based on successful build [48860077927](https://github.com/ColombiaTransit/gtfs-armenia/actions/runs/48860077927), 30 unit tests, canonical GTFS validator: zero errors, one mixed-case warning.
+          - Weekday-only draft calendar, excluding Colombian public holidays; see calendar.txt.
+          - Headways, operating windows, commercial running times and stop assignments are partly estimates. R24 and R25 use approved draft scenarios of 12 and 20 minutes respectively, 05:30–21:00 dispatch window. Candidate stops are not verified boarding locations; this build used a recovered earlier OSM candidate subset when live retrieval failed.
+          - R25 terminal detour and source-matching turnaround remain unverified operating hypotheses. Complete GraphHopper timing unavailable for R25. R9 detour current validity unverified.
+          - Intended for GTFS editing and research only, not production journey planning or a claim of current verified service.
+          - The separate review archive, generator report, validator report and SHA-256 manifest preserve the build evidence.
+          EOF
+          gh release create v0.1.0-alpha.1 release/* --target 947449e717f18ae71b050fefaecd4a085ca45a19 --prerelease --title "Armenia GTFS editor preview v0.1.0-alpha.1" --notes-file notes.md
+          gh release view v0.1.0-alpha.1 --json url,isPrerelease,assets
