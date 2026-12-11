@@ -1,6 +1,7 @@
 """Research-only Portugalito reconstruction. Never writes production GTFS."""
 import json, os, re, math, unicodedata, urllib.request, urllib.parse
 from pathlib import Path
+from private_overpass import query_overpass
 OUT=Path("research-output/portugalito")
 OUT.mkdir(parents=True,exist_ok=True)
 def norm(s):
@@ -18,9 +19,7 @@ def request(base,suffix,payload,content_type):
         with urllib.request.urlopen(urllib.request.Request(url,data=payload,headers=h,method="POST"),timeout=240) as r:return json.load(r)
     except Exception as exc:raise SystemExit(f"Private {suffix} request failed: {type(exc).__name__} HTTP {getattr(exc,'code','n/a')}") from None
 def overpass(q):
-    p=request("API_OVERPASS","interpreter",urllib.parse.urlencode({"data":q}).encode(),"application/x-www-form-urlencoded")
-    if p.get("remark") or not p.get("elements"):raise SystemExit("Overpass incomplete or empty")
-    return p["elements"]
+    return query_overpass(q)["elements"]
 def dist(a,b):return math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*110600)
 def project(p,a,b):
     dx,dy=b[0]-a[0],b[1]-a[1]
