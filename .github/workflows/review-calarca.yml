@@ -1,0 +1,50 @@
+name: Review Portugalito and Calarca residuals
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/compare_portugalito_terminals.py
+      - scripts/review_calarca_routes.py
+      - .github/workflows/review-calarca.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: portugalito-terminal-review
+          run-id: 48834360288
+          github-token: ${{ github.token }}
+          path: build/portugalito
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-research-draft
+          run-id: 48833694344
+          github-token: ${{ github.token }}
+          path: build/stops
+      - run: python scripts/compare_portugalito_terminals.py --prior build/portugalito --out research-output/portugalito-scenarios/report.json
+      - name: Review both Calarca circuits
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/review_calarca_routes.py --stops build/stops/data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-remaining-routes-review
+          path: |
+            research-output/portugalito-scenarios/
+            research-output/calarca-review/
+          if-no-files-found: warn
