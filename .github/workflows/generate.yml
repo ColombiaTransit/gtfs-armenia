@@ -8,6 +8,7 @@ on:
       - '.github/workflows/generate.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -21,11 +22,22 @@ jobs:
       - name: Offline tests
         run: python -m unittest discover -s tests -v
       - name: Fetch source data
+        id: fetch
+        continue-on-error: true
         env:
           API_OVERPASS: ${{ vars.API_OVERPASS }}
         run: |
           if [ -n "$API_OVERPASS" ]; then echo "::add-mask::$API_OVERPASS"; fi
           python fetch_data.py
+      - name: Recover prior editor candidate subset if live Overpass fails
+        if: steps.fetch.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s data/routes.json
+          gh run download 48767149815 --repo ColombiaTransit/gtfs-armenia --name armenia-research-draft --dir build/prior
+          python scripts/recover_stop_candidates.py "$(find build/prior -name stop-passages.csv -type f)"
       - name: Audit full route catalogue and stop passages
         if: always() && hashFiles('data/routes.json') != ''
         run: python scripts/review_network.py
@@ -58,4 +70,5 @@ jobs:
             validation/
             research-output/network-qa/
             data/osm.json
+            data/stop-candidates.json
           if-no-files-found: warn
