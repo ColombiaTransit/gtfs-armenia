@@ -1,0 +1,52 @@
+name: Final R25 terminal junctions
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/finalize_r25_terminal.py
+      - .github/workflows/finalize-r25-terminal.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-calarca-final-review
+          run-id: 48855991758
+          github-token: ${{ github.token }}
+          path: build/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-calarca-orientation-review
+          run-id: 48855267279
+          github-token: ${{ github.token }}
+          path: build/orientation
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-research-draft
+          run-id: 48833694344
+          github-token: ${{ github.token }}
+          path: build/stops
+      - name: Review verified terminal junctions
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/finalize_r25_terminal.py --prior build/prior --orientation build/orientation --stops build/stops/data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-calarca-terminal-review
+          path: research-output/calarca-terminal/
+          if-no-files-found: warn
