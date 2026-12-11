@@ -5,6 +5,8 @@ on:
     paths:
       - '**.py'
       - requirements.txt
+      - data/routes.json
+      - data/routes.provenance.json
       - '.github/workflows/generate.yml'
 permissions:
   contents: read
@@ -97,6 +99,8 @@ jobs:
             research-output/network-qa/
             research-output/targeted-repairs/
             research-output/r9-editor/
+            data/routes.json
+            data/routes.provenance.json
             data/osm.json
             data/stop-candidates.json
           if-no-files-found: warn
