@@ -23,6 +23,9 @@ if not (p/'osm.json').exists():
     if not endpoint.endswith('/interpreter'):
         endpoint += '/interpreter'
     headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json, text/plain, */*','Accept-Language':'es-CO,es;q=0.9,en;q=0.8','Content-Type':'application/x-www-form-urlencoded'}
+    cid, secret = os.environ.get('CF_ACCESS_CLIENT_ID'), os.environ.get('CF_ACCESS_CLIENT_SECRET')
+    if cid and secret:
+        headers.update({'CF-Access-Client-Id':cid,'CF-Access-Client-Secret':secret})
     try:
         request=urllib.request.Request(endpoint,data=urllib.parse.urlencode({'data':query}).encode(),headers=headers,method='POST')
         with urllib.request.urlopen(request,timeout=240) as response:
