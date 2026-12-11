@@ -111,7 +111,8 @@ def build(out,start,end,first,last,repair_folder=None,r9_folder=None,calarca_fol
             info['geometry_note']='Reconstructed R9 including published August 2026 detour; current validity unverified'
         if include_calarca:
             coords=calarca_shapes[rid]
-            info['geometry_note']='Accepted reconstructed editor shape; R25 terminal detour if applicable is a routing hypothesis, not verified operation'
+            info['geometry_note']='Accepted reconstructed editor shape; R25 terminal detour and source-supported turn are routing hypotheses, not verified operation'
+            info['source_supported_reversals']=calarca_reports[rid]['final'].get('source_supported_reversals',[])
         if len(coords)<2:
             info['reason']='Insufficient distinct shape coordinates';continue
         if rid=='R28':info['geometry_note']='Second ID block retained; not a verified revision.'
