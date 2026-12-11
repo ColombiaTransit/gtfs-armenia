@@ -14,6 +14,7 @@ from finalize_r9_residuals import assemble
 from repair_r9_carriageway import seam,route_request
 from review_r9_cases import validate,bearing,cut_anchor,compare
 from shapely.ops import substring
+from private_overpass import query_overpass
 from validate_r9_editor import timing
 
 # These nodes belong to the named intersecting OSM ways in the pinned
@@ -36,26 +37,43 @@ def junction_points(elements):
 def terminal(session,url,profile,ref,base,index,elements):
     vias=junction_points(elements);end=ref.length;right=ll(ref.interpolate(end))
     attempts=[]
-    for start in (27277.10,27220.,27140.,27096.45):
+    w=next(w for w in elements if w["type"]=="way" and w["id"]==1319134503)
+    direct_line=route_line([[p["lon"],p["lat"]] for p in w["geometry"]])
+    middle=ll(direct_line.interpolate(direct_line.length*.5))
+    # Preserve upstream accepted geometry with ordered context anchors.
+    # A wider window retains the original 15% length-ratio criterion.
+    def anchor(d):
+        return next(cut_anchor(ref,cs,d) for a,b,cs in base if a<=d<=b)
+    for start in (27277.10,27220.,27140.,27096.45,26200.,26050.,25800.):
         try:
             if start==27277.10:
                 left=next(cs[-1] for a,b,cs in base if abs(b-start)<.02)
-            else:
-                left=next(cut_anchor(ref,cs,start) for a,b,cs in base if a<=start<=b)
+            else:left=anchor(start)
+            context=[anchor(d) for d in range(math.ceil((start+40)/100)*100,27200,100)]
         except (ValueError,StopIteration):continue
         part=substring(ref,start,end)
-        # Match both the named junctions and the archived travel order.
-        for mode,heads in (("plain",None),("directed",[bearing(part,0)]+[bearing(ref,ref.project(Point(xy(v)))) for v in vias]+[bearing(part,part.length)])):
-            cs,r=route_request(session,url,profile,[left,*vias,right],heads)
-            qa={"accepted":False,**r}
-            if cs:
-                qa,g=validate(part,cs,left,right,index,50,r["seconds"])
-                offsets=[g.distance(Point(xy(v))) for v in vias]
-                pos=[g.project(Point(xy(v))) for v in vias]
-                qa.update(via_offsets_m=[round(d,2) for d in offsets],street_details=r.get("details",{}))
-                qa["accepted"]=qa["accepted"] and max(offsets)<=5 and pos[0]<pos[1] and qa["left_seam_m"]<=1 and qa["right_seam_m"]<=5
-            attempts.append({"window":[start,end],"mode":mode,**qa})
-            if qa["accepted"]:return (start,end,cs),{"status":"editor_candidate","qa":qa,"attempts":attempts,"junctions":vias}
+        for variant,tail,limit in (("direct_Carrera23",vias+[middle],50),("detour",vias,80)):
+            good=[]
+            points=[left,*context,*tail,right]
+            for mode,heads in (("plain",None),("directed",[bearing(part,0)]+[bearing(ref,ref.project(Point(xy(v)))) for v in points[1:-1]]+[bearing(part,part.length)])):
+                cs,r=route_request(session,url,profile,points,heads)
+                qa={"accepted":False,**r}
+                if cs:
+                    qa,g=validate(part,cs,left,right,index,limit,r["seconds"])
+                    offsets=[g.distance(Point(xy(v))) for v in points[1:-1]]
+                    pos=[g.project(Point(xy(v))) for v in points[1:-1]]
+                    qa.update(via_offsets_m=[round(d,2) for d in offsets],street_details=r.get("details",{}))
+                    qa["accepted"]=qa["accepted"] and max(offsets,default=0)<=5 and all(x<y for x,y in zip(pos,pos[1:])) and qa["left_seam_m"]<=1 and qa["right_seam_m"]<=5
+                    streets={x[2] for x in r.get("details",{}).get("street_name",[])}
+                    if variant=="detour":
+                        qa["accepted"]=qa["accepted"] and qa["aligned_pct"]>=90 and "Carrera 22" in streets and "Calle 35" in streets
+                    else:
+                        qa["accepted"]=qa["accepted"] and "Carrera 23" in streets
+                    if qa["accepted"]:good.append((cs,qa,g))
+                attempts.append({"window":[start,end],"variant":variant,"mode":mode,**qa})
+            if len(good)==2 and compare(good[0][2],good[1][2])<=10:
+                cs,qa,g=good[0]
+                return (start,end,cs),{"status":"editor_candidate","variant":variant,"qa":qa,"attempts":attempts,"junctions":vias,"note":"A detour is a router-supported editor hypothesis, not a confirmed current BASA itinerary."}
     return None,{"status":"unresolved","attempts":attempts,"junctions":vias}
 
 def main():
@@ -74,6 +92,13 @@ def main():
     url=route_url(os.environ["GRAPHHOPPER_URL"]);profile=os.getenv("GRAPHHOPPER_PROFILE","bus")
     out=ROOT/"research-output/calarca-terminal";out.mkdir(parents=True,exist_ok=True)
     results=[];geo=[]
+    # Restriction relations are diagnostic, not permission to override routing.
+    try:
+        q='[out:json][timeout:60];way(id:1319134503)->.w;node(id:3003932733)->.n;(rel(bw.w)["type"="restriction"];rel(bn.n)["type"="restriction"];.w;);out body;'
+        data=query_overpass(q)
+        (out/"turn-restrictions.json").write_text(json.dumps(data))
+    except RuntimeError as e:
+        (out/"turn-restrictions.json").write_text(json.dumps({"status":"unavailable","reason":str(e)}))
     for old in prior["routes"]:
         rid=old["route_id"]
         if rid=="R24":
