@@ -1,0 +1,128 @@
+[
+  {
+    "ruta": "R1",
+    "polyPasa": "1",
+    "estado": "Activo",
+    "colorPoly": "#FF0000"
+  },
+  {
+    "ruta": "R2",
+    "polyPasa": "2",
+    "estado": "Activo",
+    "colorPoly": "#2D51E3"
+  },
+  {
+    "ruta": "R3",
+    "polyPasa": "3",
+    "estado": "Activo",
+    "colorPoly": "#75E32D"
+  },
+  {
+    "ruta": "R4",
+    "polyPasa": "4",
+    "estado": "Activo",
+    "colorPoly": "#041861"
+  },
+  {
+    "ruta": "R5",
+    "polyPasa": "5",
+    "estado": "Activo",
+    "colorPoly": "#13C6F6"
+  },
+  {
+    "ruta": "R6",
+    "polyPasa": "6",
+    "estado": "Activo",
+    "colorPoly": "#f6137d"
+  },
+  {
+    "ruta": "R7",
+    "polyPasa": "7",
+    "estado": "Activo",
+    "colorPoly": "#f68c13"
+  },
+  {
+    "ruta": "R9",
+    "polyPasa": "9",
+    "estado": "Activo",
+    "colorPoly": "#f0e10f"
+  },
+  {
+    "ruta": "R18",
+    "polyPasa": "18",
+    "estado": "Activo",
+    "colorPoly": "#804000"
+  },
+  {
+    "ruta": "R24",
+    "polyPasa": "24",
+    "estado": "Activo",
+    "colorPoly": "#7c7b7a"
+  },
+  {
+    "ruta": "R25",
+    "polyPasa": "25",
+    "estado": "Activo",
+    "colorPoly": "#7FFFD4"
+  },
+  {
+    "ruta": "R28",
+    "polyPasa": "28",
+    "estado": "Activo",
+    "colorPoly": "#228B22"
+  },
+  {
+    "ruta": "R31",
+    "polyPasa": "31",
+    "estado": "Activo",
+    "colorPoly": "#FA8072"
+  },
+  {
+    "ruta": "R32",
+    "polyPasa": "32",
+    "estado": "Activo",
+    "colorPoly": "#4a235a"
+  },
+  {
+    "ruta": "R33",
+    "polyPasa": "33",
+    "estado": "Activo",
+    "colorPoly": "#8B0000"
+  },
+  {
+    "ruta": "R35",
+    "polyPasa": "35",
+    "estado": "Activo",
+    "colorPoly": "#b7950b"
+  },
+  {
+    "ruta": "R36",
+    "polyPasa": "36",
+    "estado": "Activo",
+    "colorPoly": "#DEB887"
+  },
+  {
+    "ruta": "R37",
+    "polyPasa": "37",
+    "estado": "Activo",
+    "colorPoly": "#6495ED"
+  },
+  {
+    "ruta": "R-EXPRESA",
+    "polyPasa": "Expresa",
+    "estado": "Activo",
+    "colorPoly": "#D87093"
+  },
+  {
+    "ruta": "R-EXP-GIB",
+    "polyPasa": "Expresa Gib",
+    "estado": "Activo",
+    "colorPoly": "#D87093"
+  },
+  {
+    "ruta": "R-PORTUGALITO",
+    "polyPasa": "PORTUGALITO",
+    "estado": "Activo",
+    "colorPoly": "#40E0D0"
+  }
+]
