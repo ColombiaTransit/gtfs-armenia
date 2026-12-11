@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import urllib.request
 import urllib.parse
-import urllib.error
+from scripts.private_overpass import query_overpass
 
 p=Path(__file__).resolve().parent/'data'
 p.mkdir(exist_ok=True)
@@ -16,22 +16,6 @@ for name,url in sources.items():
     if not data: raise ValueError(name+' empty')
     (p/name).write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
 if not (p/'osm.json').exists():
-    endpoint=os.environ.get('API_OVERPASS','').strip()
-    if not endpoint: raise SystemExit('Missing organization variable API_OVERPASS; public fallback disabled')
-    if not endpoint.startswith('https://'): raise SystemExit('API_OVERPASS must use HTTPS')
-    endpoint=endpoint.rstrip('/')
-    if not endpoint.endswith('/interpreter'):
-        endpoint += '/interpreter'
-    headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json, text/plain, */*','Accept-Language':'es-CO,es;q=0.9,en;q=0.8','Content-Type':'application/x-www-form-urlencoded'}
-    try:
-        request=urllib.request.Request(endpoint,data=urllib.parse.urlencode({'data':query}).encode(),headers=headers,method='POST')
-        with urllib.request.urlopen(request,timeout=240) as response:
-            data=json.load(response)
-    except urllib.error.HTTPError as exc:
-        raise SystemExit(f'Private Overpass returned HTTP {exc.code}') from None
-    except Exception as exc:
-        raise SystemExit(f'Private Overpass request failed ({type(exc).__name__})') from None
-    if not isinstance(data,dict) or not data.get('elements') or data.get('remark'):
-        raise SystemExit('Private Overpass returned empty or incomplete data')
+    data=query_overpass(query)
     (p/'osm.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
     print(f'Private Overpass: {len(data["elements"])} elements fetched')

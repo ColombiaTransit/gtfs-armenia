@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import date,timedelta
 from shapely.geometry import Point,LineString
 from pyproj import Transformer
+from scripts.review_network import shape_coords, stop_passages, load_stop_inventory
 P=Path(__file__).resolve().parent
 T=Transformer.from_crs(4326,32618,always_xy=True)
 OPS={'R1':(95,11),'R2':(120,10),'R3':(60,3),'R4':(115,14),'R5':(86,5),'R6':(92,5),'R7':(78,3),'R9':(96,8),'R18':(110,11),'R28':(100,10),'R31':(80,2),'R32':(100,5),'R35':(75,13),'R36':(95,12),'R37':(93,7)}
@@ -25,12 +26,8 @@ def hh(s):return f'{s//3600:02}:{s//60%60:02}:{s%60:02}'
 def build(out,start,end,first,last):
     catalog=load('routes.json'); raw=defaultdict(list)
     for x in load('shapes.json'):raw[x['ruta']].append(x)
-    osm=load('osm.json')['elements']; nodes={x['id']:x for x in osm if x['type']=='node'}
-    stops={}
-    for k,x in nodes.items():
-        t=x.get('tags',{}); name=t.get('name','')
-        if (t.get('highway')=='bus_stop' or (t.get('public_transport')=='platform' and t.get('bus')=='yes')) and 'jeep' not in name.lower():
-            stops[k]=x
+    stops,stop_source=load_stop_inventory(P/'data')
+    if not stops:raise ValueError('No stop evidence available')
     tables=defaultdict(list); report=[]; used=set()
     def add(f,**kw):tables[f].append(kw)
     add('agency',agency_id='BASA',agency_name='Buses Armenia S.A.',agency_url='https://www.busesarmenia.com.co/',agency_timezone='America/Bogota',agency_lang='es')
@@ -43,25 +40,33 @@ def build(out,start,end,first,last):
         rid=r['ruta']; sid=r['polyPasa']; info={'route':rid,'source_shape':sid,'status':'held','reason':HOLD.get(rid,'')}
         report.append(info)
         if r['estado']!='Activo' or rid in HOLD or (rid not in OPS and rid not in EXPRESA) or len(raw[sid])<2:continue
-        a=raw[sid]
-        if rid=='R28':
-            cuts=[i for i in range(1,len(a)) if int(a[i]['id'])-int(a[i-1]['id'])!=1]
-            assert cuts==[328],cuts
-            a=a[328:]; info['geometry_note']='Second ID block 7353–7680 retained; first block excluded; not a verified newer revision.'
-        coords=[]
-        for x in reversed(a):
-            v=(float(x['cy']),float(x['cx']))
-            if not coords or v!=coords[-1]:coords.append(v)
+        try:
+            coords=shape_coords(raw[sid],rid)
+        except (ValueError,TypeError,KeyError) as e:
+            info['reason']=str(e);continue
+        if len(coords)<2:
+            info['reason']='Insufficient distinct shape coordinates';continue
+        if rid=='R28':info['geometry_note']='Second ID block retained; not a verified revision.'
         xy=[T.transform(*v) for v in coords]; line=LineString(xy)
-        matches=[]
+        largest_segment=max(math.dist(a,b) for a,b in zip(xy,xy[1:]))
+        info['largest_segment_m']=round(largest_segment,1)
+        if largest_segment>1000:
+            info['reason']='Unresolved source segment > 1000 m';continue
+        matches=[]; ambiguous=0
         for k,x in stops.items():
             pt=Point(T.transform(x['lon'],x['lat'])); dist=line.distance(pt)
             if dist<=30:
-                along=line.project(pt)
+                passages=stop_passages(xy,pt)
+                if len(passages)!=1:
+                    ambiguous+=1;continue
+                _,dist,along=passages[0]
                 matches.append((along,k,dist))
-        matches.sort(); info.update(length_km=round(line.length/1000,2),candidate_stops=len(matches),shape_points=len(coords))
+        matches.sort(); info.update(length_km=round(line.length/1000,2),candidate_stops=len(matches),ambiguous_stops_excluded=ambiguous,shape_points=len(coords))
         if len(matches)<2:info['reason']='Fewer than 2 candidate stops';continue
         route_first,route_last=first,last
+        if rid=='R3':
+            route_first=max(first,'06:00:00');route_last=min(last,'22:00:00')
+            info['window_source']='Historical 2012 register; not current verification'
         if rid in EXPRESA:
             cycle=EXPRESA_CYCLE; headway=EXPRESA_HEADWAY
             # Approximate 12.5-hour window from 23 combined programmed departures;
@@ -75,6 +80,12 @@ def build(out,start,end,first,last):
             info.update(headway_source='2023 mobility plan: 98 min / 3 vehicles, 33 min combined rounded up; user-approved equal split; not observed',window_source='Draft only: general assumed opening time, approximate 12.5 h duration from 23 combined programmed departures; 33 min offset for second variant, not verified',cycle_source='Historical combined Expresa cycle; assumed for both variants')
         else:
             cycle,buses=OPS[rid]; headway=math.ceil(cycle/buses)*60
+        # Frequency start/end in GTFS refer to departure at the first modeled
+        # stop, not the source geometry origin. Preserve estimated dispatch
+        # timing by shifting both bounds with the same offset.
+        dispatch_offset=round(matches[0][0]/line.length*cycle*60)
+        info['dispatch_offset_seconds']=dispatch_offset
+        route_first,route_last=hh(seconds(route_first)+dispatch_offset),hh(seconds(route_last)+dispatch_offset)
         add('routes',route_id=rid,agency_id='BASA',route_short_name=rid,route_long_name='',route_type=3,route_color=r['colorPoly'].lstrip('#').upper())
         trip=rid+'_draft'; add('trips',route_id=rid,service_id='draft_weekday',trip_id=trip,shape_id=rid)
         add('frequencies',trip_id=trip,start_time=route_first,end_time=route_last,headway_secs=headway,exact_times=0)
@@ -92,7 +103,7 @@ def build(out,start,end,first,last):
         if name == 'PARQUE LA CONSTITUCIÓN': name = 'Parque La Constitución'
         add('stops',stop_id=f'osm_{k}',stop_name=name,stop_lat=x['lat'],stop_lon=x['lon'])
     add('feed_info',feed_publisher_name='ColombiaTransit research draft',feed_publisher_url='https://github.com/ColombiaTransit',feed_lang='es',feed_start_date=start.strftime('%Y%m%d'),feed_end_date=end.strftime('%Y%m%d'),feed_version='draft-0.1',feed_contact_url='https://github.com/ColombiaTransit/gtfs-armenia/issues')
-    assert tables['trips'] and tables['stops']
+    assert tables['trips'] and tables['stops'], 'No eligible draft routes'
     routeids={x['route_id'] for x in tables['routes']}; tripids={x['trip_id'] for x in tables['trips']}; stopids={x['stop_id'] for x in tables['stops']}
     assert all(x['route_id'] in routeids for x in tables['trips'])
     assert all(x['trip_id'] in tripids and x['stop_id'] in stopids for x in tables['stop_times'])
@@ -102,7 +113,7 @@ def build(out,start,end,first,last):
         for name,rows in tables.items():
             if not rows:continue
             b=io.StringIO(); w=csv.DictWriter(b,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows);z.writestr(name+'.txt',b.getvalue())
-    result={'draft_only':True,'counts':{k:len(v) for k,v in tables.items()},'routes':report,'physical_osm_candidates':len(stops),'basic_checks':'passed'}
+    result={'draft_only':True,'stop_source':stop_source,'counts':{k:len(v) for k,v in tables.items()},'routes':report,'physical_osm_candidates':len(stops),'basic_checks':'passed'}
     out.with_suffix('.report.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=P/'gtfs-armenia-draft.zip');p.add_argument('--start',type=date.fromisoformat,required=True);p.add_argument('--end',type=date.fromisoformat,required=True);p.add_argument('--first',default='05:00:00');p.add_argument('--last',default='22:00:00');p.add_argument('--allow-estimates',action='store_true');a=p.parse_args()
