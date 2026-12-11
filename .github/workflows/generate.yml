@@ -18,12 +18,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - name: Offline tests
+        run: python -m unittest discover -s tests -v
       - name: Fetch source data
         env:
           API_OVERPASS: ${{ vars.API_OVERPASS }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           if [ -n "$API_OVERPASS" ]; then echo "::add-mask::$API_OVERPASS"; fi
           python fetch_data.py
+      - name: Audit full route catalogue and stop passages
+        run: python scripts/review_network.py
       - name: Generate research draft
         run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates
       - uses: actions/setup-java@v4
@@ -32,18 +38,17 @@ jobs:
           java-version: '21'
       - name: Download canonical validator
         run: |
-          curl --fail --silent --show-error --location https://api.github.com/repos/MobilityData/gtfs-validator/releases/latest -o validator-release.json
-          python - <<'PY'
-          import json, urllib.request
-          release=json.load(open('validator-release.json'))
-          assets=[a for a in release['assets'] if a['name'].endswith('.jar') and 'cli' in a['name'].lower()]
-          if not assets:
-              assets=[a for a in release['assets'] if a['name'].startswith('gtfs-validator') and a['name'].endswith('.jar') and not any(x in a['name'] for x in ('sources','javadoc','gui'))]
-          assert len(assets)==1, [a['name'] for a in assets]
-          urllib.request.urlretrieve(assets[0]['browser_download_url'],'validator.jar')
-          PY
+          curl --fail --location --retry 3 -o validator.jar https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar
+          echo "19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2  validator.jar" | sha256sum -c -
       - name: Validate draft
-        run: java -jar validator.jar -i gtfs-armenia-draft.zip -o validation
+        run: |
+          java -jar validator.jar -i gtfs-armenia-draft.zip -o validation -c co
+          python - <<'PY'
+          import json
+          r=json.load(open('validation/report.json'))
+          for n in r['notices']:print(n['severity'],n['code'],n['totalNotices'])
+          assert not any(n['totalNotices'] for n in r['notices'] if n['severity']=='ERROR')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -52,4 +57,5 @@ jobs:
             gtfs-armenia-draft.zip
             gtfs-armenia-draft.report.json
             validation/
+            research-output/network-qa/
           if-no-files-found: warn
