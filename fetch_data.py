@@ -4,6 +4,7 @@ from pathlib import Path
 import urllib.request
 import urllib.parse
 import urllib.error
+import requests
 
 p=Path(__file__).resolve().parent/'data'
 p.mkdir(exist_ok=True)
@@ -27,12 +28,14 @@ if not (p/'osm.json').exists():
     if cid and secret:
         headers.update({'CF-Access-Client-Id':cid,'CF-Access-Client-Secret':secret})
     try:
-        request=urllib.request.Request(endpoint,data=urllib.parse.urlencode({'data':query}).encode(),headers=headers,method='POST')
-        with urllib.request.urlopen(request,timeout=240) as response:
-            data=json.load(response)
-    except urllib.error.HTTPError as exc:
-        raise SystemExit(f'Private Overpass returned HTTP {exc.code}') from None
-    except Exception as exc:
+        response=requests.post(endpoint,data={'data':query},headers=headers,timeout=(15,240),allow_redirects=False)
+        if response.status_code!=200:
+            raise SystemExit(f'Private Overpass HTTP {response.status_code}; redirects disabled')
+        try:
+            data=response.json()
+        except ValueError:
+            raise SystemExit('Private Overpass non-JSON response; content type: '+response.headers.get('Content-Type','unknown')) from None
+    except requests.RequestException as exc:
         raise SystemExit(f'Private Overpass request failed ({type(exc).__name__})') from None
     if not isinstance(data,dict) or not data.get('elements') or data.get('remark'):
         raise SystemExit('Private Overpass returned empty or incomplete data')
