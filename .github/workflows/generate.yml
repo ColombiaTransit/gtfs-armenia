@@ -69,8 +69,28 @@ jobs:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: python scripts/validate_r9_editor.py --final build/r9-final --local build/r9-local
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-calarca-final-review
+          run-id: 48855991758
+          github-token: ${{ github.token }}
+          path: build/calarca-final
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-calarca-orientation-review
+          run-id: 48855267279
+          github-token: ${{ github.token }}
+          path: build/calarca-orientation
+      - name: Validate Calarca terminal alternative
+        env:
+          API_OVERPASS: ${{ vars.API_OVERPASS }}
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/finalize_r25_terminal.py --prior build/calarca-final --orientation build/calarca-orientation --stops data
       - name: Generate research draft
-        run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates --repair-folder research-output/targeted-repairs --r9-folder research-output/r9-editor
+        run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates --repair-folder research-output/targeted-repairs --r9-folder research-output/r9-editor --calarca-folder research-output/calarca-terminal
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -99,6 +119,7 @@ jobs:
             research-output/network-qa/
             research-output/targeted-repairs/
             research-output/r9-editor/
+            research-output/calarca-terminal/
             data/routes.json
             data/routes.provenance.json
             data/osm.json
