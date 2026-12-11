@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import urllib.request
 import urllib.parse
-import requests
+from scripts.private_overpass import query_overpass
 
 p=Path(__file__).resolve().parent/'data'
 p.mkdir(exist_ok=True)
@@ -16,41 +16,6 @@ for name,url in sources.items():
     if not data: raise ValueError(name+' empty')
     (p/name).write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
 if not (p/'osm.json').exists():
-    endpoint=os.environ.get('API_OVERPASS','').strip()
-    if not endpoint: raise SystemExit('Missing organization variable API_OVERPASS; public fallback disabled')
-    if not endpoint.startswith('https://'): raise SystemExit('API_OVERPASS must use HTTPS')
-    endpoint=endpoint.rstrip('/')
-    # Same private endpoint convention as Yopal and San Gil.
-    if not endpoint.endswith('/interpreter'):
-        endpoint += '/interpreter'
-    headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'}
-    print('Private Overpass config: API_OVERPASS set')
-    # An HTML response can also be the Overpass web root, not necessarily
-    # an authentication error. Probe only the same configured private host.
-    parts=urllib.parse.urlsplit(endpoint)
-    candidates=[endpoint]
-    if parts.path=='/interpreter':
-        candidates.append(urllib.parse.urlunsplit(parts._replace(path='/api/interpreter')))
-    print('Private Overpass endpoint path:',parts.path)
-    try:
-        data=None
-        for url in candidates:
-            response=requests.post(url,data={'data':query},headers=headers,timeout=(15,240),allow_redirects=False)
-            print('Private Overpass response:',urllib.parse.urlsplit(url).path,response.status_code,response.headers.get('Content-Type','unknown'))
-            if response.status_code in (401,403) or 300<=response.status_code<400:
-                raise SystemExit('Private Overpass authentication/access or redirect failure; no public fallback')
-            if response.status_code!=200:
-                if response.status_code==404:continue
-                raise SystemExit(f'Private Overpass HTTP {response.status_code}')
-            try:
-                data=response.json()
-                break
-            except ValueError:
-                continue
-        if data is None:raise SystemExit('Private Overpass returned no JSON from configured API path(s)')
-    except requests.RequestException as exc:
-        raise SystemExit(f'Private Overpass request failed ({type(exc).__name__})') from None
-    if not isinstance(data,dict) or not data.get('elements') or data.get('remark'):
-        raise SystemExit('Private Overpass returned empty or incomplete data')
+    data=query_overpass(query)
     (p/'osm.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
     print(f'Private Overpass: {len(data["elements"])} elements fetched')
