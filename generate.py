@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import date,timedelta
 from shapely.geometry import Point,LineString
 from pyproj import Transformer
-from scripts.review_network import shape_coords, stop_passages, load_stop_inventory
+from scripts.review_network import shape_coords, stop_passages, load_stop_inventory, r9_stop_selection
 P=Path(__file__).resolve().parent
 T=Transformer.from_crs(4326,32618,always_xy=True)
 OPS={'R1':(95,11),'R2':(120,10),'R3':(60,3),'R4':(115,14),'R5':(86,5),'R6':(92,5),'R7':(78,3),'R9':(96,8),'R18':(110,11),'R28':(100,10),'R31':(80,2),'R32':(100,5),'R35':(75,13),'R36':(95,12),'R37':(93,7)}
@@ -92,16 +92,23 @@ def build(out,start,end,first,last,repair_folder=None,r9_folder=None):
         info['largest_segment_m']=round(largest_segment,1)
         if largest_segment>1000:
             info['reason']='Unresolved source segment > 1000 m';continue
-        matches=[]; ambiguous=0
+        matches=[]; ambiguous=0; directional=0
         for k,x in stops.items():
             pt=Point(T.transform(x['lon'],x['lat'])); dist=line.distance(pt)
             if dist<=30:
                 passages=stop_passages(xy,pt)
-                if len(passages)!=1:
-                    ambiguous+=1;continue
-                _,dist,along=passages[0]
+                if include_r9:
+                    selected,classification=r9_stop_selection(xy,pt,passages)
+                    if selected is None:ambiguous+=1;continue
+                    directional+=int(classification=="right_side_opposing_passage_candidate")
+                    _,dist,along=selected
+                else:
+                    if len(passages)!=1:
+                        ambiguous+=1;continue
+                    _,dist,along=passages[0]
                 matches.append((along,k,dist))
         matches.sort(); info.update(length_km=round(line.length/1000,2),candidate_stops=len(matches),ambiguous_stops_excluded=ambiguous,shape_points=len(coords))
+        if include_r9:info['directional_stop_candidates']=directional
         if len(matches)<2:info['reason']='Fewer than 2 candidate stops';continue
         route_first,route_last=first,last
         if rid=='R3':
