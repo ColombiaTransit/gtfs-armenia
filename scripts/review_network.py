@@ -62,7 +62,8 @@ def audit(root=ROOT,out=None):
     catalog=json.loads((data/"routes.json").read_text())
     raw=defaultdict(list)
     for x in json.loads((data/"shapes.json").read_text()):raw[x["ruta"]].append(x)
-    osm=json.loads((data/"osm.json").read_text())
+    osm_available=(data/"osm.json").is_file()
+    osm=json.loads((data/"osm.json").read_text()) if osm_available else {"elements":[]}
     nodes=stop_nodes(osm)
     pts={k:Point(T.transform(x["lon"],x["lat"])) for k,x in nodes.items()}
     with (root/"research/basa-operating-parameters-2023.csv").open() as f:
@@ -104,13 +105,17 @@ def audit(root=ROOT,out=None):
                 p={"route_id":rid,"osm_stop_id":k,"name":nodes[k].get("tags",{}).get("name",""),"pass_count":len(pp),"segment_index":i,"distance_m":round(d,2),"chainage_m":round(s,2),"latitude":nodes[k]["lat"],"longitude":nodes[k]["lon"],"classification":"unique_proximity_candidate" if len(pp)==1 else "multiple_passages_review","verified":False}
                 passrows.append(p)
                 features.append({"type":"Feature","properties":{**p,"layer":"stop_candidate"},"geometry":{"type":"Point","coordinates":[p["longitude"],p["latitude"]]}})
-        positions=[0]+sorted(positions)+[line.length]
-        row["largest_gap_m"]=round(max(b-a for a,b in zip(positions,positions[1:])),1)
+        if osm_available:
+            positions=[0]+sorted(positions)+[line.length]
+            row["largest_gap_m"]=round(max(b-a for a,b in zip(positions,positions[1:])),1)
+        else:
+            for k in ("nearby_locations","unique_passage_locations","ambiguous_locations"):
+                row[k]=None
     write(out/"route-qa.csv",summary,list(summary[0]))
     write(out/"stop-passages.csv",passrows,["route_id","osm_stop_id","name","pass_count","segment_index","distance_m","chainage_m","latitude","longitude","classification","verified"])
     write(out/"long-segments.csv",jumps,["route_id","segment_index","length_m","start_lon","start_lat","end_lon","end_lat"])
     (out/"network-review.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features},ensure_ascii=False))
-    result={"scope":"BASA only; proximity candidates, not verified boarding","route_count":len(summary),"active_catalog_routes":sum(r["source_status"]=="Activo" for r in summary),"physical_osm_candidates":len(nodes),"geometry_review_counts":dict(Counter(r["geometry_review"] for r in summary)),"routes":summary}
+    result={"scope":"BASA only; proximity candidates, not verified boarding","route_count":len(summary),"active_catalog_routes":sum(r["source_status"]=="Activo" for r in summary),"osm_available":osm_available,"physical_osm_candidates":len(nodes) if osm_available else None,"geometry_review_counts":dict(Counter(r["geometry_review"] for r in summary)),"routes":summary}
     (out/"network-qa.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print("NETWORK_QA",json.dumps(result,ensure_ascii=False))
     return result
