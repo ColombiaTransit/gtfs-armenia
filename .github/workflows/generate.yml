@@ -29,6 +29,7 @@ jobs:
           if [ -n "$API_OVERPASS" ]; then echo "::add-mask::$API_OVERPASS"; fi
           python fetch_data.py
       - name: Audit full route catalogue and stop passages
+        if: always() && hashFiles('data/routes.json') != ''
         run: python scripts/review_network.py
       - name: Generate research draft
         run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates
