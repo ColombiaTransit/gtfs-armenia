@@ -39,6 +39,7 @@ jobs:
           path: build/stops
       - name: Review verified terminal junctions
         env:
+          API_OVERPASS: ${{ vars.API_OVERPASS }}
           GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
           GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
