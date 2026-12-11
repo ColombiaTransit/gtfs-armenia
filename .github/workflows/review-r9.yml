@@ -1,0 +1,33 @@
+name: Review R9 airport circuit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/review_r9.py
+      - .github/workflows/review-r9.yml
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile scripts/review_r9.py
+      - name: Review circuit with bus GraphHopper
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/review_r9.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-r9-review
+          path: research-output/r9/
+          if-no-files-found: warn
