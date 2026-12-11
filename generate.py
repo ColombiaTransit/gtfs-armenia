@@ -1,5 +1,5 @@
 """Research-only BASA GTFS builder; no live API calls."""
-import argparse,csv,io,json,math,zipfile
+import argparse,csv,io,json,math,zipfile,hashlib
 from pathlib import Path
 from collections import defaultdict
 from datetime import date,timedelta
@@ -23,7 +23,24 @@ def seconds(t):
 
 def load(n):return json.loads((P/'data'/n).read_text(encoding='utf-8'))
 def hh(s):return f'{s//3600:02}:{s//60%60:02}:{s%60:02}'
-def build(out,start,end,first,last):
+def load_overrides(folder):
+    if folder is None:return {}
+    report=json.loads((folder/'report.json').read_text())
+    if report['source_sha256']!=hashlib.sha256((P/'data/shapes.json').read_bytes()).hexdigest():
+        raise ValueError('Repair source hash mismatch')
+    accepted={r['route_id'] for r in report['routes'] if r['accepted'] and r['segments'] and all(s['accepted'] for s in r['segments'])}
+    features=json.loads((folder/'repairs.geojson').read_text())['features']
+    result={}
+    for f in features:
+        p=f['properties'];rid=p['route_id']
+        if p['layer']!='editor_override_candidate':continue
+        if rid not in accepted or rid not in ('R33','R35') or rid in result:raise ValueError('Invalid repair override')
+        result[rid]=[tuple(c) for c in f['geometry']['coordinates']]
+    if set(result)!=accepted:raise ValueError('Missing accepted repair geometry')
+    return result
+
+def build(out,start,end,first,last,repair_folder=None):
+    overrides=load_overrides(repair_folder)
     catalog=load('routes.json'); raw=defaultdict(list)
     for x in load('shapes.json'):raw[x['ruta']].append(x)
     stops,stop_source=load_stop_inventory(P/'data')
@@ -39,11 +56,17 @@ def build(out,start,end,first,last):
     for r in catalog:
         rid=r['ruta']; sid=r['polyPasa']; info={'route':rid,'source_shape':sid,'status':'held','reason':HOLD.get(rid,'')}
         report.append(info)
-        if r['estado']!='Activo' or rid in HOLD or (rid not in OPS and rid not in EXPRESA) or len(raw[sid])<2:continue
+        include_r33=rid=='R33' and rid in overrides
+        if r['estado']!='Activo' or (rid in HOLD and not include_r33) or (rid not in OPS and rid not in EXPRESA and not include_r33) or len(raw[sid])<2:continue
         try:
             coords=shape_coords(raw[sid],rid)
         except (ValueError,TypeError,KeyError) as e:
             info['reason']=str(e);continue
+        if rid in overrides:
+            fixed=overrides[rid]
+            if len(fixed)<2 or fixed[0]!=coords[0] or fixed[-1]!=coords[-1]:raise ValueError('Repair endpoints changed '+rid)
+            coords=fixed
+            info['geometry_note']='GraphHopper targeted editor repair; not an observed bus trajectory'
         if len(coords)<2:
             info['reason']='Insufficient distinct shape coordinates';continue
         if rid=='R28':info['geometry_note']='Second ID block retained; not a verified revision.'
@@ -78,6 +101,12 @@ def build(out,start,end,first,last):
                 info['reason']='Provisional Expresa service window is too short';continue
             route_first,route_last=hh(variant_start),hh(closing)
             info.update(headway_source='2023 mobility plan: 98 min / 3 vehicles, 33 min combined rounded up; user-approved equal split; not observed',window_source='Draft only: general assumed opening time, approximate 12.5 h duration from 23 combined programmed departures; 33 min offset for second variant, not verified',cycle_source='Historical combined Expresa cycle; assumed for both variants')
+        elif include_r33:
+            cycle=math.ceil(line.length/1000/20*60)
+            headway=23*60
+            info.update(headway_source='Historical 45 daily terminal departures, assumed 17-hour window; 23 min scenario only',
+                        window_source='Assumed 05:00–22:00; direction and day-type distribution unverified',
+                        cycle_source='20 km/h illustrative commercial speed, rounded up; not observed')
         else:
             cycle,buses=OPS[rid]; headway=math.ceil(cycle/buses)*60
         # Frequency start/end in GTFS refer to departure at the first modeled
@@ -116,7 +145,7 @@ def build(out,start,end,first,last):
     result={'draft_only':True,'stop_source':stop_source,'counts':{k:len(v) for k,v in tables.items()},'routes':report,'physical_osm_candidates':len(stops),'basic_checks':'passed'}
     out.with_suffix('.report.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=P/'gtfs-armenia-draft.zip');p.add_argument('--start',type=date.fromisoformat,required=True);p.add_argument('--end',type=date.fromisoformat,required=True);p.add_argument('--first',default='05:00:00');p.add_argument('--last',default='22:00:00');p.add_argument('--allow-estimates',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=P/'gtfs-armenia-draft.zip');p.add_argument('--start',type=date.fromisoformat,required=True);p.add_argument('--end',type=date.fromisoformat,required=True);p.add_argument('--first',default='05:00:00');p.add_argument('--last',default='22:00:00');p.add_argument('--allow-estimates',action='store_true');p.add_argument('--repair-folder',type=Path);a=p.parse_args()
     if not a.allow_estimates:p.error('Research only: explicitly acknowledge estimated schedules with --allow-estimates')
     if a.end<a.start or a.first>=a.last:p.error('Invalid dates or service window')
-    build(a.output,a.start,a.end,a.first,a.last)
+    build(a.output,a.start,a.end,a.first,a.last,a.repair_folder)

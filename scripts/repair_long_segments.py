@@ -8,10 +8,14 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit,urlunsplit
 import requests
-from shapely.geometry import LineString
+from shapely.geometry import LineString,Point
+from shapely.ops import substring
 from review_network import ROOT,T,shape_coords
 
 TARGETS=("R33","R35")
+SOURCE_SHA='d2a8bd88e81eadda812f89b242d0737c1d1d8c59affa839031ca02fa7811b56a'
+CONTEXT_REVIEW={('R33',64),('R33',132)}
+INV=__import__('pyproj').Transformer.from_crs(32618,4326,always_xy=True)
 THRESHOLD=500
 
 def metric(coords):return [T.transform(*p) for p in coords]
@@ -43,7 +47,35 @@ def assess(a,b,coords):
 def heading(a,b):
     x,y=metric([a,b]);return math.degrees(math.atan2(y[0]-x[0],y[1]-x[1]))%360
 
-def probe(session,url,coords,i,profile):
+def context_check(session,url,coords,i,profile,routed,qa):
+    """For two sparse chords only, require the same path with neighboring
+    source vertices included; no network-wide relaxation of tolerances."""
+    if not (max(qa["start_snap_m"],qa["end_snap_m"])<=20 and .95<=qa["length_ratio"]<=1.2 and qa["max_deviation_m"]<=125):
+        return False,{"reason":"outside_bounded_chord_review"}
+    points=coords[i-1:i+3]
+    payload={"profile":profile,"points":points,"points_encoded":False,"instructions":False,
+             "calc_points":True,"ch.disable":True,"pass_through":True,
+             "details":["street_name","road_class"]}
+    r=session.post(url,json=payload,timeout=(10,60),allow_redirects=False)
+    if r.status_code!=200:return False,{"reason":"context_HTTP_"+str(r.status_code)}
+    path=r.json()["paths"][0]
+    line=LineString(metric([p[:2] for p in path["points"]["coordinates"]]))
+    a,b=[Point(x) for x in metric(coords[i:i+2])]
+    sa,sb=line.project(a),line.project(b)
+    if sb<=sa or max(a.distance(line),b.distance(line))>20:
+        return False,{"reason":"context_anchor_mismatch"}
+    part=substring(line,sa,sb)
+    direct=LineString(metric(routed))
+    error=max(max(p.distance(part) for p in samples(direct)),max(p.distance(direct) for p in samples(part)))
+    ratio=part.length/direct.length
+    accepted=error<=15 and .95<=ratio<=1.05
+    # Retain only details intersecting this segment (indexes are path vertices).
+    chain=[0.]
+    for x,y in zip(list(line.coords),list(line.coords)[1:]):chain.append(chain[-1]+math.dist(x,y))
+    details={k:[v for lo,hi,v in vals if chain[lo]<=sb and chain[hi]>=sa] for k,vals in path.get("details",{}).items()}
+    return accepted,{"context_max_difference_m":round(error,2),"context_length_ratio":round(ratio,4),"road_details":details,"method":"neighbor_constrained_bus_route"}
+
+def probe(session,url,coords,i,profile,rid=None):
     a,b=coords[i],coords[i+1]
     # Adjacent source segments give direction context; do not constrain
     # intermediate points to a straight chord across an unmapped bend.
@@ -58,6 +90,9 @@ def probe(session,url,coords,i,profile):
         if len(routed)<2:return None,{"accepted":False,"reason":"empty_geometry"}
         qa=assess(a,b,routed)
         qa["drive_seconds"]=round(float(p["time"])/1000,1)
+        if not qa["accepted"] and (rid,i) in CONTEXT_REVIEW:
+            ok,context=context_check(session,url,coords,i,profile,routed,qa)
+            qa.update(context_review=context,accepted=ok,acceptance_basis="specific_sparse_chord_context" if ok else "rejected")
         if not qa["accepted"]:return None,qa
         # Keep original source endpoints, including exact adjoining segments.
         out=[a]
@@ -69,6 +104,7 @@ def probe(session,url,coords,i,profile):
 
 def main():
     rawfile=ROOT/"data/shapes.json"
+    if hashlib.sha256(rawfile.read_bytes()).hexdigest()!=SOURCE_SHA:raise ValueError("Source snapshot changed")
     raw=defaultdict(list)
     for x in json.loads(rawfile.read_text()):raw[x["ruta"]].append(x)
     out=ROOT/"research-output/targeted-repairs";out.mkdir(parents=True,exist_ok=True)
@@ -87,7 +123,7 @@ def main():
         new=[coords[0]];rows=[]
         for i in range(len(coords)-1):
             if i in long:
-                replacement,qa=probe(session,url,coords,i,profile)
+                replacement,qa=probe(session,url,coords,i,profile,rid)
                 rows.append({"segment_index":i,**qa})
                 if replacement:
                     new.extend(replacement[1:])
