@@ -5,7 +5,7 @@ from pathlib import Path
 import requests
 from shapely.geometry import LineString,Point
 from shapely.ops import substring
-from review_network import ROOT,shape_coords,load_stop_inventory,stop_passages
+from review_network import ROOT,shape_coords,load_stop_inventory,stop_passages,r9_stop_selection
 from review_r9 import xy,ll
 from repair_long_segments import SOURCE_SHA,route_url,samples
 from repair_r9_local import road_index,road_direction
@@ -94,13 +94,15 @@ def main():
     for k,node in nodes.items():
         p=Point(xy((node["lon"],node["lat"])))
         pp=stop_passages(list(ref.coords),p) if ref.distance(p)<=30 else []
-        if pp:stops.append({"osm_id":k,"passages":[{"chainage_m":round(s,2),"distance_m":round(d,2)} for _,d,s in pp]})
-    unique=[x for x in stops if len(x["passages"])==1]
+        if pp:
+            hit,classification=r9_stop_selection(list(ref.coords),p,pp)
+            stops.append({"osm_id":k,"classification":classification,"selected":None if hit is None else {"chainage_m":round(hit[2],2),"distance_m":round(hit[1],2)},"passages":[{"chainage_m":round(s,2),"distance_m":round(d,2)} for _,d,s in pp]})
+    unique=[x for x in stops if x["selected"] is not None]
     # A continuous candidate is eligible only with no unresolved direction
     # conflicts or sharp reversals, and at least two unique stop candidates.
     geom_ok=endpoint<=20 and max(ds)<=1000 and .85<=ref.length/original.length<=1.15 and not suspicious and not reversals
     out=ROOT/"research-output/r9-editor";out.mkdir(parents=True,exist_ok=True)
-    report={"route_id":"R9","source_sha256":SOURCE_SHA,"prior_run":48791131655,"variant":"published_August_2026_detour_current_validity_unverified","editor_only":True,"geometry_accepted":geom_ok,"eligible":geom_ok and len(unique)>=2,"length_km":round(ref.length/1000,4),"source_length_km":round(original.length/1000,4),"max_seam_m":round(max(gaps,default=0),3),"max_segment_m":round(max(ds),2),"endpoint_deviation_m":round(endpoint,2),"direction_counts":dict(counts),"direction_conflicts":suspicious,"sharp_reversals":reversals,"timing_chunks_accepted":len(accepted),"timing_chunks_total":len(times),"graphhopper_running_seconds":routed_seconds,"commercial_speed_kmh":20,"cycle_minutes":cycle,"headway_minutes":headway,"headway_basis":"Historical 8 vehicles retained as hypothetical scenario; current fleet not verified","alternate_headway_minutes":12,"alternate_fleet_needed":math.ceil(cycle/12),"window":["06:00:00","19:00:00"],"window_basis":"Historical register, current operation unverified","stop_source":stop_source,"unique_stop_candidates":len(unique),"ambiguous_stop_candidates":len(stops)-len(unique),"stops":stops,"timing_chunks":times}
+    report={"route_id":"R9","source_sha256":SOURCE_SHA,"prior_run":48791131655,"variant":"published_August_2026_detour_current_validity_unverified","editor_only":True,"geometry_accepted":geom_ok,"eligible":geom_ok and len(unique)>=2,"length_km":round(ref.length/1000,4),"source_length_km":round(original.length/1000,4),"max_seam_m":round(max(gaps,default=0),3),"max_segment_m":round(max(ds),2),"endpoint_deviation_m":round(endpoint,2),"direction_counts":dict(counts),"direction_conflicts":suspicious,"sharp_reversals":reversals,"timing_chunks_accepted":len(accepted),"timing_chunks_total":len(times),"graphhopper_running_seconds":routed_seconds,"commercial_speed_kmh":20,"cycle_minutes":cycle,"headway_minutes":headway,"headway_basis":"Historical 8 vehicles retained as hypothetical scenario; current fleet not verified","alternate_headway_minutes":12,"alternate_fleet_needed":math.ceil(cycle/12),"window":["06:00:00","19:00:00"],"window_basis":"Historical register, current operation unverified","stop_source":stop_source,"unique_stop_candidates":sum(x["classification"]=="unique_proximity_candidate" for x in unique),"directional_stop_candidates":sum(x["classification"]=="right_side_opposing_passage_candidate" for x in unique),"selected_stop_candidates":len(unique),"ambiguous_stop_candidates":len(stops)-len(unique),"stops":stops,"timing_chunks":times}
     (out/"report.json").write_text(json.dumps(report,indent=2))
     (out/"shape.geojson").write_text(json.dumps({"type":"Feature","properties":{"route_id":"R9","editor_only":True},"geometry":{"type":"LineString","coordinates":coords}}))
     print("R9_EDITOR_SUMMARY",json.dumps({k:v for k,v in report.items() if k not in ("stops","timing_chunks","direction_conflicts","sharp_reversals")}),flush=True)
