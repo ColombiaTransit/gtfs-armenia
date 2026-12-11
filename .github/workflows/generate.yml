@@ -23,8 +23,6 @@ jobs:
       - name: Fetch source data
         env:
           API_OVERPASS: ${{ vars.API_OVERPASS }}
-          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           if [ -n "$API_OVERPASS" ]; then echo "::add-mask::$API_OVERPASS"; fi
           python fetch_data.py
