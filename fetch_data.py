@@ -25,6 +25,7 @@ if not (p/'osm.json').exists():
         endpoint += '/interpreter'
     headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json, text/plain, */*','Accept-Language':'es-CO,es;q=0.9,en;q=0.8','Content-Type':'application/x-www-form-urlencoded'}
     cid, secret = os.environ.get('CF_ACCESS_CLIENT_ID'), os.environ.get('CF_ACCESS_CLIENT_SECRET')
+    print('Private Overpass authentication configured:', bool(cid and secret))
     if cid and secret:
         headers.update({'CF-Access-Client-Id':cid,'CF-Access-Client-Secret':secret})
     try:
