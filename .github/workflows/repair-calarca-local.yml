@@ -1,0 +1,52 @@
+name: Repair R24 and R25 local geometry
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/repair_calarca_local.py
+      - .github/workflows/repair-calarca-local.yml
+      - tests/test_calarca_local.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-remaining-routes-review
+          run-id: 48835149415
+          github-token: ${{ github.token }}
+          path: build/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-research-draft
+          run-id: 48833694344
+          github-token: ${{ github.token }}
+          path: build/stops
+      - name: Reconstruct both circuits
+        env:
+          API_OVERPASS: ${{ vars.API_OVERPASS }}
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          set -euo pipefail
+          prior="$(find build/prior -type d -name calarca-review)"
+          test -s "$prior/report.json"
+          python scripts/repair_calarca_local.py --prior "$prior" --stops build/stops/data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-calarca-local-review
+          path: research-output/calarca-local/
+          if-no-files-found: warn
