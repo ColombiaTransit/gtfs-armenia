@@ -37,3 +37,22 @@ La Báscula evidence: Parques Nacionales Naturales, Reserva La María, describes
 ## Targeted junction review — 2026-12-11
 
 OSM shared node 321509732 at 4.4216785, -75.7610147 joins the El Caimo–El Edén road (way 816871809), Vía a El Caimo (816871808), Vía a El Portugalito (29230366), and Vía a la Granja Avícola La María (1352074762). This is a strong La Báscula *junction* candidate: the archived bus reconstruction passes it both ways, roughly 8.9 km along the route from the mapped El Caimo anchor; the PNN Reserva La María description references a truck scale at a crossroads and an unpaved entrance road. The readable CRQ longitude is close, but the malformed latitude cannot be used. No independent confirmation of the scale itself; no invented boarding point. The 40.749 km route is unchanged. The rural end is a mid-road reversal on way 29230366 near locality node 703492500, not a confirmed turnaround. Audit mapped turning circles, nearby intersections and bus stops with private Overpass and pinned prior road/stop data. Do not equate the locality with a verified terminal. The historical 120-minute cycle and four daily runs do not establish departure times or service days.
+
+## Terminal comparison and research closure — 2026-12-11
+
+Computed against OSM way 29230366, using pinned artifact 16550516585 (terminal-osm.json SHA-256 81f5722f6963333d9842615eb5a0e40dda69d16475bc2467c64ba738dde85bae). Distances are along the road, oriented from La Báscula toward Portugalito. The full-circuit scenarios add twice the extension to the 40.749 km GraphHopper baseline, excluding any turning maneuver. They are not new verified shapes.
+
+| OSM node | Extension one way (m) | Scenario km | Finding |
+|---|---:|---:|---|
+| 321509674 | 638.7 | 42.026 | Private adjoining way |
+| 7629576401 | 875.6 | 42.500 | Private adjoining way |
+| 9451818101 | 1345.1 | 43.439 | Private adjoining way; closeness to 43 km is not evidence |
+| 11368030675 | -1008.2 | 38.733 | Service-road junction before provisional terminal |
+| 321509637 | 2036.3 | 44.822 | Private adjoining way |
+| 321509626 | 2143.8 | 45.037 | Mapped road end; no mapped turning feature |
+| 9451762887 | 2094.7 | 44.938 | Private adjoining service road |
+| 321509732 | -1752.0 | 37.245 | La Báscula candidate, before Portugalito |
+
+Locality node 703492500 was imported from OCHA Colombia 2010 and bears a fixme requesting review. It does not confirm the terminal. The September 24, 2026 municipal road rehabilitation report corroborates the corridor (https://www.armenia.gov.co/?p=14721&start=516), not the turn. No exact public departure timetable surfaced in the targeted search. The 2024–2027 El Caimo development plan requests additional frequency, not an adopted timetable. Keep the four 2023 programmed runs / 120-minute cycle separate from unknown departure times.
+
+**Disposition:** retain the existing 40.749 km research-only candidate. Do not select an unverified private turn or infer departures. Reopen when the operator or municipal authority supplies the terminal location, access permission/turn maneuver, exact dispatches and day types, or independently verifiable evidence. Two unique proximity stop candidates and three ambiguous candidates remain, none operationally verified.
