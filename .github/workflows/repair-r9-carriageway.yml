@@ -1,0 +1,41 @@
+name: Repair R9 carriageway residuals
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/repair_r9_carriageway.py
+      - tests/test_r9_carriageway.py
+      - .github/workflows/repair-r9-carriageway.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-r9-local-review
+          run-id: 48782309868
+          github-token: ${{ github.token }}
+          path: build/r9-local
+      - name: Route residual groups on legal carriageways
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/repair_r9_carriageway.py --prior build/r9-local
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armenia-r9-carriageway-review
+          path: research-output/r9-carriageway/
+          if-no-files-found: warn
