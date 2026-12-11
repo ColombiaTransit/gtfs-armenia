@@ -1,0 +1,30 @@
+name: Capture BASA route catalogue
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/capture-basa-catalog.yml
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p build/catalog
+          curl --fail --location --retry 2 --retry-max-time 90 --connect-timeout 8 --max-time 25 -H 'Accept: application/json' -A 'ColombiaTransit GTFS research/0.1' https://www.busesarmenia.com.co/grivera/get-data.php -o build/catalog/routes.json
+          python - <<'PY'
+          import json,hashlib
+          p='build/catalog/routes.json'
+          data=json.load(open(p))
+          assert len(data)==21 and len({r['ruta'] for r in data})==21
+          print('CATALOG_SHA256',hashlib.sha256(open(p,'rb').read()).hexdigest())
+          print('CATALOG_ROWS',json.dumps([{k:r[k] for k in ('ruta','polyPasa','estado','colorPoly')} for r in data],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basa-source-catalogue
+          path: build/catalog/routes.json

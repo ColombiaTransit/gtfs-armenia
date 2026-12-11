@@ -1,0 +1,15 @@
+{
+  "source": "https://www.busesarmenia.com.co/grivera/get-data.php",
+  "captured_at": "2026-12-11T14:56:38Z",
+  "source_run": 48807849718,
+  "source_artifact": 16535810068,
+  "raw_source_sha256": "1ef9c80b0084903d9023f56594073c49c907969f0702bdee8cd5e32d2d51cbc4",
+  "projection_fields": [
+    "ruta",
+    "polyPasa",
+    "estado",
+    "colorPoly"
+  ],
+  "records": 21,
+  "note": "Exact projection of captured source values. Not a current service verification. Explicit refresh through capture workflow; default builds use this committed snapshot."
+}
