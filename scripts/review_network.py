@@ -43,6 +43,32 @@ def stop_passages(line_xy,point,radius=30):
     # retain both visits for review rather than silently selecting one.
     return sorted([min(g,key=lambda h:(h[1],h[2])) for g in groups],key=lambda h:h[2])
 
+def r9_stop_selection(line_xy,point,passages):
+    """Editor-only side-of-road hypothesis on an out-and-back circuit.
+
+    Require exactly two opposing passages, a distinct right-side candidate
+    within 12 m, an opposite left-side passage at least 5 m farther away,
+    and exclude terminal/seam ambiguity. Never claim operator membership.
+    """
+    if len(passages)==1:return passages[0],"unique_proximity_candidate"
+    if len(passages)!=2:return None,"multiple_passages_review"
+    line=LineString(line_xy)
+    samples=[]
+    for hit in passages:
+        _,dist,d=hit
+        if d<30 or line.length-d<30:return None,"terminal_ambiguity"
+        a,b=line.interpolate(d-8),line.interpolate(d+8)
+        q=line.interpolate(d);dx,dy=b.x-a.x,b.y-a.y
+        mag=math.hypot(dx,dy)
+        if mag<8:return None,"unclear_local_direction"
+        side=(dx*(point.y-q.y)-dy*(point.x-q.x))/mag
+        samples.append((hit,side,(dx/mag,dy/mag)))
+    x,y=sorted(samples,key=lambda v:v[1])
+    dot=sum(a*b for a,b in zip(x[2],y[2]))
+    if dot<=-.85 and -12<=x[1]<=-2 and y[1]>=2 and x[0][1]<=12 and y[0][1]-x[0][1]>=5:
+        return x[0],"right_side_opposing_passage_candidate"
+    return None,"multiple_passages_review"
+
 def stop_nodes(osm):
     nodes={}
     for e in osm["elements"]:
