@@ -39,7 +39,19 @@ def load_overrides(folder):
     if set(result)!=accepted:raise ValueError('Missing accepted repair geometry')
     return result
 
-def build(out,start,end,first,last,repair_folder=None):
+def load_r9(folder):
+    if folder is None:return None,None
+    report=json.loads((folder/'report.json').read_text())
+    if report['source_sha256']!=hashlib.sha256((P/'data/shapes.json').read_bytes()).hexdigest():
+        raise ValueError('R9 source hash mismatch')
+    if not report['eligible']:return None,report
+    if not report['geometry_accepted'] or not report['editor_only']:raise ValueError('Invalid R9 approval')
+    shape=json.loads((folder/'shape.geojson').read_text())
+    if shape['properties']['route_id']!='R9':raise ValueError('Wrong R9 override')
+    return [tuple(x) for x in shape['geometry']['coordinates']],report
+
+def build(out,start,end,first,last,repair_folder=None,r9_folder=None):
+    r9_shape,r9_report=load_r9(r9_folder)
     overrides=load_overrides(repair_folder)
     catalog=load('routes.json'); raw=defaultdict(list)
     for x in load('shapes.json'):raw[x['ruta']].append(x)
@@ -57,7 +69,9 @@ def build(out,start,end,first,last,repair_folder=None):
         rid=r['ruta']; sid=r['polyPasa']; info={'route':rid,'source_shape':sid,'status':'held','reason':HOLD.get(rid,'')}
         report.append(info)
         include_r33=rid=='R33' and rid in overrides
-        if r['estado']!='Activo' or (rid in HOLD and not include_r33) or (rid not in OPS and rid not in EXPRESA and not include_r33) or len(raw[sid])<2:continue
+        include_r9=rid=='R9' and r9_shape is not None
+        if rid=='R9' and r9_report is not None and not include_r9:info['reason']='R9 final geometry or stop QA not passed; see R9 editor report'
+        if r['estado']!='Activo' or (rid in HOLD and not include_r33 and not include_r9) or (rid not in OPS and rid not in EXPRESA and not include_r33) or len(raw[sid])<2:continue
         try:
             coords=shape_coords(raw[sid],rid)
         except (ValueError,TypeError,KeyError) as e:
@@ -67,6 +81,9 @@ def build(out,start,end,first,last,repair_folder=None):
             if len(fixed)<2 or fixed[0]!=coords[0] or fixed[-1]!=coords[-1]:raise ValueError('Repair endpoints changed '+rid)
             coords=fixed
             info['geometry_note']='GraphHopper targeted editor repair; not an observed bus trajectory'
+        if include_r9:
+            coords=r9_shape
+            info['geometry_note']='Reconstructed R9 including published August 2026 detour; current validity unverified'
         if len(coords)<2:
             info['reason']='Insufficient distinct shape coordinates';continue
         if rid=='R28':info['geometry_note']='Second ID block retained; not a verified revision.'
@@ -101,6 +118,14 @@ def build(out,start,end,first,last,repair_folder=None):
                 info['reason']='Provisional Expresa service window is too short';continue
             route_first,route_last=hh(variant_start),hh(closing)
             info.update(headway_source='2023 mobility plan: 98 min / 3 vehicles, 33 min combined rounded up; user-approved equal split; not observed',window_source='Draft only: general assumed opening time, approximate 12.5 h duration from 23 combined programmed departures; 33 min offset for second variant, not verified',cycle_source='Historical combined Expresa cycle; assumed for both variants')
+        elif include_r9:
+            cycle=r9_report['cycle_minutes'];headway=r9_report['headway_minutes']*60
+            route_first=max(first,'06:00:00');route_last=min(last,'19:00:00')
+            if route_first>=route_last:info['reason']='Invalid R9 editor window';continue
+            info.update(headway_source=r9_report['headway_basis'],window_source=r9_report['window_basis'],
+                        cycle_source='20 km/h commercial scenario, no shorter than fully aligned GraphHopper running time if available',
+                        graphhopper_running_seconds=r9_report['graphhopper_running_seconds'],
+                        alternate_headway_minutes=12,alternate_fleet_needed=r9_report['alternate_fleet_needed'])
         elif include_r33:
             cycle=math.ceil(line.length/1000/20*60)
             headway=23*60
@@ -145,7 +170,7 @@ def build(out,start,end,first,last,repair_folder=None):
     result={'draft_only':True,'stop_source':stop_source,'counts':{k:len(v) for k,v in tables.items()},'routes':report,'physical_osm_candidates':len(stops),'basic_checks':'passed'}
     out.with_suffix('.report.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=P/'gtfs-armenia-draft.zip');p.add_argument('--start',type=date.fromisoformat,required=True);p.add_argument('--end',type=date.fromisoformat,required=True);p.add_argument('--first',default='05:00:00');p.add_argument('--last',default='22:00:00');p.add_argument('--allow-estimates',action='store_true');p.add_argument('--repair-folder',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=P/'gtfs-armenia-draft.zip');p.add_argument('--start',type=date.fromisoformat,required=True);p.add_argument('--end',type=date.fromisoformat,required=True);p.add_argument('--first',default='05:00:00');p.add_argument('--last',default='22:00:00');p.add_argument('--allow-estimates',action='store_true');p.add_argument('--repair-folder',type=Path);p.add_argument('--r9-folder',type=Path);a=p.parse_args()
     if not a.allow_estimates:p.error('Research only: explicitly acknowledge estimated schedules with --allow-estimates')
     if a.end<a.start or a.first>=a.last:p.error('Invalid dates or service window')
-    build(a.output,a.start,a.end,a.first,a.last,a.repair_folder)
+    build(a.output,a.start,a.end,a.first,a.last,a.repair_folder,a.r9_folder)

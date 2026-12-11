@@ -48,8 +48,27 @@ jobs:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: python scripts/repair_long_segments.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-r9-final-review
+          run-id: 48791131655
+          github-token: ${{ github.token }}
+          path: build/r9-final
+      - uses: actions/download-artifact@v4
+        with:
+          name: armenia-r9-local-review
+          run-id: 48782309868
+          github-token: ${{ github.token }}
+          path: build/r9-local
+      - name: Validate full R9 geometry and timing
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/validate_r9_editor.py --final build/r9-final --local build/r9-local
       - name: Generate research draft
-        run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates --repair-folder research-output/targeted-repairs
+        run: python generate.py --start "$(date -u +%F)" --end "$(date -u -d '+94 days' +%F)" --allow-estimates --repair-folder research-output/targeted-repairs --r9-folder research-output/r9-editor
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -77,6 +96,7 @@ jobs:
             validation/
             research-output/network-qa/
             research-output/targeted-repairs/
+            research-output/r9-editor/
             data/osm.json
             data/stop-candidates.json
           if-no-files-found: warn
