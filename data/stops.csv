@@ -2,7 +2,6 @@ stop_id,stop_name,lat,lon,source
 e-arco-iris-1,Arco Iris,4.527566,-75.698137,estimated
 e-autopista-del-cafe-1,Autopista del Café - Lindaraja,4.472919,-75.716656,estimated
 e-autopista-del-cafe-2,Autopista del Café - Nuevo Horizonte - Sapera,4.482222,-75.706567,estimated
-e-autopista-del-cafe-3,Autopista del Café - Lindaraja,4.472992,-75.716662,estimated
 e-autopista-del-cafe-cerca-de-carrera-2-1,Autopista del Café - El Caimo,4.481053,-75.706584,estimated
 e-autopista-del-cafe-cerca-de-via-a-el-caimo-1,Autopista del Café - Nuevo Horizonte - Sapera,4.489793,-75.703041,estimated
 e-autopista-del-cafe-con-via-la-espanola-calarca-1,Autopista del Café con Vía La Española - Calarcá,4.488149,-75.703670,estimated
@@ -220,7 +219,7 @@ e-calle-23-con-glorieta-jose-jaramillo-vallejo-1,Calle 23 con Glorieta José Jar
 e-calle-25-con-carrera-23-1,Calle 25 con Carrera 23,4.536181,-75.680261,estimated
 e-calle-26-norte-cerca-de-calle-25-norte-1,Calle 26 Norte - Papiro,4.561238,-75.650191,estimated
 e-calle-26-norte-cerca-de-carrera-11-1,Calle 26 Norte - Ciudad Real,4.560453,-75.649467,estimated
-e-calle-26-norte-cerca-de-carrera-11-2,Calle 26 Norte - Ciudad Real,4.560467,-75.649572,estimated
+e-calle-26-norte-cerca-de-carrera-11-2,Calle 26 Norte - Ciudad Real,4.560654,-75.649757,estimated
 e-calle-26-norte-cerca-de-carrera-14-1,"Calle 26 Norte, cerca de Carrera 14 (Centro de Convenciones)",4.562038,-75.651000,estimated
 e-calle-26-norte-cerca-de-carrera-14-2,Calle 26 Norte - Papiro,4.562393,-75.651675,estimated
 e-calle-26-norte-cerca-de-carrera-14-3,Calle 26 Norte - Papiro,4.562519,-75.651376,estimated
@@ -274,13 +273,14 @@ e-calle-30-con-glorieta-augusto-ramirez-gaviria-3,Calle 30 con Glorieta Augusto 
 e-calle-30-con-glorieta-el-yipao-2,Calle 30 con Glorieta El Yipao,4.531094,-75.696047,estimated
 e-calle-30-con-glorieta-el-yipao-3,Calle 30 con Glorieta El Yipao,4.530803,-75.695603,estimated
 e-calle-30a-con-avenida-tigreros-1,Calle 30A con Avenida Tigreros,4.528650,-75.699234,estimated
+e-calle-30a-con-calle-32-1,Calle 30A con Calle 32,4.527814,-75.701220,estimated
 e-calle-30a-con-glorieta-el-yipao-1,Calle 30A con Glorieta El Yipao,4.529653,-75.696659,estimated
 e-calle-31-cerca-de-via-a-montenegro-1,Calle 31 - Villa Italia,4.525553,-75.716045,estimated
 e-calle-31-cerca-de-via-a-montenegro-2,Calle 31 - Villa Italia,4.525651,-75.715265,estimated
 e-calle-31-con-carrera-60-1,Calle 31 con Carrera 60,4.525719,-75.713136,estimated
 e-calle-33-con-carrera-26-1,Calle 33 con Carrera 26,4.527676,-75.687959,estimated
-e-calle-33a-cerca-de-calle-32-3,Calle 33A - El Prado,4.529384,-75.687413,estimated
-e-calle-33a-cerca-de-carrera-27-1,Calle 33A - El Prado,4.529238,-75.686653,estimated
+e-calle-33a-cerca-de-calle-32-1,Calle 33A - El Prado,4.529238,-75.686653,estimated
+e-calle-33a-cerca-de-calle-32-2,Calle 33A - Belencito,4.529261,-75.687743,estimated
 e-calle-33a-con-carrera-29-1,Calle 33A con Carrera 29,4.528655,-75.689016,estimated
 e-calle-33a-con-carrera-29-2,Calle 33A con Carrera 29,4.528462,-75.689710,estimated
 e-calle-35-con-carrera-24-1,Calle 35 con Carrera 24,4.526949,-75.686201,estimated
@@ -311,7 +311,6 @@ e-calle-48-con-carrera-22-1,Calle 48 con Carrera 22,4.522445,-75.690633,estimate
 e-calle-48-con-carrera-22-2,Calle 48 con Carrera 22,4.522491,-75.690906,estimated
 e-calle-48-con-carrera-23-1,Calle 48 con Carrera 23,4.522839,-75.691903,estimated
 e-calle-48-con-carrera-23-2,Calle 48 con Carrera 23,4.522805,-75.691624,estimated
-e-calle-48-con-carrera-23-3,Calle 48 con Carrera 23,4.522712,-75.691575,estimated
 e-calle-48-con-carrera-25-1,Calle 48 con Carrera 25,4.523187,-75.692737,estimated
 e-calle-48-con-carrera-26-1,Calle 48 con Carrera 26,4.523332,-75.692945,estimated
 e-calle-48-con-carrera-31-1,Calle 48 con Carrera 31,4.524544,-75.697457,estimated
@@ -330,16 +329,14 @@ e-calle-5-norte-con-carrera-23-1,Calle 5 Norte con Carrera 23,4.550126,-75.67122
 e-calle-5-norte-con-carrera-26-1,Calle 5 Norte con Carrera 26,4.549301,-75.678554,estimated
 e-calle-50-cerca-de-avenida-montecarlo-1,Calle 50 - El Carmelo,4.519391,-75.703988,estimated
 e-calle-50-cerca-de-avenida-montecarlo-2,Calle 50 - El Carmelo,4.519435,-75.703660,estimated
-e-calle-50-cerca-de-avenida-montecarlo-4,Calle 50 - El Carmelo,4.519439,-75.703087,estimated
+e-calle-50-cerca-de-avenida-montecarlo-3,Calle 50 - Conjunto Cerrado Alejandría,4.519547,-75.704412,estimated
 e-calle-50-cerca-de-calle-48-1,Calle 50 - Villa de la Vida y el Trabajo,4.518562,-75.711644,estimated
 e-calle-50-cerca-de-calle-49-1,Calle 50 - Villa de la Vida y el Trabajo,4.519005,-75.710211,estimated
 e-calle-50-cerca-de-calle-50a-1,Calle 50 - Farallones,4.520755,-75.691084,estimated
 e-calle-50-cerca-de-calle-51-1,Calle 50 - La Castilla,4.516734,-75.689347,estimated
 e-calle-50-cerca-de-calle-51-3,Calle 50 - Arenales,4.514713,-75.687855,estimated
 e-calle-50-cerca-de-calle-51-4,Calle 50 - Arenales,4.513355,-75.687602,estimated
-e-calle-50-cerca-de-calle-51-5,Calle 50 - La Castilla,4.515874,-75.688830,estimated
-e-calle-50-cerca-de-transversal-48b-1,Calle 50 - Conjunto Cerrado Alejandría,4.519558,-75.704527,estimated
-e-calle-50-cerca-de-transversal-48b-2,Calle 50 - Conjunto Cerrado Alejandría,4.519635,-75.705150,estimated
+e-calle-50-cerca-de-carrera-15-1,Calle 50 - La Castilla,4.515874,-75.688830,estimated
 e-calle-50-con-calle-49-1,Calle 50 con Calle 49,4.518013,-75.712869,estimated
 e-calle-50-con-calle-51-2,Calle 50 con Calle 51,4.512230,-75.688245,estimated
 e-calle-50-con-carrera-18-1,Calle 50 con Carrera 18,4.519293,-75.688749,estimated
@@ -354,10 +351,10 @@ e-calle-50-con-carrera-30-1,Calle 50 con Carrera 30,4.519685,-75.701281,estimate
 e-calle-50-con-carrera-30-2,Calle 50 con Carrera 30,4.521421,-75.695699,estimated
 e-calle-50-con-carrera-30-3,Calle 50 con Carrera 30,4.519842,-75.701049,estimated
 e-calle-50-con-carrera-30-4,Calle 50 con Carrera 30,4.519705,-75.701631,estimated
-e-calle-50-con-carrera-33-1,Calle 50 con Carrera 33,4.520143,-75.700290,estimated
 e-calle-50-con-carrera-39-1,Calle 50 con Carrera 39,4.519634,-75.707285,estimated
 e-calle-50-con-carrera-39-2,Calle 50 con Carrera 39,4.519602,-75.706944,estimated
 e-calle-50-con-carrera-44-1,Calle 50 con Carrera 44,4.519315,-75.708571,estimated
+e-calle-50-con-glorieta-juan-de-la-cruz-cardona-1,Calle 50 con Glorieta Juan de la Cruz Cardona,4.520406,-75.699199,estimated
 e-calle-51-con-calle-50-2,Calle 51 con Calle 50,4.511612,-75.688857,estimated
 e-calle-51-con-carrera-11a-1,Calle 51 con Carrera 11A,4.513087,-75.688210,estimated
 e-calle-51-con-carrera-11a-2,Calle 51 con Carrera 11A,4.513370,-75.688201,estimated
@@ -366,6 +363,7 @@ e-calle-51-con-carrera-15-2,Calle 51 con Carrera 15,4.515567,-75.689019,estimate
 e-calle-51-con-carrera-18-1,Calle 51 con Carrera 18 (CAI Tres Esquinas),4.517723,-75.690525,estimated
 e-calle-54-con-carrera-13-1,Calle 54 con Carrera 13,4.514106,-75.689426,estimated
 e-calle-57e-con-carrera-20-1,Calle 57E con Carrera 20,4.519290,-75.696689,estimated
+e-calle-6-norte-con-calle-9-norte-1,Calle 6 Norte con Calle 9 Norte,4.551195,-75.669934,estimated
 e-calle-67-cerca-de-calle-50-1,Calle 67 - Ciudadela Puerto Espejo 2 Etapa,4.514168,-75.713373,estimated
 e-calle-67-cerca-de-calle-50-2,Calle 67 - El Cielo,4.513009,-75.715639,estimated
 e-calle-67-cerca-de-calle-50-3,Calle 67 - Ínter Sur,4.513676,-75.714100,estimated
@@ -428,21 +426,22 @@ e-carrera-14-con-calle-24-norte-1,Carrera 14 con Calle 24 Norte,4.560556,-75.653
 e-carrera-14-con-calle-25-norte-1,Carrera 14 con Calle 25 Norte,4.561597,-75.652382,estimated
 e-carrera-14-con-calle-25-norte-2,Carrera 14 con Calle 25 Norte,4.561771,-75.652229,estimated
 e-carrera-14-con-calle-28-norte-1,Carrera 14 con Calle 28 Norte,4.565529,-75.649507,estimated
-e-carrera-14-con-calle-28-norte-2,Carrera 14 con Calle 28 Norte,4.565522,-75.649545,estimated
+e-carrera-14-con-calle-28-norte-2,Carrera 14 con Calle 28 Norte,4.565548,-75.649623,estimated
 e-carrera-14-con-calle-4-1,Carrera 14 con Calle 4,4.542377,-75.663182,estimated
 e-carrera-14-con-calle-8-1,Carrera 14 con Calle 8,4.538651,-75.666987,estimated
 e-carrera-14-con-calle-8-norte-1,Carrera 14 con Calle 8 Norte,4.549046,-75.660425,estimated
 e-carrera-14-con-calle-8-norte-2,Carrera 14 con Calle 8 Norte,4.548882,-75.660708,estimated
 e-carrera-14-con-calle-9-norte-1,Carrera 14 con Calle 9 Norte,4.549384,-75.659918,estimated
 e-carrera-14-con-calle-9-norte-2,Carrera 14 con Calle 9 Norte,4.550046,-75.659301,estimated
-e-carrera-14-con-calle-9-norte-3,Carrera 14 con Calle 9 Norte,4.549408,-75.659970,estimated
-e-carrera-14-con-calle-9-norte-4,Carrera 14 con Calle 9 Norte,4.549803,-75.659434,estimated
+e-carrera-14-con-calle-9-norte-3,Carrera 14 con Calle 9 Norte,4.549803,-75.659434,estimated
+e-carrera-14-con-calle-9-norte-4,Carrera 14 con Calle 9 Norte,4.549407,-75.660025,estimated
 e-carrera-14-con-carrera-13a-1,Carrera 14 con Carrera 13A,4.542983,-75.662938,estimated
 e-carrera-14-con-carrera-13a-2,Carrera 14 con Carrera 13A,4.542840,-75.662979,estimated
 e-carrera-14-con-carrera-13a-3,Carrera 14 con Carrera 13A,4.543372,-75.662856,estimated
 e-carrera-14-con-carrera-13a-5,Carrera 14 con Carrera 13A,4.543766,-75.662888,estimated
 e-carrera-14-con-carrera-14a-1,Carrera 14 con Carrera 14A,4.563582,-75.651167,estimated
 e-carrera-14-con-carrera-14a-3,Carrera 14 con Carrera 14A,4.563681,-75.651119,estimated
+e-carrera-14-con-carrera-14a-4,Carrera 14 con Carrera 14A,4.562219,-75.651697,estimated
 e-carrera-14-con-glorieta-alfredo-vasquez-cobo-1,Carrera 14 con Glorieta Alfredo Vásquez Cobo,4.570389,-75.647852,estimated
 e-carrera-14-con-glorieta-alfredo-vasquez-cobo-2,Carrera 14 con Glorieta Alfredo Vásquez Cobo,4.571488,-75.647732,estimated
 e-carrera-15-cerca-de-carrera-13-1,Carrera 15 - Bosques de Pinares,4.511740,-75.698309,estimated
@@ -465,9 +464,7 @@ e-carrera-18-cerca-de-carrera-18a-2,Carrera 18 - Cabo de La Vela,4.510373,-75.70
 e-carrera-18-cerca-de-carrera-18a-3,Carrera 18 - Barú,4.509117,-75.707417,estimated
 e-carrera-18-cerca-de-carrera-19-1,Carrera 18 - Arrayanes,4.516194,-75.692945,estimated
 e-carrera-18-cerca-de-carrera-19-2,Carrera 18 - Arrayanes,4.516529,-75.692512,estimated
-e-carrera-18-cerca-de-carrera-19-3,Carrera 18 - Arrayanes,4.516136,-75.692927,estimated
-e-carrera-18-cerca-de-carrera-19-4,Carrera 18 - Arrayanes,4.516290,-75.693324,estimated
-e-carrera-18-cerca-de-carrera-19-5,Carrera 18 - Arrayanes,4.516222,-75.693248,estimated
+e-carrera-18-cerca-de-carrera-19-3,Carrera 18 - Arrayanes,4.516290,-75.693324,estimated
 e-carrera-18-con-avenida-ancizar-lopez-1,Carrera 18 con Avenida Ancízar López,4.532571,-75.677861,estimated
 e-carrera-18-con-avenida-ancizar-lopez-3,Carrera 18 con Avenida Ancízar López,4.532049,-75.678480,estimated
 e-carrera-18-con-avenida-el-eden-1,Carrera 18 con Avenida El Edén,4.501395,-75.716236,estimated
@@ -624,7 +621,7 @@ e-carrera-25-con-calle-28-1,Carrera 25 con Calle 28,4.534516,-75.685599,estimate
 e-carrera-25-con-calle-50-1,Carrera 25 con Calle 50,4.521906,-75.693168,estimated
 e-carrera-26-con-calle-33-1,Carrera 26 con Calle 33,4.527602,-75.687772,estimated
 e-carrera-27-cerca-de-calle-25-1,Carrera 27 - Mirador del Quindío,4.538621,-75.697979,estimated
-e-carrera-27-cerca-de-calle-25-3,Carrera 27 - Mirador del Quindío,4.538609,-75.697548,estimated
+e-carrera-27-cerca-de-calle-25-2,Carrera 27 - Mirador del Quindío,4.538609,-75.697548,estimated
 e-carrera-27-con-calle-3-1,Carrera 27 con Calle 3,4.548441,-75.679206,estimated
 e-carrera-27-con-calle-31a-1,Carrera 27 con Calle 31A,4.540774,-75.686145,estimated
 e-carrera-27-con-calle-32-1,Carrera 27 con Calle 32,4.540955,-75.686252,estimated
@@ -702,14 +699,13 @@ e-cerca-de-calle-30-2,Sector La Esmeralda,4.531496,-75.708058,estimated
 e-cerca-de-calle-30-3,Sector La Adíela,4.531924,-75.705247,estimated
 e-cerca-de-calle-30-4,Sector La Adíela,4.531844,-75.705058,estimated
 e-cerca-de-calle-30-5,Sector La Esmeralda,4.531588,-75.707965,estimated
+e-cerca-de-calle-30-6,Sector Cooperativo,4.529092,-75.706161,estimated
 e-cerca-de-calle-30-7,Sector La Esmeralda,4.529153,-75.706345,estimated
 e-cerca-de-calle-30a-1,Sector Ciudadela El Sol,4.527882,-75.701407,estimated
-e-cerca-de-calle-30a-2,Sector Ciudadela El Sol,4.527949,-75.701467,estimated
 e-cerca-de-calle-31-1,Sector Gibraltar,4.524574,-75.711233,estimated
 e-cerca-de-calle-32-3,Sector Ciudad Dorada,4.528556,-75.703829,estimated
 e-cerca-de-calle-32-4,Sector Ciudad Dorada,4.528486,-75.703947,estimated
 e-cerca-de-calle-32-5,Sector Parque Residencial El Dorado,4.527090,-75.703928,estimated
-e-cerca-de-calle-32-6,Sector Cooperativo,4.528635,-75.705778,estimated
 e-cerca-de-calle-43-1,Sector Ciudadela Los Andes,4.543972,-75.691066,estimated
 e-cerca-de-calle-43-2,Sector Ciudadela Los Andes,4.544074,-75.691172,estimated
 e-cerca-de-calle-45-1,Sector El Pescador,4.534649,-75.646578,estimated
@@ -749,8 +745,7 @@ e-cerca-de-carrera-12-3,Sector Pinares,4.510786,-75.694065,estimated
 e-cerca-de-carrera-13-1,Sector Bosques de Pinares,4.511762,-75.695357,estimated
 e-cerca-de-carrera-13-2,Sector El Cantarito,4.451848,-75.778125,estimated
 e-cerca-de-carrera-13-3,Sector Bosques de Pinares,4.511326,-75.695248,estimated
-e-cerca-de-carrera-13-4,Sector Bosques de Pinares,4.511678,-75.695365,estimated
-e-cerca-de-carrera-13-5,Sector Bosques de Pinares,4.512458,-75.693572,estimated
+e-cerca-de-carrera-13-4,Sector Bosques de Pinares,4.512458,-75.693572,estimated
 e-cerca-de-carrera-15-1,Sector Portal de Pinares,4.511366,-75.700797,estimated
 e-cerca-de-carrera-18-1,Sector Balcones del Edén,4.515342,-75.695887,estimated
 e-cerca-de-carrera-19-1,Sector Parque de la Villa,4.516806,-75.695503,estimated
@@ -764,7 +759,6 @@ e-cerca-de-carrera-33-1,Sector Las Brisas,4.521554,-75.700862,estimated
 e-cerca-de-carrera-33-2,Sector Monteprado,4.532989,-75.693290,estimated
 e-cerca-de-carrera-33-3,Sector Ciudadela Altos de Agua Bonita,4.533155,-75.694263,estimated
 e-cerca-de-carrera-43-1,Sector Rufino J. Cuervo,4.523601,-75.705816,estimated
-e-cerca-de-carrera-43-2,Sector Rufino J. Cuervo,4.523668,-75.705769,estimated
 e-cerca-de-carrera-5-1,Sector María Cristina 3 Etapa,4.530901,-75.665946,estimated
 e-cerca-de-carrera-6-1,Cerca de Carrera 6,4.535126,-75.658418,estimated
 e-cerca-de-carrera-6-2,Sector La María,4.533277,-75.660330,estimated
@@ -776,7 +770,7 @@ e-cerca-de-curva-del-periodista-1,Sector Alto del Río,4.540542,-75.650359,estim
 e-cerca-de-curva-del-periodista-2,Sector El Tesoro Campestre,4.536550,-75.655998,estimated
 e-cerca-de-curva-del-periodista-3,Sector El Tesoro Campestre,4.535834,-75.657124,estimated
 e-cerca-de-curva-del-periodista-4,Sector El Tesoro Campestre,4.537467,-75.655021,estimated
-e-cerca-de-curva-del-periodista-8,Sector Alto del Río,4.538975,-75.652147,estimated
+e-cerca-de-curva-del-periodista-7,Sector Alto del Río,4.538975,-75.652147,estimated
 e-cerca-de-glorieta-joaquin-buitrago-1,Sector Buenos Aires Bajo,4.533073,-75.663078,estimated
 e-cerca-de-transversal-16-1,Cerca de Transversal 16,4.452146,-75.773419,estimated
 e-cerca-de-transversal-48b-1,Sector La Virginia,4.515822,-75.710136,estimated
@@ -785,7 +779,6 @@ e-cerca-de-transversal-48b-3,Sector La Virginia,4.516414,-75.707733,estimated
 e-cerca-de-transversal-48b-4,Sector La Virginia,4.515603,-75.709294,estimated
 e-cerca-de-transversal-48b-5,Sector La Virginia,4.515169,-75.710069,estimated
 e-cerca-de-via-a-montenegro-1,Sector Terraza Jardín,4.531538,-75.710171,estimated
-e-cerca-de-via-a-montenegro-2,Sector Terraza Jardín,4.531608,-75.710190,estimated
 e-cerca-de-via-al-eden-1,Cerca de Vía al Edén,4.456002,-75.766986,estimated
 e-cicolsa-1,Cicolsa,4.453313,-75.768461,estimated
 e-ciudad-milagro-1,Ciudad Milagro,4.502168,-75.698184,estimated
@@ -837,12 +830,8 @@ e-villa-alejandra-1,Villa Alejandra,4.520688,-75.704676,estimated
 e-villa-liliana-1,Villa Liliana,4.535223,-75.698976,estimated
 i-cai-granada-1,CAI Granada,4.542704,-75.673055,inventory
 i-cai-granada-2,CAI Granada,4.542507,-75.672226,inventory
-i-cai-granada-3,CAI Granada,4.542453,-75.672179,inventory
-i-cai-granada-4,CAI Granada,4.542708,-75.673129,inventory
 i-casd-1,CASD,4.547580,-75.676847,inventory
 i-casd-2,CASD,4.546449,-75.677307,inventory
-i-casd-3,CASD,4.546503,-75.677260,inventory
-i-casd-4,CASD,4.547509,-75.676861,inventory
 i-central-minorista-1,Central Minorista,4.540393,-75.683640,inventory
 i-colegio-maria-inmaculada-1,Colegio María Inmaculada,4.571041,-75.648871,inventory
 i-colegio-republica-de-francia-1,Colegio República de Francia,4.572633,-75.647273,inventory
@@ -853,12 +842,11 @@ i-hospital-del-sur-2,Hospital del Sur,4.514361,-75.701809,inventory
 i-hospital-del-sur-3,Hospital del Sur,4.514626,-75.702038,inventory
 i-hospital-del-sur-4,Hospital del Sur,4.515102,-75.702240,inventory
 i-hospital-del-sur-5,Hospital del Sur,4.513483,-75.701669,inventory
-i-hospital-del-sur-6,Hospital del Sur,4.513541,-75.701612,inventory
 i-hospital-san-juan-de-dios-1,Hospital San Juan de Dios,4.555620,-75.657235,inventory
 i-hospital-san-juan-de-dios-2,Hospital San Juan de Dios,4.557206,-75.656457,inventory
 i-hospital-san-juan-de-dios-3,Hospital San Juan de Dios,4.556415,-75.656834,inventory
-i-hospital-san-juan-de-dios-4,Hospital San Juan de Dios,4.556410,-75.656823,inventory
-i-hospital-san-juan-de-dios-5,Hospital San Juan de Dios,4.557183,-75.656564,inventory
+i-hospital-san-juan-de-dios-4,Hospital San Juan de Dios,4.557183,-75.656564,inventory
+i-hospital-san-juan-de-dios-5,Hospital San Juan de Dios,4.556347,-75.656733,inventory
 i-iglesia-maria-auxiliadora-1,Iglesia María Auxiliadora,4.545503,-75.676566,inventory
 i-iglesia-maria-auxiliadora-2,Iglesia María Auxiliadora,4.544856,-75.677045,inventory
 i-iglesia-maria-auxiliadora-3,Iglesia María Auxiliadora,4.545277,-75.677077,inventory
@@ -866,18 +854,16 @@ i-iglesia-san-francisco-1,Iglesia San Francisco,4.537866,-75.672417,inventory
 i-iglesia-san-francisco-2,Iglesia San Francisco,4.537452,-75.672037,inventory
 i-inem-1,INEM,4.550297,-75.667635,inventory
 i-inem-2,INEM,4.551092,-75.669103,inventory
-i-inem-3,INEM,4.551010,-75.669102,inventory
 i-los-naranjos-1,Los Naranjos,4.520454,-75.698815,inventory
-i-los-naranjos-2,Los Naranjos,4.520523,-75.698834,inventory
-i-los-naranjos-3,Los Naranjos,4.520297,-75.699077,inventory
-i-los-naranjos-4,Los Naranjos,4.520349,-75.699338,inventory
+i-los-naranjos-2,Los Naranjos,4.520297,-75.699077,inventory
+i-los-naranjos-3,Los Naranjos,4.520349,-75.699338,inventory
+i-los-naranjos-4,Los Naranjos,4.520290,-75.698710,inventory
 i-mercar-1,Mercar,4.527462,-75.713369,inventory
 i-mercar-2,Mercar,4.527315,-75.713407,inventory
 i-mercar-3,Mercar,4.528745,-75.712403,inventory
 i-mercar-4,Mercar,4.528616,-75.714002,inventory
 i-parque-fundadores-1,Parque Fundadores,4.547317,-75.661772,inventory
 i-parque-fundadores-2,Parque Fundadores,4.548121,-75.661379,inventory
-i-parque-fundadores-3,Parque Fundadores,4.547320,-75.661787,inventory
 i-terminal-de-transportes-1,Terminal de Transportes,4.527559,-75.683813,inventory
 i-terminal-de-transportes-2,Terminal de Transportes,4.526894,-75.683537,inventory
 i-unicentro-1,Unicentro,4.540071,-75.665382,inventory

@@ -136,7 +136,7 @@ basa-2,basa-2,0,47,i-hospital-san-juan-de-dios-3,17638.2,4051,El Caimo
 basa-2,basa-2,0,48,osm-12136791683,18075.4,4167,El Caimo
 basa-2,basa-2,0,49,e-carrera-14-con-calle-9-norte-2,18402.5,4254,El Caimo
 basa-2,basa-2,0,50,e-carrera-14-con-calle-8-norte-2,18608.2,4308,El Caimo
-basa-2,basa-2,0,51,i-parque-fundadores-3,18819.5,4364,El Caimo
+basa-2,basa-2,0,51,i-parque-fundadores-1,18819.5,4364,El Caimo
 basa-2,basa-2,0,52,osm-1394801514,18986.1,4409,El Caimo
 basa-2,basa-2,0,53,e-carrera-14-con-carrera-13a-5,19232.8,4474,El Caimo
 basa-2,basa-2,0,54,osm-4538260147,19649.3,4584,El Caimo
@@ -167,7 +167,7 @@ basa-2,basa-2,0,78,e-via-a-el-caimo-2,27299.0,6484,El Caimo
 basa-2,basa-2,0,79,e-autopista-del-cafe-cerca-de-via-a-el-caimo-1,28291.2,6639,El Caimo
 basa-2,basa-2,0,80,e-autopista-del-cafe-2,29283.4,6793,El Caimo
 basa-2,basa-2,0,81,osm-5706108342,30275.7,6948,El Caimo
-basa-2,basa-2,0,82,e-autopista-del-cafe-3,31081.9,7074,El Caimo
+basa-2,basa-2,0,82,e-autopista-del-cafe-1,31081.9,7074,El Caimo
 basa-2,basa-2,0,83,e-el-caimo-1,31888.2,7200,El Caimo
 basa-3,basa-3,0,1,e-rojas-pinilla-1,0.0,0,Centro de Convenciones
 basa-3,basa-3,0,2,e-calle-30-cerca-de-calle-30a-1,297.9,68,Centro de Convenciones
@@ -203,7 +203,7 @@ basa-3,basa-3,0,31,i-hospital-san-juan-de-dios-3,9214.5,2102,Rojas Pinilla
 basa-3,basa-3,0,32,osm-12136791683,9648.2,2201,Rojas Pinilla
 basa-3,basa-3,0,33,e-carrera-14-con-calle-10-norte-1,9893.3,2257,Rojas Pinilla
 basa-3,basa-3,0,34,e-carrera-14-con-calle-8-norte-1,10142.9,2314,Rojas Pinilla
-basa-3,basa-3,0,35,i-parque-fundadores-3,10392.5,2371,Rojas Pinilla
+basa-3,basa-3,0,35,i-parque-fundadores-1,10392.5,2371,Rojas Pinilla
 basa-3,basa-3,0,36,osm-1394801514,10561.6,2409,Rojas Pinilla
 basa-3,basa-3,0,37,e-calle-2-cerca-de-avenida-las-palmas-2,11039.0,2518,Rojas Pinilla
 basa-3,basa-3,0,38,e-calle-2-con-glorieta-pedro-alcantara-herran-2,11249.9,2567,Rojas Pinilla
@@ -262,13 +262,13 @@ basa-4,basa-4,0,36,e-calle-5-norte-con-calle-6-norte-1,9918.0,2449,Hospital San 
 basa-4,basa-4,0,37,i-inem-1,10363.2,2559,Hospital San Juan de Dios
 basa-4,basa-4,0,38,i-inem-2,10549.2,2605,Hospital San Juan de Dios
 basa-4,basa-4,0,39,e-calle-5-norte-con-carrera-23-1,10893.8,2690,Hospital San Juan de Dios
-basa-4,basa-4,0,40,i-inem-3,11273.5,2784,Hospital San Juan de Dios
+basa-4,basa-4,0,40,e-calle-6-norte-con-calle-9-norte-1,11171.0,2759,Hospital San Juan de Dios
 basa-4,basa-4,0,41,osm-11149235271,11591.7,2863,Hospital San Juan de Dios
 basa-4,basa-4,0,42,e-calle-10-norte-con-calle-10a-norte-1,11994.1,2962,Hospital San Juan de Dios
 basa-4,basa-4,0,43,e-calle-10-norte-con-carrera-15-1,12294.0,3036,Hospital San Juan de Dios
 basa-4,basa-4,0,44,osm-7229165223,12580.5,3107,Hospital San Juan de Dios
 basa-4,basa-4,0,45,e-carrera-14-con-calle-15-norte-1,12813.5,3164,Hospital San Juan de Dios
-basa-4,basa-4,0,46,i-hospital-san-juan-de-dios-4,13124.5,3241,Hospital San Juan de Dios
+basa-4,basa-4,0,46,i-hospital-san-juan-de-dios-3,13124.5,3241,Hospital San Juan de Dios
 basa-4,basa-4,0,47,osm-12174116675,13401.9,3310,Puerto Espejo
 basa-4,basa-4,0,48,e-calle-19-norte-con-calle-19a-norte-3,13726.6,3390,Puerto Espejo
 basa-4,basa-4,0,49,osm-11149235272,14005.7,3459,Puerto Espejo
@@ -277,13 +277,13 @@ basa-4,basa-4,0,51,e-avenida-19-de-enero-con-calle-10-norte-1,14737.5,3640,Puert
 basa-4,basa-4,0,52,i-inem-1,14968.5,3697,Puerto Espejo
 basa-4,basa-4,0,53,i-inem-2,15150.0,3741,Puerto Espejo
 basa-4,basa-4,0,54,e-calle-5-norte-con-carrera-23-1,15499.1,3828,Puerto Espejo
-basa-4,basa-4,0,55,i-inem-3,15879.5,3922,Puerto Espejo
+basa-4,basa-4,0,55,e-calle-6-norte-con-calle-9-norte-1,15777.1,3896,Puerto Espejo
 basa-4,basa-4,0,56,osm-11149235271,16197.8,4000,Puerto Espejo
 basa-4,basa-4,0,57,e-calle-10-norte-con-calle-10a-norte-1,16600.2,4100,Puerto Espejo
 basa-4,basa-4,0,58,e-calle-10-norte-con-carrera-15-1,16900.3,4174,Puerto Espejo
 basa-4,basa-4,0,59,e-carrera-14-con-calle-9-norte-2,17105.8,4224,Puerto Espejo
 basa-4,basa-4,0,60,e-carrera-14-con-calle-8-norte-2,17310.3,4275,Puerto Espejo
-basa-4,basa-4,0,61,i-parque-fundadores-3,17519.8,4327,Puerto Espejo
+basa-4,basa-4,0,61,i-parque-fundadores-1,17519.8,4327,Puerto Espejo
 basa-4,basa-4,0,62,osm-1394801514,17686.5,4368,Puerto Espejo
 basa-4,basa-4,0,63,e-carrera-14-con-carrera-13a-5,17931.7,4428,Puerto Espejo
 basa-4,basa-4,0,64,e-calle-2-cerca-de-avenida-las-palmas-2,18187.5,4492,Puerto Espejo
@@ -306,9 +306,9 @@ basa-4,basa-4,0,80,e-carrera-19-con-carrera-20-2,22752.3,5619,Puerto Espejo
 basa-4,basa-4,0,81,e-calle-50-con-carrera-19-2,23124.3,5711,Puerto Espejo
 basa-4,basa-4,0,82,e-calle-50-con-carrera-25-2,23411.9,5782,Puerto Espejo
 basa-4,basa-4,0,83,e-calle-50-con-carrera-30-2,23713.2,5856,Puerto Espejo
-basa-4,basa-4,0,84,i-los-naranjos-2,24075.0,5946,Puerto Espejo
+basa-4,basa-4,0,84,i-los-naranjos-1,24075.0,5946,Puerto Espejo
 basa-4,basa-4,0,85,e-calle-50-con-carrera-30-3,24362.7,6017,Puerto Espejo
-basa-4,basa-4,0,86,e-calle-50-cerca-de-avenida-montecarlo-4,24597.0,6074,Puerto Espejo
+basa-4,basa-4,0,86,e-calle-50-cerca-de-avenida-montecarlo-2,24660.5,6090,Puerto Espejo
 basa-4,basa-4,0,87,e-transversal-48b-cerca-de-calle-50-2,24958.4,6164,Puerto Espejo
 basa-4,basa-4,0,88,e-cerca-de-transversal-48b-3,25256.2,6237,Puerto Espejo
 basa-4,basa-4,0,89,e-cerca-de-transversal-48b-4,25554.1,6311,Puerto Espejo
@@ -382,10 +382,10 @@ basa-5,basa-5,0,59,e-carrera-19-con-calle-48-1,17128.9,4448,Los Quindos
 basa-5,basa-5,0,60,e-calle-48-con-carrera-22-1,17449.6,4531,Los Quindos
 basa-5,basa-5,0,61,e-calle-50-con-carrera-25-4,17880.4,4643,Los Quindos
 basa-5,basa-5,0,62,e-calle-50-con-carrera-30-2,18145.6,4712,Los Quindos
-basa-5,basa-5,0,63,i-los-naranjos-2,18507.5,4806,Los Quindos
-basa-5,basa-5,0,64,e-calle-50-con-carrera-33-1,18708.9,4858,Los Quindos
+basa-5,basa-5,0,63,i-los-naranjos-1,18507.5,4806,Los Quindos
+basa-5,basa-5,0,64,e-carrera-33-con-calle-50-2,18848.3,4895,Los Quindos
 basa-5,basa-5,0,65,e-cerca-de-calle-49-2,19189.1,4983,Los Quindos
-basa-5,basa-5,0,66,e-cerca-de-carrera-43-2,19529.9,5072,Los Quindos
+basa-5,basa-5,0,66,e-cerca-de-carrera-43-1,19529.9,5072,Los Quindos
 basa-5,basa-5,0,67,e-los-quindos-1,19870.7,5160,Los Quindos
 basa-6,basa-6,0,1,e-bosques-de-gibraltar-1,0.0,0,Colegio San Luis Rey
 basa-6,basa-6,0,2,e-cerca-de-calle-49-3,306.7,70,Colegio San Luis Rey
@@ -418,7 +418,7 @@ basa-6,basa-6,0,28,i-parque-fundadores-1,7455.0,1707,Colegio San Luis Rey
 basa-6,basa-6,0,29,e-carrera-14-con-calle-9-norte-1,7769.1,1779,Colegio San Luis Rey
 basa-6,basa-6,0,30,osm-7229165223,8086.4,1851,Colegio San Luis Rey
 basa-6,basa-6,0,31,e-carrera-14-con-calle-15-norte-1,8318.9,1905,Colegio San Luis Rey
-basa-6,basa-6,0,32,i-hospital-san-juan-de-dios-4,8628.1,1975,Colegio San Luis Rey
+basa-6,basa-6,0,32,i-hospital-san-juan-de-dios-3,8628.1,1975,Colegio San Luis Rey
 basa-6,basa-6,0,33,osm-12156732298,8908.1,2040,Colegio San Luis Rey
 basa-6,basa-6,0,34,e-carrera-14-con-calle-24-norte-1,9228.3,2113,Colegio San Luis Rey
 basa-6,basa-6,0,35,osm-12174059857,9655.4,2211,Colegio San Luis Rey
@@ -571,7 +571,7 @@ basa-9,basa-9,0,17,i-hospital-del-sur-2,10928.4,1424,Proviteq
 basa-9,basa-9,0,18,e-avenida-montecarlo-cerca-de-calle-50-4,11207.4,1478,Proviteq
 basa-9,basa-9,0,19,e-avenida-montecarlo-cerca-de-calle-50-1,11427.6,1521,Proviteq
 basa-9,basa-9,0,20,e-avenida-montecarlo-con-glorieta-nicolas-macias-1,11741.4,1583,Proviteq
-basa-9,basa-9,0,21,i-los-naranjos-3,12044.5,1642,Proviteq
+basa-9,basa-9,0,21,i-los-naranjos-2,12044.5,1642,Proviteq
 basa-9,basa-9,0,22,e-carrera-31-cerca-de-avenida-tigreros-1,12351.7,1702,Proviteq
 basa-9,basa-9,0,23,e-carrera-31-con-calle-48-1,12601.4,1751,Proviteq
 basa-9,basa-9,0,24,e-carrera-31-con-carrera-29-1,12956.5,1820,Proviteq
@@ -588,14 +588,14 @@ basa-9,basa-9,0,34,e-calle-23-con-carrera-21-1,16393.1,2492,Proviteq
 basa-9,basa-9,0,35,e-carrera-23-con-calle-22-2,16644.7,2541,Proviteq
 basa-9,basa-9,0,36,e-carrera-23-con-calle-17-1,17011.2,2613,Proviteq
 basa-9,basa-9,0,37,e-carrera-23-con-avenida-del-arriero-2,17296.5,2669,Proviteq
-basa-9,basa-9,0,38,i-cai-granada-3,17574.7,2723,Proviteq
+basa-9,basa-9,0,38,i-cai-granada-2,17574.7,2723,Proviteq
 basa-9,basa-9,0,39,e-carrera-23-con-calle-3-1,17932.1,2793,Proviteq
 basa-9,basa-9,0,40,e-calle-3-con-avenida-guillermo-leon-valencia-1,18267.3,2858,Proviteq
 basa-9,basa-9,0,41,e-avenida-las-palmas-con-carrera-18-2,18609.2,2925,Proviteq
 basa-9,basa-9,0,42,e-carrera-14-con-calle-4-1,18923.4,2987,Proviteq
 basa-9,basa-9,0,43,osm-5889416155,19237.5,3048,Proviteq
 basa-9,basa-9,0,44,i-parque-fundadores-1,19480.1,3096,Proviteq
-basa-9,basa-9,0,45,e-carrera-14-con-calle-9-norte-4,19865.4,3171,Proviteq
+basa-9,basa-9,0,45,e-carrera-14-con-calle-9-norte-3,19865.4,3171,Proviteq
 basa-9,basa-9,0,46,osm-12591760257,20123.0,3221,Proviteq
 basa-9,basa-9,0,47,e-calle-10-norte-con-calle-10a-norte-2,20378.2,3271,Proviteq
 basa-9,basa-9,0,48,e-avenida-19-de-enero-con-calle-10-norte-3,20863.3,3366,Proviteq
@@ -612,8 +612,8 @@ basa-9,basa-9,0,58,e-avenida-19-de-enero-cerca-de-carrera-19a-2,24027.3,3984,Cic
 basa-9,basa-9,0,59,e-avenida-19-de-enero-con-calle-10-norte-1,24398.1,4057,Cicolsa
 basa-9,basa-9,0,60,e-calle-10-norte-con-calle-10a-norte-1,24747.0,4125,Cicolsa
 basa-9,basa-9,0,61,e-calle-10-norte-con-carrera-15-1,25047.3,4184,Cicolsa
-basa-9,basa-9,0,62,e-carrera-14-con-calle-9-norte-3,25351.8,4243,Cicolsa
-basa-9,basa-9,0,63,i-parque-fundadores-3,25666.2,4305,Cicolsa
+basa-9,basa-9,0,62,e-carrera-14-con-calle-9-norte-4,25356.7,4244,Cicolsa
+basa-9,basa-9,0,63,i-parque-fundadores-1,25666.2,4305,Cicolsa
 basa-9,basa-9,0,64,osm-1394801514,25832.3,4337,Cicolsa
 basa-9,basa-9,0,65,e-carrera-14-con-carrera-13a-5,26081.1,4386,Cicolsa
 basa-9,basa-9,0,66,e-calle-2-cerca-de-avenida-las-palmas-2,26316.5,4432,Cicolsa
@@ -638,7 +638,7 @@ basa-9,basa-9,0,84,e-avenida-tigreros-con-calle-30a-1,31935.3,5530,Cicolsa
 basa-9,basa-9,0,85,e-avenida-tigreros-con-carrera-29-1,32208.6,5584,Cicolsa
 basa-9,basa-9,0,86,e-avenida-tigreros-con-calle-48-1,32448.6,5631,Cicolsa
 basa-9,basa-9,0,87,e-avenida-tigreros-con-calle-49a-1,32738.6,5687,Cicolsa
-basa-9,basa-9,0,88,i-los-naranjos-4,33028.6,5744,Cicolsa
+basa-9,basa-9,0,88,i-los-naranjos-3,33028.6,5744,Cicolsa
 basa-9,basa-9,0,89,e-avenida-montecarlo-con-glorieta-nicolas-macias-2,33378.7,5812,Cicolsa
 basa-9,basa-9,0,90,e-avenida-montecarlo-cerca-de-calle-50-6,33728.8,5881,Cicolsa
 basa-9,basa-9,0,91,i-hospital-del-sur-1,34079.0,5949,Cicolsa
@@ -695,7 +695,7 @@ basa-18,basa-18,0,28,i-parque-fundadores-1,8062.3,2047,Oro Negro
 basa-18,basa-18,0,29,e-carrera-14-con-calle-9-norte-1,8377.2,2127,Oro Negro
 basa-18,basa-18,0,30,osm-7229165223,8691.8,2207,Oro Negro
 basa-18,basa-18,0,31,osm-12136791683,8802.0,2235,Oro Negro
-basa-18,basa-18,0,32,i-hospital-san-juan-de-dios-4,9232.8,2345,Oro Negro
+basa-18,basa-18,0,32,i-hospital-san-juan-de-dios-3,9232.8,2345,Oro Negro
 basa-18,basa-18,0,33,osm-12156732298,9513.8,2416,Oro Negro
 basa-18,basa-18,0,34,i-cruz-roja-1,9769.5,2481,Oro Negro
 basa-18,basa-18,0,35,e-carrera-14-con-calle-25-norte-1,10015.2,2543,Oro Negro
@@ -746,7 +746,7 @@ basa-18,basa-18,0,79,e-calle-48-con-carrera-20-3,22788.9,5787,Bosques de Gibralt
 basa-18,basa-18,0,80,e-calle-48-con-carrera-23-2,23076.1,5860,Bosques de Gibraltar
 basa-18,basa-18,0,81,e-carrera-25-con-calle-50-1,23333.6,5925,Bosques de Gibraltar
 basa-18,basa-18,0,82,osm-5585466842,23776.8,6038,Bosques de Gibraltar
-basa-18,basa-18,0,83,i-los-naranjos-2,23991.1,6092,Bosques de Gibraltar
+basa-18,basa-18,0,83,i-los-naranjos-4,23991.1,6092,Bosques de Gibraltar
 basa-18,basa-18,0,84,e-carrera-33-con-calle-50-2,24321.6,6176,Bosques de Gibraltar
 basa-18,basa-18,0,85,e-cerca-de-calle-49-6,24656.0,6261,Bosques de Gibraltar
 basa-18,basa-18,0,86,e-cerca-de-calle-48-2,24988.4,6346,Bosques de Gibraltar
@@ -775,10 +775,10 @@ basa-24,basa-24,0,19,osm-12207058002,6943.3,1460,Armenia por Avenida Bolívar
 basa-24,basa-24,0,20,e-carrera-14-con-calle-4-1,7273.4,1541,Armenia por Avenida Bolívar
 basa-24,basa-24,0,21,osm-5889416155,7603.5,1622,Armenia por Avenida Bolívar
 basa-24,basa-24,0,22,i-parque-fundadores-1,7846.0,1682,Armenia por Avenida Bolívar
-basa-24,basa-24,0,23,e-carrera-14-con-calle-9-norte-4,8231.3,1777,Armenia por Avenida Bolívar
+basa-24,basa-24,0,23,e-carrera-14-con-calle-9-norte-3,8231.3,1777,Armenia por Avenida Bolívar
 basa-24,basa-24,0,24,osm-7229165223,8478.5,1838,Armenia por Avenida Bolívar
 basa-24,basa-24,0,25,e-carrera-14-con-calle-16-norte-2,8821.4,1922,Armenia por Avenida Bolívar
-basa-24,basa-24,0,26,i-hospital-san-juan-de-dios-4,9022.2,1972,Armenia por Avenida Bolívar
+basa-24,basa-24,0,26,i-hospital-san-juan-de-dios-3,9022.2,1972,Armenia por Avenida Bolívar
 basa-24,basa-24,0,27,osm-12156732298,9300.5,2040,Armenia por Avenida Bolívar
 basa-24,basa-24,0,28,e-carrera-14-con-calle-24-norte-1,9622.5,2119,Armenia por Avenida Bolívar
 basa-24,basa-24,0,29,e-calle-26-norte-cerca-de-carrera-14-2,9925.1,2194,Armenia por Avenida Bolívar
@@ -804,7 +804,7 @@ basa-24,basa-24,0,48,e-cerca-de-carrera-6-5,15832.9,3648,Calarcá
 basa-24,basa-24,0,49,e-cerca-de-carrera-6-6,16133.8,3722,Calarcá
 basa-24,basa-24,0,50,e-cerca-de-curva-del-periodista-3,16434.7,3796,Calarcá
 basa-24,basa-24,0,51,e-cerca-de-curva-del-periodista-4,16735.7,3870,Calarcá
-basa-24,basa-24,0,52,e-cerca-de-curva-del-periodista-8,17144.7,3954,Calarcá
+basa-24,basa-24,0,52,e-cerca-de-curva-del-periodista-7,17144.7,3954,Calarcá
 basa-24,basa-24,0,53,e-via-rural-2,17738.8,4040,Calarcá
 basa-24,basa-24,0,54,e-cerca-de-calle-45-2,18088.2,4091,Calarcá
 basa-24,basa-24,0,55,e-calle-39-con-carrera-29-1,18757.3,4201,Calarcá
@@ -866,7 +866,7 @@ basa-25,basa-25,0,52,e-carrera-8-con-carrera-10a-1,17317.7,3651,Calarcá
 basa-25,basa-25,0,53,e-carrera-8-cerca-de-carrera-10a-1,17565.4,3707,Calarcá
 basa-25,basa-25,0,54,e-carrera-8-con-calle-50-1,17884.9,3780,Calarcá
 basa-25,basa-25,0,55,e-calle-50-cerca-de-calle-51-4,18213.2,3854,Calarcá
-basa-25,basa-25,0,56,e-calle-50-cerca-de-calle-51-5,18541.5,3929,Calarcá
+basa-25,basa-25,0,56,e-calle-50-cerca-de-carrera-15-1,18541.5,3929,Calarcá
 basa-25,basa-25,0,57,e-calle-50-con-carrera-18-1,18950.3,4022,Calarcá
 basa-25,basa-25,0,58,osm-5394536996,19197.9,4078,Calarcá
 basa-25,basa-25,0,59,e-carrera-18-con-calle-41-2,19537.7,4155,Calarcá
@@ -889,7 +889,7 @@ basa-25,basa-25,0,75,e-cerca-de-carrera-6-5,24258.0,5227,Calarcá
 basa-25,basa-25,0,76,e-cerca-de-carrera-6-6,24558.9,5295,Calarcá
 basa-25,basa-25,0,77,e-cerca-de-curva-del-periodista-3,24859.8,5364,Calarcá
 basa-25,basa-25,0,78,e-cerca-de-curva-del-periodista-4,25160.8,5432,Calarcá
-basa-25,basa-25,0,79,e-cerca-de-curva-del-periodista-8,25569.9,5510,Calarcá
+basa-25,basa-25,0,79,e-cerca-de-curva-del-periodista-7,25569.9,5510,Calarcá
 basa-25,basa-25,0,80,e-via-rural-2,26163.9,5589,Calarcá
 basa-25,basa-25,0,81,e-cerca-de-calle-45-2,26513.3,5636,Calarcá
 basa-25,basa-25,0,82,e-calle-39-con-carrera-29-1,27182.4,5738,Calarcá
@@ -902,12 +902,12 @@ basa-28,basa-28,0,2,e-carrera-22-con-carrera-23-1,351.7,102,Portal de Pinares
 basa-28,basa-28,0,3,e-calle-19-norte-con-carrera-19a-2,692.2,202,Portal de Pinares
 basa-28,basa-28,0,4,e-calle-19a-norte-con-calle-19-norte-1,1002.3,292,Portal de Pinares
 basa-28,basa-28,0,5,e-calle-19-norte-con-calle-18-norte-2,1329.0,387,Portal de Pinares
-basa-28,basa-28,0,6,i-hospital-san-juan-de-dios-5,1592.0,464,Portal de Pinares
+basa-28,basa-28,0,6,i-hospital-san-juan-de-dios-4,1592.0,464,Portal de Pinares
 basa-28,basa-28,0,7,e-carrera-14-con-calle-16-norte-1,1853.2,540,Portal de Pinares
 basa-28,basa-28,0,8,osm-12136791683,2117.8,617,Portal de Pinares
 basa-28,basa-28,0,9,e-carrera-14-con-calle-10-norte-1,2363.8,688,Portal de Pinares
 basa-28,basa-28,0,10,e-carrera-14-con-calle-8-norte-2,2642.3,770,Portal de Pinares
-basa-28,basa-28,0,11,i-parque-fundadores-3,2854.6,831,Portal de Pinares
+basa-28,basa-28,0,11,i-parque-fundadores-1,2854.6,831,Portal de Pinares
 basa-28,basa-28,0,12,osm-1394801514,3024.5,881,Portal de Pinares
 basa-28,basa-28,0,13,e-carrera-14-con-carrera-13a-1,3354.5,977,Portal de Pinares
 basa-28,basa-28,0,14,osm-4538260147,3684.6,1073,Portal de Pinares
@@ -925,7 +925,7 @@ basa-28,basa-28,0,25,e-carrera-23-con-calle-36-2,6825.2,1988,Portal de Pinares
 basa-28,basa-28,0,26,e-carrera-19-con-calle-41-2,7154.2,2084,Portal de Pinares
 basa-28,basa-28,0,27,osm-5794657866,7483.2,2180,Portal de Pinares
 basa-28,basa-28,0,28,e-carrera-19-con-calle-49-2,7739.0,2254,Portal de Pinares
-basa-28,basa-28,0,29,e-carrera-19-con-carrera-20-3,8049.1,2344,Portal de Pinares
+basa-28,basa-28,0,29,e-carrera-19-con-carrera-20-2,8049.1,2344,Portal de Pinares
 basa-28,basa-28,0,30,e-carrera-18-cerca-de-carrera-19-2,8359.1,2435,Portal de Pinares
 basa-28,basa-28,0,31,e-carrera-18-con-carrera-19-1,8675.2,2527,Portal de Pinares
 basa-28,basa-28,0,32,e-carrera-18-con-avenida-tigreros-1,8984.8,2617,Portal de Pinares
@@ -938,7 +938,7 @@ basa-28,basa-28,0,38,e-cerca-de-carrera-11-1,10827.5,3154,Mercedes del Norte
 basa-28,basa-28,0,39,e-carrera-11-con-calle-55-4,11043.0,3216,Mercedes del Norte
 basa-28,basa-28,0,40,e-calle-51-con-calle-50-2,11431.6,3330,Mercedes del Norte
 basa-28,basa-28,0,41,e-calle-50-cerca-de-calle-51-4,11733.0,3417,Mercedes del Norte
-basa-28,basa-28,0,42,e-calle-50-cerca-de-calle-51-5,12060.2,3513,Mercedes del Norte
+basa-28,basa-28,0,42,e-calle-50-cerca-de-carrera-15-1,12060.2,3513,Mercedes del Norte
 basa-28,basa-28,0,43,e-calle-50-con-carrera-18-2,12382.7,3607,Mercedes del Norte
 basa-28,basa-28,0,44,osm-5394536996,12699.7,3699,Mercedes del Norte
 basa-28,basa-28,0,45,e-carrera-18-con-calle-44-2,12945.4,3771,Mercedes del Norte
@@ -961,7 +961,7 @@ basa-28,basa-28,0,61,i-parque-fundadores-1,17663.6,5145,Mercedes del Norte
 basa-28,basa-28,0,62,e-carrera-14-con-calle-9-norte-1,17972.8,5235,Mercedes del Norte
 basa-28,basa-28,0,63,osm-7229165223,18289.4,5327,Mercedes del Norte
 basa-28,basa-28,0,64,e-carrera-14-con-calle-16-norte-2,18633.2,5427,Mercedes del Norte
-basa-28,basa-28,0,65,i-hospital-san-juan-de-dios-4,18836.5,5486,Mercedes del Norte
+basa-28,basa-28,0,65,i-hospital-san-juan-de-dios-3,18836.5,5486,Mercedes del Norte
 basa-28,basa-28,0,66,osm-12174116675,19104.3,5564,Mercedes del Norte
 basa-28,basa-28,0,67,e-calle-19-norte-con-calle-19a-norte-3,19431.1,5660,Mercedes del Norte
 basa-28,basa-28,0,68,e-calle-19-norte-con-carrera-19a-4,19769.9,5758,Mercedes del Norte
@@ -999,10 +999,10 @@ basa-31,basa-31,0,28,osm-12207058002,7641.8,1507,Hospital San Juan de Dios
 basa-31,basa-31,0,29,e-carrera-14-con-calle-4-1,7971.0,1572,Hospital San Juan de Dios
 basa-31,basa-31,0,30,osm-5889416155,8300.3,1637,Hospital San Juan de Dios
 basa-31,basa-31,0,31,i-parque-fundadores-1,8544.7,1685,Hospital San Juan de Dios
-basa-31,basa-31,0,32,e-carrera-14-con-calle-9-norte-4,8929.5,1761,Hospital San Juan de Dios
+basa-31,basa-31,0,32,e-carrera-14-con-calle-9-norte-3,8929.5,1761,Hospital San Juan de Dios
 basa-31,basa-31,0,33,osm-7229165223,9176.3,1810,Hospital San Juan de Dios
 basa-31,basa-31,0,34,e-carrera-14-con-calle-15-norte-1,9409.5,1856,Hospital San Juan de Dios
-basa-31,basa-31,0,35,i-hospital-san-juan-de-dios-4,9718.5,1917,Hospital San Juan de Dios
+basa-31,basa-31,0,35,i-hospital-san-juan-de-dios-3,9718.5,1917,Hospital San Juan de Dios
 basa-31,basa-31,0,36,osm-12174116675,10003.3,1973,Guaduales de la Villa
 basa-31,basa-31,0,37,e-calle-19-norte-con-calle-19a-norte-3,10330.2,2037,Guaduales de la Villa
 basa-31,basa-31,0,38,e-calle-19-norte-con-carrera-19a-1,10595.1,2089,Guaduales de la Villa
@@ -1016,8 +1016,8 @@ basa-31,basa-31,0,45,e-avenida-19-de-enero-cerca-de-carrera-19a-3,12892.4,2542,G
 basa-31,basa-31,0,46,e-avenida-19-de-enero-con-calle-10-norte-1,13351.8,2633,Guaduales de la Villa
 basa-31,basa-31,0,47,e-calle-10-norte-con-calle-10a-norte-1,13688.7,2700,Guaduales de la Villa
 basa-31,basa-31,0,48,e-calle-10-norte-con-carrera-15-1,13988.9,2759,Guaduales de la Villa
-basa-31,basa-31,0,49,e-carrera-14-con-calle-9-norte-3,14291.1,2818,Guaduales de la Villa
-basa-31,basa-31,0,50,i-parque-fundadores-3,14602.2,2880,Guaduales de la Villa
+basa-31,basa-31,0,49,e-carrera-14-con-calle-9-norte-4,14296.0,2819,Guaduales de la Villa
+basa-31,basa-31,0,50,i-parque-fundadores-1,14602.2,2880,Guaduales de la Villa
 basa-31,basa-31,0,51,osm-1394801514,14770.2,2913,Guaduales de la Villa
 basa-31,basa-31,0,52,e-carrera-14-con-carrera-13a-5,15018.2,2962,Guaduales de la Villa
 basa-31,basa-31,0,53,e-calle-2-cerca-de-avenida-las-palmas-2,15266.2,3011,Guaduales de la Villa
@@ -1051,7 +1051,7 @@ basa-31,basa-31,0,80,e-avenida-montecarlo-cerca-de-calle-50-2,22959.7,4528,Guadu
 basa-31,basa-31,0,81,e-avenida-montecarlo-cerca-de-calle-50-6,23224.7,4580,Guaduales de la Villa
 basa-31,basa-31,0,82,i-hospital-del-sur-4,23482.2,4631,Guaduales de la Villa
 basa-31,basa-31,0,83,i-hospital-del-sur-5,23672.3,4668,Guaduales de la Villa
-basa-31,basa-31,0,84,i-hospital-del-sur-6,24002.6,4733,Guaduales de la Villa
+basa-31,basa-31,0,84,e-avenida-montecarlo-con-glorieta-manuel-a-vallejo-v-1,23919.5,4717,Guaduales de la Villa
 basa-31,basa-31,0,85,e-guaduales-de-la-villa-2,24337.2,4800,Guaduales de la Villa
 basa-32,basa-32,0,1,e-ciudad-milagro-1,0.0,0,Hospital San Juan de Dios
 basa-32,basa-32,0,2,e-carrera-10a-cerca-de-carrera-11-3,344.2,70,Hospital San Juan de Dios
@@ -1118,7 +1118,7 @@ basa-32,basa-32,0,62,e-calle-10-norte-con-calle-10a-norte-1,17440.7,4039,Ciudad 
 basa-32,basa-32,0,63,e-calle-10-norte-con-carrera-15-1,17741.3,4109,Ciudad Milagro
 basa-32,basa-32,0,64,e-carrera-14-con-calle-9-norte-2,17953.5,4158,Ciudad Milagro
 basa-32,basa-32,0,65,e-carrera-14-con-calle-8-norte-2,18158.9,4206,Ciudad Milagro
-basa-32,basa-32,0,66,i-parque-fundadores-3,18367.7,4254,Ciudad Milagro
+basa-32,basa-32,0,66,i-parque-fundadores-1,18367.7,4254,Ciudad Milagro
 basa-32,basa-32,0,67,osm-1394801514,18534.9,4293,Ciudad Milagro
 basa-32,basa-32,0,68,e-carrera-14-con-carrera-13a-5,18780.9,4350,Ciudad Milagro
 basa-32,basa-32,0,69,e-calle-2-cerca-de-avenida-las-palmas-2,19041.0,4410,Ciudad Milagro
@@ -1169,7 +1169,7 @@ basa-33,basa-33,0,20,e-carrera-18-cerca-de-carrera-15-1,13833.5,2124,Terminal de
 basa-33,basa-33,0,21,e-carrera-18-con-glorieta-manuel-a-vallejo-v-1,14142.1,2199,Terminal de Transportes
 basa-33,basa-33,0,22,e-carrera-18-cerca-de-carrera-15-3,14515.7,2290,Terminal de Transportes
 basa-33,basa-33,0,23,e-cerca-de-carrera-18-1,14854.5,2372,Terminal de Transportes
-basa-33,basa-33,0,24,e-carrera-18-cerca-de-carrera-19-3,15193.3,2454,Terminal de Transportes
+basa-33,basa-33,0,24,e-carrera-18-cerca-de-carrera-19-1,15193.3,2454,Terminal de Transportes
 basa-33,basa-33,0,25,osm-4578496759,15532.1,2537,Terminal de Transportes
 basa-33,basa-33,0,26,e-carrera-18-con-calle-49-2,15812.5,2605,Terminal de Transportes
 basa-33,basa-33,0,27,e-carrera-18-con-calle-44-2,16244.2,2710,Terminal de Transportes
@@ -1181,7 +1181,7 @@ basa-33,basa-33,0,32,e-carrera-19-con-calle-41-2,17989.0,3134,La Tebaida
 basa-33,basa-33,0,33,osm-5794657866,18332.6,3217,La Tebaida
 basa-33,basa-33,0,34,e-carrera-19-con-calle-49-2,18588.8,3279,La Tebaida
 basa-33,basa-33,0,35,e-cerca-de-carrera-19-4,18999.1,3379,La Tebaida
-basa-33,basa-33,0,36,e-carrera-18-cerca-de-carrera-19-4,19287.0,3449,La Tebaida
+basa-33,basa-33,0,36,e-carrera-18-cerca-de-carrera-19-3,19287.0,3449,La Tebaida
 basa-33,basa-33,0,37,e-carrera-18-con-carrera-19-1,19502.7,3501,La Tebaida
 basa-33,basa-33,0,38,e-carrera-18-cerca-de-carrera-15-4,19890.8,3596,La Tebaida
 basa-33,basa-33,0,39,e-carrera-18-con-glorieta-manuel-a-vallejo-v-4,20164.7,3662,La Tebaida
@@ -1245,7 +1245,7 @@ basa-35,basa-35,0,33,i-hospital-san-juan-de-dios-3,10137.5,2424,Entre Verdes
 basa-35,basa-35,0,34,osm-12136791683,10567.7,2527,Entre Verdes
 basa-35,basa-35,0,35,e-carrera-14-con-calle-10-norte-1,10815.6,2586,Entre Verdes
 basa-35,basa-35,0,36,e-carrera-14-con-calle-8-norte-1,11067.5,2646,Entre Verdes
-basa-35,basa-35,0,37,i-parque-fundadores-3,11311.2,2705,Entre Verdes
+basa-35,basa-35,0,37,i-parque-fundadores-1,11311.2,2705,Entre Verdes
 basa-35,basa-35,0,38,osm-1394801514,11479.1,2745,Entre Verdes
 basa-35,basa-35,0,39,e-carrera-14-con-carrera-13a-5,11726.0,2804,Entre Verdes
 basa-35,basa-35,0,40,osm-4538260147,12143.8,2904,Entre Verdes
@@ -1303,7 +1303,7 @@ basa-36,basa-36,0,29,i-parque-fundadores-1,7841.3,1719,Colegio San Luis Rey
 basa-36,basa-36,0,30,e-carrera-14-con-calle-9-norte-1,8156.0,1788,Colegio San Luis Rey
 basa-36,basa-36,0,31,osm-7229165223,8469.1,1857,Colegio San Luis Rey
 basa-36,basa-36,0,32,e-carrera-14-con-calle-15-norte-2,8746.3,1917,Colegio San Luis Rey
-basa-36,basa-36,0,33,i-hospital-san-juan-de-dios-4,9022.6,1978,Colegio San Luis Rey
+basa-36,basa-36,0,33,i-hospital-san-juan-de-dios-3,9022.6,1978,Colegio San Luis Rey
 basa-36,basa-36,0,34,osm-12174116675,9266.7,2032,Colegio San Luis Rey
 basa-36,basa-36,0,35,e-calle-19-norte-con-calle-19a-norte-3,9590.4,2103,Colegio San Luis Rey
 basa-36,basa-36,0,36,osm-5823414807,10033.3,2200,Colegio San Luis Rey
@@ -1353,7 +1353,7 @@ basa-36,basa-36,0,79,e-carrera-19-con-carrera-20-1,22755.5,4989,Puerto Espejo
 basa-36,basa-36,0,80,e-calle-50-con-carrera-19-2,23062.3,5056,Puerto Espejo
 basa-36,basa-36,0,81,e-calle-50-con-carrera-25-2,23369.1,5123,Puerto Espejo
 basa-36,basa-36,0,82,e-calle-50-con-carrera-30-2,23673.3,5190,Puerto Espejo
-basa-36,basa-36,0,83,i-los-naranjos-2,24036.1,5269,Puerto Espejo
+basa-36,basa-36,0,83,i-los-naranjos-1,24036.1,5269,Puerto Espejo
 basa-36,basa-36,0,84,e-calle-50-con-carrera-30-4,24363.5,5341,Puerto Espejo
 basa-36,basa-36,0,85,e-calle-50-cerca-de-avenida-montecarlo-2,24593.9,5392,Puerto Espejo
 basa-36,basa-36,0,86,e-calle-50-con-carrera-39-1,24997.9,5480,Puerto Espejo
@@ -1437,7 +1437,7 @@ basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,6,e-carrera-15-cerca-de-
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,7,e-carrera-18-con-glorieta-manuel-a-vallejo-v-3,1748.0,429,Centro de Convenciones
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,8,e-carrera-18-cerca-de-carrera-15-3,2099.9,515,Centro de Convenciones
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,9,e-carrera-18-con-avenida-tigreros-3,2459.6,604,Centro de Convenciones
-basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,10,e-carrera-18-cerca-de-carrera-19-5,2767.0,679,Centro de Convenciones
+basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,10,e-carrera-18-cerca-de-carrera-19-3,2767.0,679,Centro de Convenciones
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,11,e-carrera-18-con-calle-51-3,3074.5,755,Centro de Convenciones
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,12,e-carrera-19-con-calle-50a-1,3325.3,816,Centro de Convenciones
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,13,e-carrera-19-con-calle-48-1,3541.8,869,Centro de Convenciones
@@ -1477,7 +1477,7 @@ basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,46,i-hospital-san-juan-d
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,47,osm-12136791683,13895.9,3410,Ciudadela Simón Bolívar
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,48,e-carrera-14-con-calle-10-norte-1,14144.5,3471,Ciudadela Simón Bolívar
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,49,e-carrera-14-con-calle-8-norte-1,14393.5,3532,Ciudadela Simón Bolívar
-basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,50,i-parque-fundadores-3,14637.3,3592,Ciudadela Simón Bolívar
+basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,50,i-parque-fundadores-1,14637.3,3592,Ciudadela Simón Bolívar
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,51,osm-1394801514,14803.8,3633,Ciudadela Simón Bolívar
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,52,e-carrera-14-con-carrera-13a-3,15093.6,3704,Ciudadela Simón Bolívar
 basa-expresa-simon-bolivar,basa-expresa-simon-bolivar,0,53,e-calle-2-con-calle-1a-2,15348.4,3767,Ciudadela Simón Bolívar
@@ -1537,9 +1537,9 @@ basa-expresa-gibraltar,basa-expresa-gibraltar,0,25,osm-12207058002,7142.9,1578,A
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,26,e-carrera-14-con-carrera-13a-2,7528.1,1663,Avenida Centenario
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,27,osm-5889416155,7799.0,1723,Avenida Centenario
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,28,i-parque-fundadores-1,8044.9,1778,Avenida Centenario
-basa-expresa-gibraltar,basa-expresa-gibraltar,0,29,e-carrera-14-con-calle-9-norte-4,8402.1,1857,Avenida Centenario
+basa-expresa-gibraltar,basa-expresa-gibraltar,0,29,e-carrera-14-con-calle-9-norte-3,8402.1,1857,Avenida Centenario
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,30,i-universidad-del-quindio-1,8759.3,1936,Avenida Centenario
-basa-expresa-gibraltar,basa-expresa-gibraltar,0,31,i-hospital-san-juan-de-dios-4,9228.5,2039,Avenida Centenario
+basa-expresa-gibraltar,basa-expresa-gibraltar,0,31,i-hospital-san-juan-de-dios-5,9228.5,2039,Avenida Centenario
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,32,osm-12156732298,9511.7,2102,Avenida Centenario
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,33,i-cruz-roja-1,9763.2,2157,Avenida Centenario
 basa-expresa-gibraltar,basa-expresa-gibraltar,0,34,e-carrera-14-con-calle-25-norte-1,10013.1,2213,Avenida Centenario
@@ -1615,7 +1615,7 @@ cooburquin-8-0,cooburquin-8,0,14,osm-12207058002,3692.3,1018,Universidad Antonio
 cooburquin-8-0,cooburquin-8,0,15,e-carrera-14-con-calle-4-1,4022.5,1109,Universidad Antonio Nariño
 cooburquin-8-0,cooburquin-8,0,16,osm-5889416155,4352.7,1200,Universidad Antonio Nariño
 cooburquin-8-0,cooburquin-8,0,17,i-parque-fundadores-1,4595.1,1267,Universidad Antonio Nariño
-cooburquin-8-0,cooburquin-8,0,18,e-carrera-14-con-calle-9-norte-4,4980.7,1373,Universidad Antonio Nariño
+cooburquin-8-0,cooburquin-8,0,18,e-carrera-14-con-calle-9-norte-3,4980.7,1373,Universidad Antonio Nariño
 cooburquin-8-0,cooburquin-8,0,19,osm-7229165223,5227.9,1442,Universidad Antonio Nariño
 cooburquin-8-0,cooburquin-8,0,20,i-hospital-san-juan-de-dios-1,5672.7,1564,Universidad Antonio Nariño
 cooburquin-8-0,cooburquin-8,0,21,osm-12156732298,6050.2,1668,Universidad Antonio Nariño
@@ -1629,7 +1629,7 @@ cooburquin-8-0,cooburquin-8,0,28,e-cerca-de-calle-46-norte-2,8307.6,2291,Univers
 cooburquin-8-0,cooburquin-8,0,29,e-universidad-antonio-narino-2,8515.3,2349,Universidad Antonio Nariño
 cooburquin-8-1,cooburquin-8,1,1,e-universidad-antonio-narino-2,0.0,0,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,2,osm-12703170355,279.0,77,Brasilia Nueva
-cooburquin-8-1,cooburquin-8,1,3,i-colegio-republica-de-francia-2,549.1,151,Brasilia Nueva
+cooburquin-8-1,cooburquin-8,1,3,i-colegio-republica-de-francia-1,549.1,151,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,4,osm-12128803560,773.0,213,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,5,e-carrera-14-cerca-de-carrera-13-2,1107.8,305,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,6,e-carrera-14-con-calle-28-norte-2,1442.7,398,Brasilia Nueva
@@ -1641,7 +1641,7 @@ cooburquin-8-1,cooburquin-8,1,11,i-hospital-san-juan-de-dios-3,2764.2,762,Brasil
 cooburquin-8-1,cooburquin-8,1,12,osm-12136791683,3197.1,882,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,13,e-carrera-14-con-calle-10-norte-1,3442.5,949,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,14,e-carrera-14-con-calle-8-norte-2,3726.2,1027,Brasilia Nueva
-cooburquin-8-1,cooburquin-8,1,15,i-parque-fundadores-3,3939.9,1086,Brasilia Nueva
+cooburquin-8-1,cooburquin-8,1,15,i-parque-fundadores-1,3939.9,1086,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,16,osm-1394801514,4106.6,1132,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,17,e-carrera-14-con-carrera-13a-5,4354.9,1201,Brasilia Nueva
 cooburquin-8-1,cooburquin-8,1,18,osm-4538260147,4769.6,1315,Brasilia Nueva
@@ -1688,8 +1688,8 @@ cooburquin-10-0,cooburquin-10,0,26,osm-11149246021,7887.3,1767,Universidad del Q
 cooburquin-10-0,cooburquin-10,0,27,e-calle-19a-norte-con-calle-19-norte-1,8140.5,1823,Universidad del Quindío
 cooburquin-10-0,cooburquin-10,0,28,e-calle-19-norte-con-calle-18-norte-2,8471.1,1897,Universidad del Quindío
 cooburquin-10-0,cooburquin-10,0,29,i-hospital-san-juan-de-dios-3,8838.2,1980,Universidad del Quindío
-cooburquin-10-0,cooburquin-10,0,30,i-hospital-san-juan-de-dios-4,9043.5,2026,Universidad del Quindío
-cooburquin-10-0,cooburquin-10,0,31,i-hospital-san-juan-de-dios-3,9327.9,2089,Universidad del Quindío
+cooburquin-10-0,cooburquin-10,0,30,i-hospital-san-juan-de-dios-5,9041.6,2025,Universidad del Quindío
+cooburquin-10-0,cooburquin-10,0,31,e-carrera-14-con-calle-16-norte-1,9496.7,2127,Universidad del Quindío
 cooburquin-10-0,cooburquin-10,0,32,osm-12136791683,9760.7,2186,Universidad del Quindío
 cooburquin-10-0,cooburquin-10,0,33,e-carrera-14-con-calle-10-norte-1,10006.2,2241,Universidad del Quindío
 cooburquin-10-0,cooburquin-10,0,34,i-universidad-del-quindio-1,10243.8,2294,Universidad del Quindío
@@ -1722,7 +1722,7 @@ cooburquin-10-1,cooburquin-10,1,26,e-calle-30-con-glorieta-augusto-ramirez-gavir
 cooburquin-10-1,cooburquin-10,1,27,e-calle-30-con-avenida-de-occidente-1,7459.2,1671,Las Colinas
 cooburquin-10-1,cooburquin-10,1,28,e-cerca-de-calle-30-4,7788.8,1744,Las Colinas
 cooburquin-10-1,cooburquin-10,1,29,e-cerca-de-calle-30-5,8118.4,1818,Las Colinas
-cooburquin-10-1,cooburquin-10,1,30,e-cerca-de-via-a-montenegro-2,8448.0,1892,Las Colinas
+cooburquin-10-1,cooburquin-10,1,30,e-cerca-de-via-a-montenegro-1,8448.0,1892,Las Colinas
 cooburquin-10-1,cooburquin-10,1,31,e-las-colinas-1,8777.6,1966,Las Colinas
 cooburquin-11-0,cooburquin-11,0,1,e-la-pavona-1,0.0,0,La Miranda
 cooburquin-11-0,cooburquin-11,0,2,e-carrera-27-cerca-de-calle-25-1,305.4,92,La Miranda
@@ -1770,7 +1770,7 @@ cooburquin-11-1,cooburquin-11,1,17,e-carrera-27-con-calle-34-1,5326.3,1598,La Pa
 cooburquin-11-1,cooburquin-11,1,18,e-carrera-27-con-calle-38-1,5612.5,1684,La Pavona
 cooburquin-11-1,cooburquin-11,1,19,e-carrera-27-con-calle-41-2,5914.6,1775,La Pavona
 cooburquin-11-1,cooburquin-11,1,20,e-carrera-27-con-calle-38-2,6115.0,1835,La Pavona
-cooburquin-11-1,cooburquin-11,1,21,e-carrera-27-cerca-de-calle-25-3,6467.9,1941,La Pavona
+cooburquin-11-1,cooburquin-11,1,21,e-carrera-27-cerca-de-calle-25-2,6467.9,1941,La Pavona
 cooburquin-11-1,cooburquin-11,1,22,e-la-pavona-1,6820.8,2046,La Pavona
 cooburquin-12-0,cooburquin-12,0,1,e-la-cecilia-1,0.0,0,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,2,e-calle-31-cerca-de-via-a-montenegro-1,288.5,75,Universidad Antonio Nariño
@@ -1783,7 +1783,7 @@ cooburquin-12-0,cooburquin-12,0,8,e-calle-30-con-glorieta-el-yipao-3,2920.8,693,
 cooburquin-12-0,cooburquin-12,0,9,e-calle-30-con-avenida-31-1,3359.6,808,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,10,e-carrera-30-con-calle-28-1,3682.5,892,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,11,e-calle-33a-con-carrera-29-1,3928.6,957,Universidad Antonio Nariño
-cooburquin-12-0,cooburquin-12,0,12,e-calle-33a-cerca-de-carrera-27-1,4207.5,1030,Universidad Antonio Nariño
+cooburquin-12-0,cooburquin-12,0,12,e-calle-33a-cerca-de-calle-32-1,4207.5,1030,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,13,e-carrera-21-con-calle-35-1,4549.8,1119,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,14,i-terminal-de-transportes-2,4765.3,1176,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,15,osm-4556321967,5093.0,1262,Universidad Antonio Nariño
@@ -1801,7 +1801,7 @@ cooburquin-12-0,cooburquin-12,0,26,osm-12207058002,8040.7,2033,Universidad Anton
 cooburquin-12-0,cooburquin-12,0,27,e-carrera-14-con-calle-4-1,8370.9,2119,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,28,osm-5889416155,8701.1,2206,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,29,i-parque-fundadores-1,8943.5,2269,Universidad Antonio Nariño
-cooburquin-12-0,cooburquin-12,0,30,e-carrera-14-con-calle-9-norte-4,9329.1,2370,Universidad Antonio Nariño
+cooburquin-12-0,cooburquin-12,0,30,e-carrera-14-con-calle-9-norte-3,9329.1,2370,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,31,osm-7229165223,9576.2,2435,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,32,i-hospital-san-juan-de-dios-1,10021.1,2551,Universidad Antonio Nariño
 cooburquin-12-0,cooburquin-12,0,33,osm-12156732298,10398.6,2650,Universidad Antonio Nariño
@@ -1815,10 +1815,10 @@ cooburquin-12-0,cooburquin-12,0,40,e-cerca-de-calle-46-norte-2,12655.9,3240,Univ
 cooburquin-12-0,cooburquin-12,0,41,e-universidad-antonio-narino-3,12999.5,3330,Universidad Antonio Nariño
 cooburquin-12-1,cooburquin-12,1,1,e-universidad-antonio-narino-3,0.0,0,La Cecilia
 cooburquin-12-1,cooburquin-12,1,2,osm-12703170355,414.8,109,La Cecilia
-cooburquin-12-1,cooburquin-12,1,3,i-colegio-republica-de-francia-2,684.9,179,La Cecilia
+cooburquin-12-1,cooburquin-12,1,3,i-colegio-republica-de-francia-1,684.9,179,La Cecilia
 cooburquin-12-1,cooburquin-12,1,4,osm-12128803560,908.8,238,La Cecilia
-cooburquin-12-1,cooburquin-12,1,5,e-carrera-14-cerca-de-carrera-13-2,1220.3,319,La Cecilia
-cooburquin-12-1,cooburquin-12,1,6,e-carrera-14-cerca-de-carrera-13-4,1531.9,401,La Cecilia
+cooburquin-12-1,cooburquin-12,1,5,e-carrera-14-cerca-de-carrera-13-2,1243.7,325,La Cecilia
+cooburquin-12-1,cooburquin-12,1,6,e-carrera-14-con-calle-28-norte-2,1578.5,413,La Cecilia
 cooburquin-12-1,cooburquin-12,1,7,e-carrera-14-con-carrera-14a-3,1843.4,482,La Cecilia
 cooburquin-12-1,cooburquin-12,1,8,osm-5350140779,2226.7,583,La Cecilia
 cooburquin-12-1,cooburquin-12,1,9,osm-1395430369,2407.2,630,La Cecilia
@@ -1827,7 +1827,7 @@ cooburquin-12-1,cooburquin-12,1,11,i-hospital-san-juan-de-dios-3,2921.4,764,La C
 cooburquin-12-1,cooburquin-12,1,12,osm-12136791683,3354.3,878,La Cecilia
 cooburquin-12-1,cooburquin-12,1,13,e-carrera-14-con-calle-10-norte-1,3599.7,942,La Cecilia
 cooburquin-12-1,cooburquin-12,1,14,e-carrera-14-con-calle-8-norte-2,3883.4,1016,La Cecilia
-cooburquin-12-1,cooburquin-12,1,15,i-parque-fundadores-3,4097.2,1072,La Cecilia
+cooburquin-12-1,cooburquin-12,1,15,i-parque-fundadores-1,4097.2,1072,La Cecilia
 cooburquin-12-1,cooburquin-12,1,16,osm-1394801514,4263.8,1116,La Cecilia
 cooburquin-12-1,cooburquin-12,1,17,e-carrera-14-con-carrera-13a-5,4512.2,1181,La Cecilia
 cooburquin-12-1,cooburquin-12,1,18,osm-4538260147,4926.8,1289,La Cecilia
@@ -1843,7 +1843,7 @@ cooburquin-12-1,cooburquin-12,1,27,e-carrera-19-con-calle-32-2,7465.0,1953,La Ce
 cooburquin-12-1,cooburquin-12,1,28,e-carrera-19-con-calle-34-1,7684.7,2011,La Cecilia
 cooburquin-12-1,cooburquin-12,1,29,osm-14410729101,7889.4,2064,La Cecilia
 cooburquin-12-1,cooburquin-12,1,30,e-carrera-21-con-calle-35-2,8201.7,2146,La Cecilia
-cooburquin-12-1,cooburquin-12,1,31,e-calle-33a-cerca-de-calle-32-3,8474.9,2217,La Cecilia
+cooburquin-12-1,cooburquin-12,1,31,e-calle-33a-cerca-de-calle-32-2,8514.1,2228,La Cecilia
 cooburquin-12-1,cooburquin-12,1,32,e-calle-33a-con-carrera-29-2,8749.0,2289,La Cecilia
 cooburquin-12-1,cooburquin-12,1,33,e-calle-28-con-carrera-32-2,9053.5,2369,La Cecilia
 cooburquin-12-1,cooburquin-12,1,34,e-calle-29-con-carrera-34-1,9355.6,2448,La Cecilia
@@ -1861,7 +1861,7 @@ cooburquin-13-0,cooburquin-13,0,2,e-carrera-29-con-carrera-38-1,313.9,79,María 
 cooburquin-13-0,cooburquin-13,0,3,e-calle-28-con-carrera-32-1,754.9,190,María Cristina
 cooburquin-13-0,cooburquin-13,0,4,e-carrera-30-con-calle-28-1,996.8,251,María Cristina
 cooburquin-13-0,cooburquin-13,0,5,e-calle-33a-con-carrera-29-1,1242.9,313,María Cristina
-cooburquin-13-0,cooburquin-13,0,6,e-calle-33a-cerca-de-carrera-27-1,1521.8,383,María Cristina
+cooburquin-13-0,cooburquin-13,0,6,e-calle-33a-cerca-de-calle-32-1,1521.8,383,María Cristina
 cooburquin-13-0,cooburquin-13,0,7,e-carrera-21-con-calle-35-1,1864.1,469,María Cristina
 cooburquin-13-0,cooburquin-13,0,8,i-terminal-de-transportes-2,2079.6,524,María Cristina
 cooburquin-13-0,cooburquin-13,0,9,osm-4556321967,2407.3,606,María Cristina
@@ -1896,7 +1896,7 @@ cooburquin-13-1,cooburquin-13,1,12,e-carrera-19-con-calle-32-2,3605.1,908,Arco I
 cooburquin-13-1,cooburquin-13,1,13,e-carrera-19-con-calle-34-1,3824.7,963,Arco Iris
 cooburquin-13-1,cooburquin-13,1,14,osm-14410729101,4029.5,1015,Arco Iris
 cooburquin-13-1,cooburquin-13,1,15,e-carrera-21-con-calle-35-2,4341.8,1093,Arco Iris
-cooburquin-13-1,cooburquin-13,1,16,e-calle-33a-cerca-de-calle-32-3,4615.0,1162,Arco Iris
+cooburquin-13-1,cooburquin-13,1,16,e-calle-33a-cerca-de-calle-32-2,4654.2,1172,Arco Iris
 cooburquin-13-1,cooburquin-13,1,17,e-calle-33a-con-carrera-29-2,4889.1,1231,Arco Iris
 cooburquin-13-1,cooburquin-13,1,18,e-calle-28-con-carrera-32-2,5193.6,1308,Arco Iris
 cooburquin-13-1,cooburquin-13,1,19,e-calle-29-con-carrera-34-1,5495.7,1384,Arco Iris
@@ -1907,7 +1907,7 @@ cooburquin-14-0,cooburquin-14,0,2,e-carrera-29-con-carrera-38-1,313.9,67,Univers
 cooburquin-14-0,cooburquin-14,0,3,e-calle-28-con-carrera-32-1,754.9,162,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,4,e-carrera-30-con-calle-28-1,996.8,214,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,5,e-calle-33a-con-carrera-29-1,1242.9,267,Universidad Antonio Nariño
-cooburquin-14-0,cooburquin-14,0,6,e-calle-33a-cerca-de-carrera-27-1,1521.8,327,Universidad Antonio Nariño
+cooburquin-14-0,cooburquin-14,0,6,e-calle-33a-cerca-de-calle-32-1,1521.8,327,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,7,e-carrera-21-con-calle-35-1,1864.1,400,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,8,i-terminal-de-transportes-2,2079.6,447,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,9,osm-4556321967,2407.3,517,Universidad Antonio Nariño
@@ -1924,7 +1924,7 @@ cooburquin-14-0,cooburquin-14,0,19,e-avenida-las-palmas-con-carrera-17-2,5218.3,
 cooburquin-14-0,cooburquin-14,0,20,e-carrera-14-con-carrera-13a-2,5484.9,1178,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,21,osm-5889416155,5751.6,1236,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,22,i-parque-fundadores-1,5994.0,1288,Universidad Antonio Nariño
-cooburquin-14-0,cooburquin-14,0,23,e-carrera-14-con-calle-9-norte-4,6379.7,1370,Universidad Antonio Nariño
+cooburquin-14-0,cooburquin-14,0,23,e-carrera-14-con-calle-9-norte-3,6379.7,1370,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,24,osm-7229165223,6626.8,1424,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,25,i-hospital-san-juan-de-dios-1,7071.6,1519,Universidad Antonio Nariño
 cooburquin-14-0,cooburquin-14,0,26,osm-12156732298,7449.2,1600,Universidad Antonio Nariño
@@ -1938,10 +1938,10 @@ cooburquin-14-0,cooburquin-14,0,33,e-cerca-de-calle-46-norte-2,9706.5,2085,Unive
 cooburquin-14-0,cooburquin-14,0,34,i-universidad-antonio-narino-1,10040.9,2157,Universidad Antonio Nariño
 cooburquin-14-1,cooburquin-14,1,1,i-universidad-antonio-narino-1,0.0,0,Arco Iris
 cooburquin-14-1,cooburquin-14,1,2,osm-12703170355,405.7,87,Arco Iris
-cooburquin-14-1,cooburquin-14,1,3,i-colegio-republica-de-francia-2,675.8,145,Arco Iris
+cooburquin-14-1,cooburquin-14,1,3,i-colegio-republica-de-francia-1,675.8,145,Arco Iris
 cooburquin-14-1,cooburquin-14,1,4,osm-12128803560,899.6,193,Arco Iris
-cooburquin-14-1,cooburquin-14,1,5,e-carrera-14-cerca-de-carrera-13-2,1211.2,260,Arco Iris
-cooburquin-14-1,cooburquin-14,1,6,e-carrera-14-cerca-de-carrera-13-4,1522.7,327,Arco Iris
+cooburquin-14-1,cooburquin-14,1,5,e-carrera-14-cerca-de-carrera-13-2,1234.5,265,Arco Iris
+cooburquin-14-1,cooburquin-14,1,6,e-carrera-14-con-calle-28-norte-2,1569.4,337,Arco Iris
 cooburquin-14-1,cooburquin-14,1,7,e-carrera-14-con-carrera-14a-3,1834.2,394,Arco Iris
 cooburquin-14-1,cooburquin-14,1,8,osm-5350140779,2217.6,476,Arco Iris
 cooburquin-14-1,cooburquin-14,1,9,osm-1395430369,2398.1,515,Arco Iris
@@ -1966,7 +1966,7 @@ cooburquin-14-1,cooburquin-14,1,27,e-carrera-19-con-calle-32-2,7877.6,1692,Arco 
 cooburquin-14-1,cooburquin-14,1,28,e-carrera-19-con-calle-34-1,8097.3,1739,Arco Iris
 cooburquin-14-1,cooburquin-14,1,29,osm-14410729101,8302.0,1783,Arco Iris
 cooburquin-14-1,cooburquin-14,1,30,e-carrera-21-con-calle-35-2,8614.4,1850,Arco Iris
-cooburquin-14-1,cooburquin-14,1,31,e-calle-33a-cerca-de-calle-32-3,8887.6,1909,Arco Iris
+cooburquin-14-1,cooburquin-14,1,31,e-calle-33a-cerca-de-calle-32-2,8926.7,1918,Arco Iris
 cooburquin-14-1,cooburquin-14,1,32,e-calle-33a-con-carrera-29-2,9161.6,1968,Arco Iris
 cooburquin-14-1,cooburquin-14,1,33,e-calle-28-con-carrera-32-2,9466.1,2033,Arco Iris
 cooburquin-14-1,cooburquin-14,1,34,e-calle-29-con-carrera-34-1,9768.2,2098,Arco Iris
@@ -2000,7 +2000,7 @@ cooburquin-15-1,cooburquin-15,1,3,e-calle-4-con-carrera-24a-1,613.3,184,Villa Li
 cooburquin-15-1,cooburquin-15,1,4,e-carrera-24a-con-calle-3-2,998.8,300,Villa Liliana
 cooburquin-15-1,cooburquin-15,1,5,e-carrera-24a-con-calle-8-1,1294.2,388,Villa Liliana
 cooburquin-15-1,cooburquin-15,1,6,e-calle-10a-con-carrera-23c-1,1609.9,483,Villa Liliana
-cooburquin-15-1,cooburquin-15,1,7,i-cai-granada-4,1874.3,562,Villa Liliana
+cooburquin-15-1,cooburquin-15,1,7,i-cai-granada-1,1874.3,562,Villa Liliana
 cooburquin-15-1,cooburquin-15,1,8,e-carrera-21a-con-avenida-del-arriero-1,2205.7,662,Villa Liliana
 cooburquin-15-1,cooburquin-15,1,9,e-avenida-guillermo-leon-valencia-con-calle-16-2,2678.5,804,Villa Liliana
 cooburquin-15-1,cooburquin-15,1,10,e-avenida-guillermo-leon-valencia-con-calle-20-1,2970.7,891,Villa Liliana
@@ -2046,8 +2046,8 @@ cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,22,osm-11149246021,6
 cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,23,e-calle-19a-norte-con-calle-19-norte-1,6709.9,1666,Universidad del Quindío
 cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,24,e-calle-19-norte-con-calle-18-norte-2,7040.5,1748,Universidad del Quindío
 cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,25,i-hospital-san-juan-de-dios-3,7407.6,1839,Universidad del Quindío
-cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,26,i-hospital-san-juan-de-dios-4,7612.9,1890,Universidad del Quindío
-cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,27,i-hospital-san-juan-de-dios-3,7897.3,1961,Universidad del Quindío
+cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,26,i-hospital-san-juan-de-dios-5,7611.0,1890,Universidad del Quindío
+cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,27,e-carrera-14-con-calle-16-norte-1,8066.1,2003,Universidad del Quindío
 cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,28,osm-12136791683,8330.1,2068,Universidad del Quindío
 cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,29,e-carrera-14-con-calle-10-norte-1,8575.6,2129,Universidad del Quindío
 cooburquin-16-villa-liliana-0,cooburquin-16-villa-liliana,0,30,i-universidad-del-quindio-1,8813.2,2188,Universidad del Quindío
@@ -2084,7 +2084,7 @@ cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,5,e-carrera-13-cerca
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,6,e-cerca-de-carrera-11-1,1498.3,357,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,7,e-carrera-11-con-calle-55-4,1714.4,408,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,8,e-carrera-13-con-calle-53a-1,1925.2,458,Universidad del Quindío
-cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,9,e-calle-50-cerca-de-calle-51-5,2207.5,526,Universidad del Quindío
+cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,9,e-calle-50-cerca-de-carrera-15-1,2207.5,526,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,10,e-calle-50-con-carrera-18-1,2616.3,623,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,11,osm-5394536996,2863.4,682,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,12,e-carrera-18-con-calle-41-2,3203.1,763,Universidad del Quindío
@@ -2107,8 +2107,8 @@ cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,28,osm-11149246021,8
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,29,e-calle-19a-norte-con-calle-19-norte-1,8435.1,2008,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,30,e-calle-19-norte-con-calle-18-norte-2,8765.8,2087,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,31,i-hospital-san-juan-de-dios-3,9132.8,2174,Universidad del Quindío
-cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,32,i-hospital-san-juan-de-dios-4,9337.9,2223,Universidad del Quindío
-cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,33,i-hospital-san-juan-de-dios-3,9622.6,2291,Universidad del Quindío
+cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,32,i-hospital-san-juan-de-dios-5,9336.2,2223,Universidad del Quindío
+cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,33,e-carrera-14-con-calle-16-norte-1,9791.4,2331,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,34,osm-12136791683,10055.4,2394,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,35,e-carrera-14-con-calle-10-norte-1,10300.9,2452,Universidad del Quindío
 cooburquin-16-simon-bolivar-0,cooburquin-16-simon-bolivar,0,36,i-universidad-del-quindio-1,10538.5,2509,Universidad del Quindío
@@ -2140,7 +2140,7 @@ cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,25,e-calle-51-con-ca
 cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,26,e-carrera-11-con-calle-55-3,7622.4,1815,Ciudadela Simón Bolívar
 cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,27,e-cerca-de-carrera-11-2,7913.2,1884,Ciudadela Simón Bolívar
 cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,28,e-carrera-13-cerca-de-carrera-11-3,8203.9,1953,Ciudadela Simón Bolívar
-cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,29,e-cerca-de-carrera-13-4,8494.7,2022,Ciudadela Simón Bolívar
+cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,29,e-cerca-de-carrera-13-3,8535.7,2032,Ciudadela Simón Bolívar
 cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,30,e-carrera-12-con-carrera-11-2,8919.1,2123,Ciudadela Simón Bolívar
 cooburquin-16-simon-bolivar-1,cooburquin-16-simon-bolivar,1,31,e-ciudadela-simon-bolivar-4,9366.9,2231,Ciudadela Simón Bolívar
 cooburquin-17-0,cooburquin-17,0,1,e-la-pavona-1,0.0,0,Terminal de Transportes
@@ -2173,7 +2173,7 @@ cooburquin-17-1,cooburquin-17,1,11,e-carrera-27-con-calle-32-1,3028.2,908,La Pav
 cooburquin-17-1,cooburquin-17,1,12,e-carrera-27-con-calle-36-2,3347.9,1003,La Pavona
 cooburquin-17-1,cooburquin-17,1,13,e-carrera-27-con-calle-41-4,3626.0,1087,La Pavona
 cooburquin-17-1,cooburquin-17,1,14,e-carrera-27-con-calle-38-2,3979.2,1193,La Pavona
-cooburquin-17-1,cooburquin-17,1,15,e-carrera-27-cerca-de-calle-25-3,4332.1,1298,La Pavona
+cooburquin-17-1,cooburquin-17,1,15,e-carrera-27-cerca-de-calle-25-2,4332.1,1298,La Pavona
 cooburquin-17-1,cooburquin-17,1,16,e-la-pavona-1,4685.0,1406,La Pavona
 cooburquin-23-0,cooburquin-23,0,1,e-la-pavona-1,0.0,0,Universidad Antonio Nariño
 cooburquin-23-0,cooburquin-23,0,2,e-carrera-27-cerca-de-calle-25-1,305.4,70,Universidad Antonio Nariño
@@ -2212,7 +2212,7 @@ cooburquin-23-0,cooburquin-23,0,34,i-universidad-antonio-narino-1,10283.0,2363,U
 cooburquin-23-0,cooburquin-23,0,35,e-universidad-antonio-narino-3,10659.1,2449,Universidad Antonio Nariño
 cooburquin-23-1,cooburquin-23,1,1,e-universidad-antonio-narino-3,0.0,0,La Pavona
 cooburquin-23-1,cooburquin-23,1,2,osm-12703170355,414.8,95,La Pavona
-cooburquin-23-1,cooburquin-23,1,3,i-colegio-republica-de-francia-2,684.9,157,La Pavona
+cooburquin-23-1,cooburquin-23,1,3,i-colegio-republica-de-francia-1,684.9,157,La Pavona
 cooburquin-23-1,cooburquin-23,1,4,osm-12128803560,908.8,209,La Pavona
 cooburquin-23-1,cooburquin-23,1,5,e-carrera-14-cerca-de-carrera-13-2,1243.7,286,La Pavona
 cooburquin-23-1,cooburquin-23,1,6,e-carrera-14-con-calle-28-norte-2,1578.5,363,La Pavona
@@ -2242,7 +2242,7 @@ cooburquin-23-1,cooburquin-23,1,29,e-carrera-27-con-calle-34-1,8734.0,2007,La Pa
 cooburquin-23-1,cooburquin-23,1,30,e-carrera-27-con-calle-38-1,9020.2,2073,La Pavona
 cooburquin-23-1,cooburquin-23,1,31,e-carrera-27-con-calle-41-2,9322.3,2142,La Pavona
 cooburquin-23-1,cooburquin-23,1,32,e-carrera-27-con-calle-38-2,9522.7,2188,La Pavona
-cooburquin-23-1,cooburquin-23,1,33,e-carrera-27-cerca-de-calle-25-3,9875.6,2269,La Pavona
+cooburquin-23-1,cooburquin-23,1,33,e-carrera-27-cerca-de-calle-25-2,9875.6,2269,La Pavona
 cooburquin-23-1,cooburquin-23,1,34,e-la-pavona-1,10228.5,2351,La Pavona
 cooburquin-26-0,cooburquin-26,0,1,e-arco-iris-1,0.0,0,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,2,e-carrera-29-con-carrera-38-1,313.9,86,SENA Construcción
@@ -2265,13 +2265,13 @@ cooburquin-26-0,cooburquin-26,0,18,osm-12207058002,5070.3,1387,SENA Construcció
 cooburquin-26-0,cooburquin-26,0,19,e-carrera-14-con-calle-4-1,5400.5,1478,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,20,osm-5889416155,5730.7,1568,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,21,i-parque-fundadores-1,5973.1,1635,SENA Construcción
-cooburquin-26-0,cooburquin-26,0,22,e-carrera-14-con-calle-9-norte-4,6358.8,1740,SENA Construcción
+cooburquin-26-0,cooburquin-26,0,22,e-carrera-14-con-calle-9-norte-3,6358.8,1740,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,23,osm-7229165223,6605.9,1808,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,24,i-hospital-san-juan-de-dios-1,7050.7,1929,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,25,osm-12156732298,7428.3,2033,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,26,e-carrera-14-con-calle-24-norte-1,7750.4,2121,SENA Construcción
-cooburquin-26-0,cooburquin-26,0,27,e-calle-26-norte-cerca-de-carrera-14-2,8052.7,2204,SENA Construcción
-cooburquin-26-0,cooburquin-26,0,28,e-calle-26-norte-cerca-de-carrera-11-2,8355.0,2286,SENA Construcción
+cooburquin-26-0,cooburquin-26,0,27,e-carrera-14-con-carrera-14a-4,8038.1,2200,SENA Construcción
+cooburquin-26-0,cooburquin-26,0,28,e-calle-26-norte-cerca-de-carrera-11-2,8325.8,2278,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,29,e-calle-26-norte-con-carrera-6-1,8613.5,2357,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,30,e-carrera-6-cerca-de-avenida-centenario-11,8923.3,2442,SENA Construcción
 cooburquin-26-0,cooburquin-26,0,31,e-carrera-6-cerca-de-avenida-centenario-7,9264.4,2535,SENA Construcción
@@ -2295,7 +2295,7 @@ cooburquin-26-1,cooburquin-26,1,13,i-hospital-san-juan-de-dios-3,3357.0,919,Arco
 cooburquin-26-1,cooburquin-26,1,14,osm-12136791683,3789.9,1037,Arco Iris
 cooburquin-26-1,cooburquin-26,1,15,e-carrera-14-con-calle-10-norte-1,4035.4,1104,Arco Iris
 cooburquin-26-1,cooburquin-26,1,16,e-carrera-14-con-calle-8-norte-2,4319.1,1182,Arco Iris
-cooburquin-26-1,cooburquin-26,1,17,i-parque-fundadores-3,4532.8,1240,Arco Iris
+cooburquin-26-1,cooburquin-26,1,17,i-parque-fundadores-1,4532.8,1240,Arco Iris
 cooburquin-26-1,cooburquin-26,1,18,osm-1394801514,4699.5,1286,Arco Iris
 cooburquin-26-1,cooburquin-26,1,19,e-carrera-14-con-carrera-13a-5,4947.8,1354,Arco Iris
 cooburquin-26-1,cooburquin-26,1,20,osm-4538260147,5362.4,1467,Arco Iris
@@ -2323,7 +2323,7 @@ cooburquin-27-0,cooburquin-27,0,3,e-calle-31-con-carrera-60-1,624.9,170,Universi
 cooburquin-27-0,cooburquin-27,0,4,e-carrera-58-con-via-a-montenegro-1,873.6,237,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,5,e-cerca-de-calle-30-7,1636.2,370,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,6,e-cerca-de-calle-32-4,1958.5,458,Universidad Antonio Nariño
-cooburquin-27-0,cooburquin-27,0,7,e-cerca-de-calle-30a-2,2280.8,545,Universidad Antonio Nariño
+cooburquin-27-0,cooburquin-27,0,7,e-calle-30a-con-calle-32-1,2316.7,555,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,8,e-calle-30a-con-avenida-tigreros-1,2571.9,625,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,9,e-calle-30a-con-glorieta-el-yipao-1,2886.0,710,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,10,e-calle-30-con-calle-35-1,3102.7,769,Universidad Antonio Nariño
@@ -2343,7 +2343,7 @@ cooburquin-27-0,cooburquin-27,0,23,osm-12207058002,7118.2,1859,Universidad Anton
 cooburquin-27-0,cooburquin-27,0,24,e-carrera-14-con-calle-4-1,7448.4,1949,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,25,osm-5889416155,7778.6,2038,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,26,i-parque-fundadores-1,8021.0,2104,Universidad Antonio Nariño
-cooburquin-27-0,cooburquin-27,0,27,e-carrera-14-con-calle-9-norte-4,8406.6,2209,Universidad Antonio Nariño
+cooburquin-27-0,cooburquin-27,0,27,e-carrera-14-con-calle-9-norte-3,8406.6,2209,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,28,osm-7229165223,8653.8,2276,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,29,i-hospital-san-juan-de-dios-1,9098.6,2397,Universidad Antonio Nariño
 cooburquin-27-0,cooburquin-27,0,30,osm-12156732298,9476.2,2499,Universidad Antonio Nariño
@@ -2358,10 +2358,10 @@ cooburquin-27-0,cooburquin-27,0,38,i-universidad-antonio-narino-1,12006.6,3186,U
 cooburquin-27-0,cooburquin-27,0,39,e-universidad-antonio-narino-3,12382.7,3288,Universidad Antonio Nariño
 cooburquin-27-1,cooburquin-27,1,1,e-universidad-antonio-narino-3,0.0,0,La Cecilia
 cooburquin-27-1,cooburquin-27,1,2,osm-12703170355,414.8,113,La Cecilia
-cooburquin-27-1,cooburquin-27,1,3,i-colegio-republica-de-francia-2,684.9,186,La Cecilia
+cooburquin-27-1,cooburquin-27,1,3,i-colegio-republica-de-francia-1,684.9,186,La Cecilia
 cooburquin-27-1,cooburquin-27,1,4,osm-12128803560,908.8,247,La Cecilia
-cooburquin-27-1,cooburquin-27,1,5,e-carrera-14-cerca-de-carrera-13-2,1220.3,331,La Cecilia
-cooburquin-27-1,cooburquin-27,1,6,e-carrera-14-cerca-de-carrera-13-4,1531.9,416,La Cecilia
+cooburquin-27-1,cooburquin-27,1,5,e-carrera-14-cerca-de-carrera-13-2,1243.7,338,La Cecilia
+cooburquin-27-1,cooburquin-27,1,6,e-carrera-14-con-calle-28-norte-2,1578.5,429,La Cecilia
 cooburquin-27-1,cooburquin-27,1,7,e-carrera-14-con-carrera-14a-3,1843.4,501,La Cecilia
 cooburquin-27-1,cooburquin-27,1,8,osm-5350140779,2226.7,605,La Cecilia
 cooburquin-27-1,cooburquin-27,1,9,osm-1395430369,2407.2,654,La Cecilia
@@ -2370,7 +2370,7 @@ cooburquin-27-1,cooburquin-27,1,11,i-hospital-san-juan-de-dios-3,2921.4,793,La C
 cooburquin-27-1,cooburquin-27,1,12,osm-12136791683,3354.3,911,La Cecilia
 cooburquin-27-1,cooburquin-27,1,13,e-carrera-14-con-calle-10-norte-1,3599.7,977,La Cecilia
 cooburquin-27-1,cooburquin-27,1,14,e-carrera-14-con-calle-8-norte-2,3883.4,1054,La Cecilia
-cooburquin-27-1,cooburquin-27,1,15,i-parque-fundadores-3,4097.2,1112,La Cecilia
+cooburquin-27-1,cooburquin-27,1,15,i-parque-fundadores-1,4097.2,1112,La Cecilia
 cooburquin-27-1,cooburquin-27,1,16,osm-1394801514,4263.8,1158,La Cecilia
 cooburquin-27-1,cooburquin-27,1,17,e-carrera-14-con-carrera-13a-5,4512.2,1225,La Cecilia
 cooburquin-27-1,cooburquin-27,1,18,osm-4538260147,4926.8,1338,La Cecilia
@@ -2394,7 +2394,7 @@ cooburquin-27-1,cooburquin-27,1,35,e-calle-30-con-glorieta-augusto-ramirez-gavir
 cooburquin-27-1,cooburquin-27,1,36,e-avenida-tigreros-con-calle-30a-1,9904.2,2689,La Cecilia
 cooburquin-27-1,cooburquin-27,1,37,e-cerca-de-calle-30a-1,10219.4,2775,La Cecilia
 cooburquin-27-1,cooburquin-27,1,38,e-cerca-de-calle-32-3,10534.7,2860,La Cecilia
-cooburquin-27-1,cooburquin-27,1,39,e-cerca-de-calle-32-6,10784.4,2928,La Cecilia
+cooburquin-27-1,cooburquin-27,1,39,e-cerca-de-calle-30-6,10850.0,2946,La Cecilia
 cooburquin-27-1,cooburquin-27,1,40,e-via-a-montenegro-cerca-de-calle-30-1,11070.8,2998,La Cecilia
 cooburquin-27-1,cooburquin-27,1,41,i-mercar-1,11795.9,3114,La Cecilia
 cooburquin-27-1,cooburquin-27,1,42,e-la-cecilia-1,12257.8,3192,La Cecilia
@@ -2430,7 +2430,7 @@ cooburquin-38-0,cooburquin-38,0,29,e-cerca-de-calle-46-norte-2,9020.1,2290,Unive
 cooburquin-38-0,cooburquin-38,0,30,i-universidad-antonio-narino-1,9354.5,2374,Universidad Antonio Nariño
 cooburquin-38-1,cooburquin-38,1,1,i-universidad-antonio-narino-1,0.0,0,El Limonar
 cooburquin-38-1,cooburquin-38,1,2,osm-12703170355,405.7,103,El Limonar
-cooburquin-38-1,cooburquin-38,1,3,i-colegio-republica-de-francia-2,675.8,172,El Limonar
+cooburquin-38-1,cooburquin-38,1,3,i-colegio-republica-de-francia-1,675.8,172,El Limonar
 cooburquin-38-1,cooburquin-38,1,4,osm-12128803560,899.6,228,El Limonar
 cooburquin-38-1,cooburquin-38,1,5,e-carrera-14-cerca-de-carrera-13-2,1234.5,313,El Limonar
 cooburquin-38-1,cooburquin-38,1,6,e-carrera-14-con-calle-28-norte-2,1569.4,398,El Limonar
@@ -2468,7 +2468,7 @@ cooburquin-expresa,cooburquin-expresa,0,6,e-carrera-15-cerca-de-glorieta-manuel-
 cooburquin-expresa,cooburquin-expresa,0,7,e-carrera-18-con-glorieta-manuel-a-vallejo-v-3,1748.0,477,Centro de Convenciones
 cooburquin-expresa,cooburquin-expresa,0,8,e-carrera-18-cerca-de-carrera-15-3,2099.9,573,Centro de Convenciones
 cooburquin-expresa,cooburquin-expresa,0,9,e-carrera-18-con-avenida-tigreros-3,2459.6,671,Centro de Convenciones
-cooburquin-expresa,cooburquin-expresa,0,10,e-carrera-18-cerca-de-carrera-19-5,2767.0,755,Centro de Convenciones
+cooburquin-expresa,cooburquin-expresa,0,10,e-carrera-18-cerca-de-carrera-19-3,2767.0,755,Centro de Convenciones
 cooburquin-expresa,cooburquin-expresa,0,11,e-carrera-18-con-calle-51-3,3074.5,839,Centro de Convenciones
 cooburquin-expresa,cooburquin-expresa,0,12,e-carrera-19-con-calle-50a-1,3325.3,908,Centro de Convenciones
 cooburquin-expresa,cooburquin-expresa,0,13,e-carrera-19-con-calle-48-1,3541.8,967,Centro de Convenciones
@@ -2508,7 +2508,7 @@ cooburquin-expresa,cooburquin-expresa,0,46,i-hospital-san-juan-de-dios-3,13450.0
 cooburquin-expresa,cooburquin-expresa,0,47,osm-12136791683,13895.9,3793,Ciudadela Simón Bolívar
 cooburquin-expresa,cooburquin-expresa,0,48,e-carrera-14-con-calle-10-norte-1,14144.5,3861,Ciudadela Simón Bolívar
 cooburquin-expresa,cooburquin-expresa,0,49,e-carrera-14-con-calle-8-norte-1,14393.5,3929,Ciudadela Simón Bolívar
-cooburquin-expresa,cooburquin-expresa,0,50,i-parque-fundadores-3,14637.3,3995,Ciudadela Simón Bolívar
+cooburquin-expresa,cooburquin-expresa,0,50,i-parque-fundadores-1,14637.3,3995,Ciudadela Simón Bolívar
 cooburquin-expresa,cooburquin-expresa,0,51,osm-1394801514,14803.8,4041,Ciudadela Simón Bolívar
 cooburquin-expresa,cooburquin-expresa,0,52,e-carrera-14-con-carrera-13a-3,15093.6,4120,Ciudadela Simón Bolívar
 cooburquin-expresa,cooburquin-expresa,0,53,e-calle-2-con-calle-1a-2,15348.4,4189,Ciudadela Simón Bolívar
@@ -2544,7 +2544,7 @@ tucm-19-0,tucm-19,0,1,e-la-cecilia-1,0.0,0,El Centenario
 tucm-19-0,tucm-19,0,2,i-mercar-2,243.0,43,El Centenario
 tucm-19-0,tucm-19,0,3,e-cerca-de-calle-30-7,1129.3,210,El Centenario
 tucm-19-0,tucm-19,0,4,e-cerca-de-calle-32-4,1451.6,307,El Centenario
-tucm-19-0,tucm-19,0,5,e-cerca-de-calle-30a-2,1773.9,403,El Centenario
+tucm-19-0,tucm-19,0,5,e-calle-30a-con-calle-32-1,1809.8,414,El Centenario
 tucm-19-0,tucm-19,0,6,e-calle-30a-con-avenida-tigreros-1,2065.0,490,El Centenario
 tucm-19-0,tucm-19,0,7,e-avenida-tigreros-con-carrera-29-1,2338.7,572,El Centenario
 tucm-19-0,tucm-19,0,8,e-avenida-tigreros-con-calle-48-1,2578.6,644,El Centenario
@@ -2580,13 +2580,13 @@ tucm-19-0,tucm-19,0,37,e-el-centenario-1,11287.7,3253,El Centenario
 tucm-19-1,tucm-19,1,1,e-el-centenario-1,0.0,0,La Cecilia
 tucm-19-1,tucm-19,1,2,e-calle-13-con-carrera-28-1,355.9,107,La Cecilia
 tucm-19-1,tucm-19,1,3,i-iglesia-maria-auxiliadora-3,769.6,231,La Cecilia
-tucm-19-1,tucm-19,1,4,i-casd-3,1068.3,320,La Cecilia
-tucm-19-1,tucm-19,1,5,i-casd-4,1310.5,393,La Cecilia
+tucm-19-1,tucm-19,1,4,i-casd-2,1068.3,320,La Cecilia
+tucm-19-1,tucm-19,1,5,i-casd-1,1310.5,393,La Cecilia
 tucm-19-1,tucm-19,1,6,e-carrera-24a-con-calle-4-2,1556.1,466,La Cecilia
 tucm-19-1,tucm-19,1,7,e-carrera-24a-con-calle-3-2,1941.7,582,La Cecilia
 tucm-19-1,tucm-19,1,8,e-carrera-24a-con-calle-8-1,2237.0,670,La Cecilia
 tucm-19-1,tucm-19,1,9,e-carrera-23c-con-calle-10-1,2452.9,735,La Cecilia
-tucm-19-1,tucm-19,1,10,i-cai-granada-4,2781.7,833,La Cecilia
+tucm-19-1,tucm-19,1,10,i-cai-granada-1,2781.7,833,La Cecilia
 tucm-19-1,tucm-19,1,11,e-carrera-21a-con-avenida-del-arriero-1,3113.1,932,La Cecilia
 tucm-19-1,tucm-19,1,12,e-avenida-guillermo-leon-valencia-con-calle-16-2,3585.8,1074,La Cecilia
 tucm-19-1,tucm-19,1,13,e-avenida-guillermo-leon-valencia-con-calle-20-1,3878.1,1162,La Cecilia
@@ -2605,7 +2605,7 @@ tucm-19-1,tucm-19,1,25,e-calle-48-con-carrera-31-2,7292.1,2184,La Cecilia
 tucm-19-1,tucm-19,1,26,e-calle-48-con-carrera-43a-2,7655.0,2293,La Cecilia
 tucm-19-1,tucm-19,1,27,e-calle-48-con-carrera-45-2,7958.0,2384,La Cecilia
 tucm-19-1,tucm-19,1,28,e-cerca-de-calle-32-5,8299.7,2486,La Cecilia
-tucm-19-1,tucm-19,1,29,e-cerca-de-calle-32-6,8622.0,2582,La Cecilia
+tucm-19-1,tucm-19,1,29,e-cerca-de-calle-30-6,8687.7,2602,La Cecilia
 tucm-19-1,tucm-19,1,30,e-via-a-montenegro-cerca-de-calle-30-1,8908.5,2660,La Cecilia
 tucm-19-1,tucm-19,1,31,i-mercar-3,9589.0,2804,La Cecilia
 tucm-19-1,tucm-19,1,32,i-mercar-4,9794.0,2866,La Cecilia
@@ -2621,7 +2621,7 @@ tucm-20-0,tucm-20,0,8,e-calle-48-con-carrera-31-1,2054.6,500,Hospital San Juan d
 tucm-20-0,tucm-20,0,9,e-avenida-tigreros-con-calle-48-1,2340.4,569,Hospital San Juan de Dios
 tucm-20-0,tucm-20,0,10,e-calle-48-cerca-de-calle-47-1,2667.1,649,Hospital San Juan de Dios
 tucm-20-0,tucm-20,0,11,e-calle-48-con-carrera-25-1,2921.9,711,Hospital San Juan de Dios
-tucm-20-0,tucm-20,0,12,e-calle-48-con-carrera-23-3,3169.6,771,Hospital San Juan de Dios
+tucm-20-0,tucm-20,0,12,e-calle-48-con-carrera-23-2,3169.6,771,Hospital San Juan de Dios
 tucm-20-0,tucm-20,0,13,e-calle-48-con-carrera-20-1,3417.3,831,Hospital San Juan de Dios
 tucm-20-0,tucm-20,0,14,e-carrera-19-con-calle-49-2,3666.2,892,Hospital San Juan de Dios
 tucm-20-0,tucm-20,0,15,e-carrera-19-con-carrera-20-3,3951.6,961,Hospital San Juan de Dios
@@ -2668,7 +2668,7 @@ tucm-20-1,tucm-20,1,13,e-calle-3-con-avenida-guillermo-leon-valencia-2,3979.7,96
 tucm-20-1,tucm-20,1,14,e-calle-3-con-carrera-23-1,4301.5,1046,Bosques de Gibraltar
 tucm-20-1,tucm-20,1,15,e-carrera-22a-con-calle-8-1,4719.0,1148,Bosques de Gibraltar
 tucm-20-1,tucm-20,1,16,e-carrera-23c-con-calle-10-1,5046.8,1228,Bosques de Gibraltar
-tucm-20-1,tucm-20,1,17,i-cai-granada-4,5375.6,1308,Bosques de Gibraltar
+tucm-20-1,tucm-20,1,17,i-cai-granada-1,5375.6,1308,Bosques de Gibraltar
 tucm-20-1,tucm-20,1,18,e-carrera-21a-con-avenida-del-arriero-1,5707.0,1388,Bosques de Gibraltar
 tucm-20-1,tucm-20,1,19,e-avenida-guillermo-leon-valencia-con-calle-16-2,6179.8,1503,Bosques de Gibraltar
 tucm-20-1,tucm-20,1,20,e-avenida-guillermo-leon-valencia-con-calle-20-1,6472.0,1574,Bosques de Gibraltar
@@ -2697,7 +2697,7 @@ tucm-22e-0,tucm-22e,0,3,e-cerca-de-calle-47-2,621.2,156,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,4,e-cerca-de-calle-46-1,931.8,234,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,5,e-calle-50-con-carrera-44-1,1275.9,320,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,6,osm-13118664039,1553.0,390,Nuevo Berlín
-tucm-22e-0,tucm-22e,0,7,e-calle-50-cerca-de-transversal-48b-1,1778.7,446,Nuevo Berlín
+tucm-22e-0,tucm-22e,0,7,e-calle-50-cerca-de-avenida-montecarlo-3,1765.9,443,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,8,e-calle-50-con-carrera-39-1,2087.1,524,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,9,e-calle-50-con-carrera-39-2,2396.6,601,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,10,e-calle-50-cerca-de-avenida-montecarlo-1,2727.5,685,Nuevo Berlín
@@ -2726,7 +2726,7 @@ tucm-22e-0,tucm-22e,0,32,e-calle-23-con-glorieta-jose-jaramillo-vallejo-1,9148.3
 tucm-22e-0,tucm-22e,0,33,e-carrera-25-con-calle-19-1,9627.9,2416,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,34,e-carrera-25-con-calle-16-1,9957.1,2499,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,35,i-iglesia-maria-auxiliadora-3,10314.5,2589,Nuevo Berlín
-tucm-22e-0,tucm-22e,0,36,i-casd-3,10613.2,2664,Nuevo Berlín
+tucm-22e-0,tucm-22e,0,36,i-casd-2,10613.2,2664,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,37,e-calle-10-con-carrera-29c-1,10938.1,2745,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,38,e-calle-12-con-carrera-31-1,11261.2,2826,Nuevo Berlín
 tucm-22e-0,tucm-22e,0,39,e-calle-12-con-carrera-32-1,11583.1,2907,Nuevo Berlín
@@ -2761,24 +2761,23 @@ tucm-22e-1,tucm-22e,1,26,e-calle-48-con-carrera-22-1,7129.7,1789,Jardín de la F
 tucm-22e-1,tucm-22e,1,27,e-calle-47-con-carrera-23-2,7377.1,1851,Jardín de la Fachada
 tucm-22e-1,tucm-22e,1,28,e-carrera-25-con-calle-50-1,7624.4,1914,Jardín de la Fachada
 tucm-22e-1,tucm-22e,1,29,e-calle-50-con-carrera-30-2,7926.3,1989,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,30,i-los-naranjos-2,8288.2,2080,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,31,i-los-naranjos-1,8438.5,2118,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,32,e-calle-50-con-carrera-33-1,8698.4,2183,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,33,e-calle-50-cerca-de-avenida-montecarlo-4,9020.8,2264,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,34,e-calle-50-cerca-de-transversal-48b-2,9251.5,2322,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,35,e-calle-50-con-carrera-39-1,9490.2,2382,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,36,e-cerca-de-calle-49-9,9783.2,2455,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,37,e-cerca-de-calle-48-5,10076.2,2529,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,38,e-cerca-de-calle-47-3,10369.2,2602,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,39,e-cerca-de-calle-47-4,10662.2,2676,Jardín de la Fachada
-tucm-22e-1,tucm-22e,1,40,e-jardin-de-la-fachada-1,10955.2,2751,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,30,i-los-naranjos-1,8288.2,2080,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,31,e-calle-50-con-glorieta-juan-de-la-cruz-cardona-1,8573.7,2152,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,32,e-calle-50-con-carrera-30-4,8854.7,2222,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,33,e-calle-50-cerca-de-avenida-montecarlo-2,9084.6,2280,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,34,e-calle-50-con-carrera-39-1,9490.2,2382,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,35,e-cerca-de-calle-49-9,9783.2,2455,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,36,e-cerca-de-calle-48-5,10076.2,2529,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,37,e-cerca-de-calle-47-3,10369.2,2602,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,38,e-cerca-de-calle-47-4,10662.2,2676,Jardín de la Fachada
+tucm-22e-1,tucm-22e,1,39,e-jardin-de-la-fachada-1,10955.2,2751,Jardín de la Fachada
 tucm-22n-0,tucm-22n,0,1,e-jardin-de-la-fachada-1,0.0,0,La Aurora
 tucm-22n-0,tucm-22n,0,2,e-cerca-de-calle-47-1,310.6,69,La Aurora
 tucm-22n-0,tucm-22n,0,3,e-cerca-de-calle-47-2,621.2,139,La Aurora
 tucm-22n-0,tucm-22n,0,4,e-cerca-de-calle-46-1,931.8,208,La Aurora
 tucm-22n-0,tucm-22n,0,5,e-calle-50-con-carrera-44-1,1275.9,285,La Aurora
 tucm-22n-0,tucm-22n,0,6,osm-13118664039,1553.0,347,La Aurora
-tucm-22n-0,tucm-22n,0,7,e-calle-50-cerca-de-transversal-48b-1,1778.7,398,La Aurora
+tucm-22n-0,tucm-22n,0,7,e-calle-50-cerca-de-avenida-montecarlo-3,1765.9,395,La Aurora
 tucm-22n-0,tucm-22n,0,8,e-calle-50-con-carrera-39-1,2087.1,467,La Aurora
 tucm-22n-0,tucm-22n,0,9,e-calle-50-con-carrera-39-2,2396.6,536,La Aurora
 tucm-22n-0,tucm-22n,0,10,e-calle-50-cerca-de-avenida-montecarlo-1,2727.5,610,La Aurora
@@ -2807,11 +2806,11 @@ tucm-22n-0,tucm-22n,0,32,osm-12207058002,8969.7,2006,La Aurora
 tucm-22n-0,tucm-22n,0,33,e-carrera-14-con-calle-4-1,9299.9,2080,La Aurora
 tucm-22n-0,tucm-22n,0,34,osm-5889416155,9630.1,2154,La Aurora
 tucm-22n-0,tucm-22n,0,35,i-parque-fundadores-1,9872.5,2208,La Aurora
-tucm-22n-0,tucm-22n,0,36,e-carrera-14-con-calle-9-norte-4,10258.2,2294,La Aurora
+tucm-22n-0,tucm-22n,0,36,e-carrera-14-con-calle-9-norte-3,10258.2,2294,La Aurora
 tucm-22n-0,tucm-22n,0,37,osm-7229165223,10505.3,2349,La Aurora
 tucm-22n-0,tucm-22n,0,38,i-hospital-san-juan-de-dios-1,10950.1,2449,La Aurora
 tucm-22n-0,tucm-22n,0,39,i-hospital-san-juan-de-dios-3,11333.4,2534,La Aurora
-tucm-22n-0,tucm-22n,0,40,i-hospital-san-juan-de-dios-4,11538.6,2580,La Aurora
+tucm-22n-0,tucm-22n,0,40,i-hospital-san-juan-de-dios-5,11536.9,2580,La Aurora
 tucm-22n-0,tucm-22n,0,41,osm-12156732298,11817.5,2643,La Aurora
 tucm-22n-0,tucm-22n,0,42,e-carrera-14-con-calle-24-norte-1,12139.6,2715,La Aurora
 tucm-22n-0,tucm-22n,0,43,osm-12174059857,12575.3,2812,La Aurora
@@ -2836,7 +2835,7 @@ tucm-22n-1,tucm-22n,1,10,e-carrera-14-con-calle-16-norte-2,3291.2,736,Jardín de
 tucm-22n-1,tucm-22n,1,11,osm-12136791683,3565.8,797,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,12,e-carrera-14-con-calle-10-norte-1,3811.3,852,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,13,e-carrera-14-con-calle-8-norte-2,4095.0,916,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,14,i-parque-fundadores-3,4308.7,964,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,14,i-parque-fundadores-1,4308.7,964,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,15,osm-1394801514,4475.4,1001,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,16,e-carrera-14-con-carrera-13a-5,4723.7,1056,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,17,osm-4538260147,5138.3,1149,Jardín de la Fachada
@@ -2858,17 +2857,16 @@ tucm-22n-1,tucm-22n,1,32,e-calle-48-con-carrera-22-1,9382.2,2098,Jardín de la F
 tucm-22n-1,tucm-22n,1,33,e-calle-47-con-carrera-23-2,9629.5,2153,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,34,e-carrera-25-con-calle-50-1,9876.8,2209,Jardín de la Fachada
 tucm-22n-1,tucm-22n,1,35,e-calle-50-con-carrera-30-2,10178.7,2276,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,36,i-los-naranjos-2,10540.6,2357,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,37,i-los-naranjos-1,10690.9,2391,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,38,e-calle-50-con-carrera-33-1,10950.8,2449,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,39,e-calle-50-cerca-de-avenida-montecarlo-4,11273.2,2521,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,40,e-calle-50-cerca-de-transversal-48b-2,11503.9,2573,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,41,e-calle-50-con-carrera-39-1,11742.7,2626,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,42,e-cerca-de-calle-49-9,12035.7,2692,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,43,e-cerca-de-calle-48-5,12328.6,2757,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,44,e-cerca-de-calle-47-3,12621.6,2823,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,45,e-cerca-de-calle-47-4,12914.6,2888,Jardín de la Fachada
-tucm-22n-1,tucm-22n,1,46,e-jardin-de-la-fachada-1,13207.6,2954,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,36,i-los-naranjos-1,10540.6,2357,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,37,e-calle-50-con-glorieta-juan-de-la-cruz-cardona-1,10826.1,2421,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,38,e-calle-50-con-carrera-30-4,11107.1,2484,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,39,e-calle-50-cerca-de-avenida-montecarlo-2,11337.0,2535,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,40,e-calle-50-con-carrera-39-1,11742.7,2626,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,41,e-cerca-de-calle-49-9,12035.7,2692,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,42,e-cerca-de-calle-48-5,12328.6,2757,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,43,e-cerca-de-calle-47-3,12621.6,2823,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,44,e-cerca-de-calle-47-4,12914.6,2888,Jardín de la Fachada
+tucm-22n-1,tucm-22n,1,45,e-jardin-de-la-fachada-1,13207.6,2954,Jardín de la Fachada
 tucm-29-0,tucm-29,0,1,e-ciudadela-simon-bolivar-4,0.0,0,El Silencio
 tucm-29-0,tucm-29,0,2,e-carrera-12-cerca-de-carrera-11-3,208.4,51,El Silencio
 tucm-29-0,tucm-29,0,3,e-carrera-12-con-carrera-11-3,511.2,124,El Silencio
@@ -2877,7 +2875,7 @@ tucm-29-0,tucm-29,0,5,e-carrera-11-con-carrera-12-1,1179.3,286,El Silencio
 tucm-29-0,tucm-29,0,6,e-carrera-11-cerca-de-carrera-9-1,1394.6,338,El Silencio
 tucm-29-0,tucm-29,0,7,e-carrera-11-con-calle-55-4,1596.7,387,El Silencio
 tucm-29-0,tucm-29,0,8,e-carrera-13-con-calle-53a-1,1807.5,439,El Silencio
-tucm-29-0,tucm-29,0,9,e-calle-50-cerca-de-calle-51-5,2089.7,507,El Silencio
+tucm-29-0,tucm-29,0,9,e-calle-50-cerca-de-carrera-15-1,2089.7,507,El Silencio
 tucm-29-0,tucm-29,0,10,e-calle-50-con-carrera-18-1,2498.5,606,El Silencio
 tucm-29-0,tucm-29,0,11,osm-5394536996,2745.6,666,El Silencio
 tucm-29-0,tucm-29,0,12,e-carrera-18-con-calle-41-2,3085.4,749,El Silencio
@@ -2933,7 +2931,7 @@ tucm-29-1,tucm-29,1,27,e-calle-51-con-carrera-15-2,7858.7,1907,Ciudadela Simón 
 tucm-29-1,tucm-29,1,28,e-calle-54-con-carrera-13-1,8125.8,1972,Ciudadela Simón Bolívar
 tucm-29-1,tucm-29,1,29,e-carrera-11-con-calle-55-3,8479.2,2057,Ciudadela Simón Bolívar
 tucm-29-1,tucm-29,1,30,e-carrera-11-cerca-de-carrera-9-2,8804.5,2136,Ciudadela Simón Bolívar
-tucm-29-1,tucm-29,1,31,e-cerca-de-carrera-13-5,9129.9,2215,Ciudadela Simón Bolívar
+tucm-29-1,tucm-29,1,31,e-cerca-de-carrera-13-4,9129.9,2215,Ciudadela Simón Bolívar
 tucm-29-1,tucm-29,1,32,e-cerca-de-carrera-12-3,9455.2,2294,Ciudadela Simón Bolívar
 tucm-29-1,tucm-29,1,33,e-carrera-12-con-carrera-11-2,9673.9,2347,Ciudadela Simón Bolívar
 tucm-29-1,tucm-29,1,34,e-ciudadela-simon-bolivar-4,10105.9,2453,Ciudadela Simón Bolívar
@@ -3026,8 +3024,8 @@ tucm-34-1,tucm-34,1,38,e-calle-48-con-carrera-22-1,11145.1,2399,Villa Alejandra
 tucm-34-1,tucm-34,1,39,e-calle-47-con-carrera-23-2,11392.4,2453,Villa Alejandra
 tucm-34-1,tucm-34,1,40,e-carrera-25-con-calle-50-1,11639.7,2506,Villa Alejandra
 tucm-34-1,tucm-34,1,41,e-calle-50-con-carrera-30-2,11941.6,2571,Villa Alejandra
-tucm-34-1,tucm-34,1,42,i-los-naranjos-2,12303.5,2649,Villa Alejandra
-tucm-34-1,tucm-34,1,43,i-los-naranjos-1,12453.8,2681,Villa Alejandra
-tucm-34-1,tucm-34,1,44,e-calle-50-con-carrera-33-1,12713.7,2737,Villa Alejandra
-tucm-34-1,tucm-34,1,45,e-calle-50-cerca-de-avenida-montecarlo-4,13036.1,2806,Villa Alejandra
+tucm-34-1,tucm-34,1,42,i-los-naranjos-1,12303.5,2649,Villa Alejandra
+tucm-34-1,tucm-34,1,43,e-calle-50-con-glorieta-juan-de-la-cruz-cardona-1,12589.0,2710,Villa Alejandra
+tucm-34-1,tucm-34,1,44,e-calle-50-con-carrera-30-4,12870.0,2771,Villa Alejandra
+tucm-34-1,tucm-34,1,45,e-calle-50-cerca-de-avenida-montecarlo-2,13099.9,2820,Villa Alejandra
 tucm-34-1,tucm-34,1,46,e-villa-alejandra-1,13335.8,2872,Villa Alejandra
