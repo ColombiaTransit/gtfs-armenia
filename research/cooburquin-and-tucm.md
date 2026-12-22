@@ -6,7 +6,13 @@ Checked in December 2026.
 
 https://www.cooburquin.com/tabla.html lists the urban routes 8, 10, 11, 12, 13, 14, 15, 16 (Villa Liliana and Simón Bolívar), 17, 23, 26, 27, 38 and Expresa. Each has the streets of the outward and return trip and a map, but no headways or hours. In the centre, buses run north on Carrera 18 and south on Carrera 19.
 
-The website also has route 21 to Calarcá and 30 to Circasia. No headways were found for them.
+Routes 21 (Calarcá - Parque Los Aborígenes) and 30 (Armenia bus terminal - Circasia) have [their own page](https://www.cooburquin.com/tabla_rutas_calarca_circasia.html), with streets only. The [Ficha Básica Municipal 2022](https://observatorio.quindio.gov.co/images/fichas_basicas_municipales/Armenia/Fichas/Armenia_FBM_2022_.pdf) (pages 126-129, data of the bus terminal, 2021) gives departures per day, the same on working days and holidays:
+
+| Company | Destination | Departures |
+|---|---|---|
+| Cooburquin | Calarcá | 71 |
+| Cooburquin | Circasia | 14 |
+| BASA | La Tebaida | 45 |
 
 The map of the Expresa shows a direct line on Avenida Bolívar. The street list goes via Avenida Ancízar López and Avenida Centenario instead, like the BASA Expresa Simón Bolívar. The feed follows the street list.
 

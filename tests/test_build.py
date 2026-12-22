@@ -25,7 +25,7 @@ class FeedTests(unittest.TestCase):
             cls.patterns[r["pattern_id"]].append((r["stop_id"], float(r["shape_dist_traveled"])))
 
     def test_counts(self):
-        self.assertEqual((len(self.t["routes"]), len(self.patterns), len(self.lines)), (41, 61, 61))
+        self.assertEqual((len(self.t["routes"]), len(self.patterns), len(self.lines)), (43, 65, 65))
         self.assertEqual({s["stop_id"] for s in self.t["stop_times"]}, set(self.stops))
         for pid, stops in self.patterns.items():
             self.assertGreaterEqual(len(stops), 15, pid)
@@ -61,6 +61,32 @@ class FeedTests(unittest.TestCase):
                 self.assertLess(dist(self.stops[ends[1][-1][0]], self.stops[ends[0][0][0]]), 900, rid)
         for pid, stops in self.patterns.items():
             self.assertTrue(all(x[0] != y[0] for x, y in zip(stops, stops[1:])), pid)
+
+    def test_buses_follow_the_one_way_streets_in_the_centre(self):
+        # Carrera 18 runs north-east, Carrera 19 (Avenida Guillermo León Valencia) south-west.
+        streets = [((4.53366, -75.67618), (4.53804, -75.67132), 1), ((4.53419, -75.67665), (4.53854, -75.67180), -1)]
+        seen = 0
+        for pid, line in self.lines.items():
+            for p, q in zip(line, line[1:]):
+                m = ((p[1] + q[1]) / 2, (p[2] + q[2]) / 2)
+                for a, c, way in streets:
+                    d = ((c[0] - a[0]) / dist(a, c), (c[1] - a[1]) / dist(a, c))
+                    along = (m[0] - a[0]) * 110580 * d[0] * 110580 + (m[1] - a[1]) * 110890 * d[1] * 110890
+                    across = abs((m[0] - a[0]) * 110580 * d[1] * 110890 - (m[1] - a[1]) * 110890 * d[0] * 110580)
+                    move = (q[1] - p[1]) * 110580 * d[0] * 110580 + (q[2] - p[2]) * 110890 * d[1] * 110890
+                    if 30 < along < dist(a, c) - 30 and across < 20 and abs(move) > 25:
+                        seen += 1
+                        self.assertGreater(move * way, 0, (pid, m))
+        self.assertGreater(seen, 100)
+
+    def test_no_line_uses_the_closed_road(self):
+        # Carrera 19 near Coliseo del Café is closed to buses until about August 2027.
+        a, c = (4.54511, -75.66624), (4.54629, -75.66669)
+        for pid, line in self.lines.items():
+            for p, q in zip(line, line[1:]):
+                for f in (0, .25, .5, .75):
+                    m = (p[1] + f * (q[1] - p[1]), p[2] + f * (q[2] - p[2]))
+                    self.assertGreater(min(dist(m, a), dist(m, c)), 25, pid)
 
     def test_public_names(self):
         for s in self.t["stops"]:
