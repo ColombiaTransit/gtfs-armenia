@@ -1,0 +1,22 @@
+operator,route,departures_weekday,departures_saturday,departures_holiday,round_trip_minutes,km_total_weekday
+Cooburquin,8,85,85,39,79,1624.35
+Cooburquin,10,133,133,74,71,2312.87
+Cooburquin,11,50,50,23,72,876
+Cooburquin,12,73,73,50,111,2518.5
+Cooburquin,13,55,55,20,57,782.65
+Cooburquin,14,51,51,18,73,1097.52
+Cooburquin,15,52,52,17,77,996.32
+Cooburquin,16 Villa Liliana,101,101,55,67,1627.11
+Cooburquin,16 Simón Bolívar,105,105,57,79,2059.05
+Cooburquin,17,38,38,19,57,450.68
+Cooburquin,23,94,94,56,80,2274.8
+Cooburquin,26,101,101,30,95,2372.49
+Cooburquin,27,119,119,58,108,3356.99
+Cooburquin,38,68,68,39,79,1302.2
+Cooburquin,Expresa Simón Bolívar,14,14,8,109,
+TUCM,19,67,56,27,104,1594.6
+TUCM,20,48,54,28,99,1089.6
+TUCM,22E,45,36,28,97,1075.5
+TUCM,22N,92,73,34,106,2438
+TUCM,29,48,25,22,81,1041.6
+TUCM,34,63,46,25,101,1499.4

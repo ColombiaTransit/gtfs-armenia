@@ -56,3 +56,7 @@ Computed against OSM way 29230366, using pinned artifact 16550516585 (terminal-o
 Locality node 703492500 was imported from OCHA Colombia 2010 and bears a fixme requesting review. It does not confirm the terminal. The September 24, 2026 municipal road rehabilitation report corroborates the corridor (https://www.armenia.gov.co/?p=14721&start=516), not the turn. No exact public departure timetable surfaced in the targeted search. The 2024–2027 El Caimo development plan requests additional frequency, not an adopted timetable. Keep the four 2023 programmed runs / 120-minute cycle separate from unknown departure times.
 
 **Disposition:** retain the existing 40.749 km research-only candidate. Do not select an unverified private turn or infer departures. Reopen when the operator or municipal authority supplies the terminal location, access permission/turn maneuver, exact dispatches and day types, or independently verifiable evidence. Two unique proximity stop candidates and three ambiguous candidates remain, none operationally verified.
+
+## Search of 22 December 2026
+
+No departure times were found. Checked: the BASA website, the municipal profiles of 2011, 2014, 2018, 2022 and 2024, the mobility plan, the El Caimo plans of 2020-2023 and 2024-2027, and local news. The plan of 2024-2027 asks TINTO for more frequent service to the veredas El Caimo and Cristales, but gives no times. The route stays out of the feed until BASA gives the four departure times and the place where the bus turns round.

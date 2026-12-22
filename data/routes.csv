@@ -1,0 +1,44 @@
+route_id,agency_id,short_name,name,color
+basa-1,basa,1,Guaduales de la Villa - Oro Negro,FF0000
+basa-2,basa,2,El Caimo - Hospital San Juan de Dios,2D51E3
+basa-3,basa,3,Rojas Pinilla - Centro de Convenciones,75E32D
+basa-4,basa,4,Puerto Espejo - Hospital San Juan de Dios,041861
+basa-5,basa,5,Los Quindos - Hospital San Juan de Dios,13C6F6
+basa-6,basa,6,Bosques de Gibraltar - Colegio San Luis Rey,F6137D
+basa-7,basa,7,Ciudadela Simón Bolívar - Hospital San Juan de Dios,F68C13
+basa-9,basa,9,Cicolsa - Proviteq,F0E10F
+basa-18,basa,18,Bosques de Gibraltar - Oro Negro,804000
+basa-24,basa,24,Calarcá - Armenia por Avenida Bolívar,7C7B7A
+basa-25,basa,25,Calarcá - Ciudad Milagro por Avenida Centenario,7FFFD4
+basa-28,basa,28,Mercedes del Norte - Portal de Pinares,228B22
+basa-31,basa,31,Guaduales de la Villa - Hospital San Juan de Dios,FA8072
+basa-32,basa,32,Ciudad Milagro - Hospital San Juan de Dios,4A235A
+basa-33,basa,33,La Tebaida - Terminal de Transportes,8B0000
+basa-35,basa,35,Entre Verdes - Hospital San Juan de Dios,B7950B
+basa-36,basa,36,Puerto Espejo - Glorieta Vásquez Cobo,DEB887
+basa-37,basa,37,La Patria - Ciudad Milagro,6495ED
+basa-expresa-simon-bolivar,basa,Expresa,Ciudadela Simón Bolívar - Centro de Convenciones,D87093
+basa-expresa-gibraltar,basa,Expresa,Bosques de Gibraltar - Avenida Centenario,D87093
+cooburquin-8,cooburquin,8,Brasilia Nueva - Universidad Antonio Nariño,
+cooburquin-10,cooburquin,10,Las Colinas - Hospital San Juan de Dios,
+cooburquin-11,cooburquin,11,La Pavona - La Miranda,
+cooburquin-12,cooburquin,12,La Cecilia - Universidad Antonio Nariño,
+cooburquin-13,cooburquin,13,Arco Iris - María Cristina,
+cooburquin-14,cooburquin,14,Arco Iris - Universidad Antonio Nariño,
+cooburquin-15,cooburquin,15,Villa Liliana - El Limonar,
+cooburquin-16-villa-liliana,cooburquin,16,Villa Liliana - Hospital San Juan de Dios,
+cooburquin-16-simon-bolivar,cooburquin,16,Ciudadela Simón Bolívar - Hospital San Juan de Dios,
+cooburquin-17,cooburquin,17,La Pavona - Terminal de Transportes,
+cooburquin-23,cooburquin,23,La Pavona - Universidad Antonio Nariño,
+cooburquin-26,cooburquin,26,Arco Iris - SENA Construcción,
+cooburquin-27,cooburquin,27,La Cecilia - Universidad Antonio Nariño,
+cooburquin-38,cooburquin,38,El Limonar - Universidad Antonio Nariño,
+cooburquin-21,cooburquin,21,Calarcá - Parque de las Américas - Parque Los Aborígenes,
+cooburquin-30,cooburquin,30,Terminal de Transportes - Circasia,
+cooburquin-expresa,cooburquin,Expresa,Ciudadela Simón Bolívar - Centro de Convenciones,
+tucm-19,tucm,19,La Cecilia - El Centenario,
+tucm-20,tucm,20,Bosques de Gibraltar - Hospital San Juan de Dios,
+tucm-22e,tucm,22E,Jardín de la Fachada - Nuevo Berlín,
+tucm-22n,tucm,22N,Jardín de la Fachada - La Aurora,
+tucm-29,tucm,29,Ciudadela Simón Bolívar - El Silencio,
+tucm-34,tucm,34,Villa Alejandra - Entre Verdes,
