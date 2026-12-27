@@ -19,6 +19,8 @@ This writes `build/gtfs-armenia.zip` from the tables in `data/`. The calendar co
 
 ## Research
 
+- [BASA realtime / GTFS-RT investigation (27 December 2026)](research/basa-realtime-2026-12-27.md) and [aggregate audit](research/basa-realtime-audit-2026-12-27.json)
+
 - [Cooburquin and TUCM routes](research/cooburquin-and-tucm.md) and their [departures and run times in 2023](research/cooburquin-tucm-operating-parameters-2023.csv)
 - BASA: [departures and run times in 2023](research/basa-operating-parameters-2023.csv), [headways of 2012](research/basa-frequencies-2012.csv), [Calarcá routes on its website](research/basa-website-route-descriptions.md) and [the two Expresa variants](research/expresa-variants.md)
 - [Detours near Coliseo del Café](research/detours-2026.md)
