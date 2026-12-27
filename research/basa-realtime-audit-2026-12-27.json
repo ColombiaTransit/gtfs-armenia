@@ -1,0 +1,298 @@
+{
+  "ambiguous_vehicle_routes": {
+    "RUTA_EXPRESA": [
+      "basa-expresa-simon-bolivar",
+      "basa-expresa-gibraltar"
+    ]
+  },
+  "capture_utc": "2026-12-27T08:19:59.257932+00:00",
+  "catalog_active_flags": 21,
+  "catalog_rows": 21,
+  "comparison": {
+    "coordinate_pairs_changed": 6,
+    "matched_unique_keys": 194,
+    "timestamps_advanced": 20
+  },
+  "crosswalk": [
+    {
+      "geometry_group": "1",
+      "geometry_points": 591,
+      "gtfs_route_id": "basa-1",
+      "label": "R1",
+      "vehicle_route_key": "RUTA_1"
+    },
+    {
+      "geometry_group": "2",
+      "geometry_points": 801,
+      "gtfs_route_id": "basa-2",
+      "label": "R2",
+      "vehicle_route_key": "RUTA_2"
+    },
+    {
+      "geometry_group": "3",
+      "geometry_points": 244,
+      "gtfs_route_id": "basa-3",
+      "label": "R3",
+      "vehicle_route_key": "RUTA_3"
+    },
+    {
+      "geometry_group": "4",
+      "geometry_points": 738,
+      "gtfs_route_id": "basa-4",
+      "label": "R4",
+      "vehicle_route_key": "RUTA_4"
+    },
+    {
+      "geometry_group": "5",
+      "geometry_points": 479,
+      "gtfs_route_id": "basa-5",
+      "label": "R5",
+      "vehicle_route_key": "RUTA_5"
+    },
+    {
+      "geometry_group": "6",
+      "geometry_points": 542,
+      "gtfs_route_id": "basa-6",
+      "label": "R6",
+      "vehicle_route_key": "RUTA_6"
+    },
+    {
+      "geometry_group": "7",
+      "geometry_points": 477,
+      "gtfs_route_id": "basa-7",
+      "label": "R7",
+      "vehicle_route_key": "RUTA_7"
+    },
+    {
+      "geometry_group": "9",
+      "geometry_points": 1285,
+      "gtfs_route_id": "basa-9",
+      "label": "R9",
+      "vehicle_route_key": "RUTA_9"
+    },
+    {
+      "geometry_group": "18",
+      "geometry_points": 352,
+      "gtfs_route_id": "basa-18",
+      "label": "R18",
+      "vehicle_route_key": "RUTA_18"
+    },
+    {
+      "geometry_group": "24",
+      "geometry_points": 245,
+      "gtfs_route_id": "basa-24",
+      "label": "R24",
+      "vehicle_route_key": "RUTA_24"
+    },
+    {
+      "geometry_group": "25",
+      "geometry_points": 347,
+      "gtfs_route_id": "basa-25",
+      "label": "R25",
+      "vehicle_route_key": "RUTA_25"
+    },
+    {
+      "geometry_group": "28",
+      "geometry_points": 656,
+      "gtfs_route_id": "basa-28",
+      "label": "R28",
+      "vehicle_route_key": "RUTA_28"
+    },
+    {
+      "geometry_group": "31",
+      "geometry_points": 652,
+      "gtfs_route_id": "basa-31",
+      "label": "R31",
+      "vehicle_route_key": "RUTA_31"
+    },
+    {
+      "geometry_group": "32",
+      "geometry_points": 688,
+      "gtfs_route_id": "basa-32",
+      "label": "R32",
+      "vehicle_route_key": "RUTA_32"
+    },
+    {
+      "geometry_group": "33",
+      "geometry_points": 155,
+      "gtfs_route_id": "basa-33",
+      "label": "R33",
+      "vehicle_route_key": "RUTA_33"
+    },
+    {
+      "geometry_group": "35",
+      "geometry_points": 456,
+      "gtfs_route_id": "basa-35",
+      "label": "R35",
+      "vehicle_route_key": "RUTA_35"
+    },
+    {
+      "geometry_group": "36",
+      "geometry_points": 433,
+      "gtfs_route_id": "basa-36",
+      "label": "R36",
+      "vehicle_route_key": "RUTA_36"
+    },
+    {
+      "geometry_group": "37",
+      "geometry_points": 316,
+      "gtfs_route_id": "basa-37",
+      "label": "R37",
+      "vehicle_route_key": "RUTA_37"
+    },
+    {
+      "geometry_group": "Expresa",
+      "geometry_points": 285,
+      "gtfs_route_id": "basa-expresa-simon-bolivar",
+      "label": "R-EXPRESA",
+      "vehicle_route_key": "RUTA_EXPRESA"
+    },
+    {
+      "geometry_group": "Expresa Gib",
+      "geometry_points": 365,
+      "gtfs_route_id": "basa-expresa-gibraltar",
+      "label": "R-EXP-GIB",
+      "vehicle_route_key": "RUTA_EXPRESA"
+    },
+    {
+      "geometry_group": "PORTUGALITO",
+      "geometry_points": 0,
+      "gtfs_route_id": null,
+      "label": "R-PORTUGALITO",
+      "vehicle_route_key": "PORTUGALITO"
+    }
+  ],
+  "first": {
+    "assigned": 6,
+    "assigned_fresh_90s": 0,
+    "assigned_ignition_on": 0,
+    "distinct_movil": 189,
+    "distinct_source_vehicle_keys": 194,
+    "freshness_seconds": {
+      "300": 31,
+      "3600": 144,
+      "86400": 149,
+      "90": 15,
+      "900": 101
+    },
+    "future_timestamps": 0,
+    "ignition_counts": {
+      "APAGADO": 187,
+      "ENCENDIDO": 7
+    },
+    "parsed_timestamps": 194,
+    "records": 194,
+    "route_counts": {
+      "RUTA_18": 2,
+      "RUTA_2": 1,
+      "RUTA_25": 1,
+      "RUTA_35": 1,
+      "RUTA_4": 1,
+      "SIN RUTA": 188
+    },
+    "state_counts": {
+      "1": 194
+    }
+  },
+  "geometry_group_counts": {
+    "1": 591,
+    "18": 352,
+    "2": 801,
+    "24": 245,
+    "25": 347,
+    "28": 656,
+    "3": 244,
+    "31": 652,
+    "32": 688,
+    "33": 155,
+    "35": 456,
+    "36": 433,
+    "37": 316,
+    "4": 738,
+    "5": 479,
+    "6": 542,
+    "7": 477,
+    "88": 1,
+    "9": 1285,
+    "Expresa": 285,
+    "Expresa Gib": 365,
+    "SETP 01": 952,
+    "SETP 02": 1102,
+    "SETP 03": 510,
+    "SETP 06": 715,
+    "SETP 08": 446,
+    "SETP 09": 1138,
+    "SETP 10": 676,
+    "SETP 29": 427,
+    "SETP 38": 723,
+    "SETP 39": 758,
+    "SETP 40": 871,
+    "SETP 42": 819,
+    "SETP 43": 724,
+    "SETP 44": 1408,
+    "SETP 45": 895,
+    "SETP 46": 403,
+    "SETP 50": 689
+  },
+  "geometry_total_points": 23364,
+  "messages_disabled_with_text": 2,
+  "messages_enabled": 0,
+  "repeat": {
+    "assigned": 6,
+    "assigned_fresh_90s": 0,
+    "assigned_ignition_on": 0,
+    "distinct_movil": 189,
+    "distinct_source_vehicle_keys": 194,
+    "freshness_seconds": {
+      "300": 37,
+      "3600": 144,
+      "86400": 149,
+      "90": 20,
+      "900": 106
+    },
+    "future_timestamps": 0,
+    "ignition_counts": {
+      "APAGADO": 187,
+      "ENCENDIDO": 7
+    },
+    "parsed_timestamps": 194,
+    "records": 194,
+    "route_counts": {
+      "RUTA_18": 2,
+      "RUTA_2": 1,
+      "RUTA_25": 1,
+      "RUTA_35": 1,
+      "RUTA_4": 1,
+      "SIN RUTA": 188
+    },
+    "state_counts": {
+      "1": 194
+    }
+  },
+  "repeat_utc": "2026-12-27T08:20:44.166432+00:00",
+  "source_timestamp_zone_assumption": "America/Bogota",
+  "static": {
+    "feed_info": [
+      {
+        "feed_contact_url": "https://github.com/ColombiaTransit/gtfs-armenia/issues",
+        "feed_end_date": "20270321",
+        "feed_lang": "es",
+        "feed_publisher_name": "ColombiaTransit",
+        "feed_publisher_url": "https://colombiatransit.co",
+        "feed_start_date": "20261222",
+        "feed_version": "20261222"
+      }
+    ],
+    "frequency_exact_times": {
+      "0": 195
+    },
+    "mapped_route_count": 20,
+    "routes": 43,
+    "routes_by_agency": {
+      "basa": 20,
+      "cooburquin": 17,
+      "tucm": 6
+    },
+    "trips": 195
+  }
+}
