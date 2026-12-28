@@ -117,8 +117,26 @@ class FeedTests(unittest.TestCase):
             self.assertLess(f["start_time"], f["end_time"])
             self.assertGreaterEqual(f["start_time"], last.get(f["trip_id"], ""))
             last[f["trip_id"]] = f["end_time"]
-        added = {r["date"] for r in self.t["calendar_dates"] if r["exception_type"] == 1}
+        added = {r["date"] for r in self.t["calendar_dates"] if r["exception_type"] == 1 and r["service_id"] == "sunday"}
         self.assertEqual(added, {"20261225", "20270101", "20270111"})
+
+    def test_one_fare_per_day(self):
+        def fare(day, t=self.t):
+            on = {r["service_id"] for r in t["calendar_dates"] if r["date"] == day}
+            groups = {r["timeframe_group_id"] for r in t["timeframes"] if r["service_id"] in on}
+            ids = [r["fare_product_id"] for r in t["fare_leg_rules"] if r["from_timeframe_group_id"] in groups]
+            return [r["amount"].removesuffix(".00") for r in t["fare_products"] if r["fare_product_id"] in ids]
+        for day, amount in {"20261222": "3200", "20261225": "3300", "20261227": "3300", "20261231": "3200", "20270101": "3300",
+                            "20270102": "3500", "20270103": "3600", "20270111": "3600", "20270112": "3500"}.items():
+            self.assertEqual(fare(day), [amount], day)
+        later = b.build(date(2027, 2, 1))
+        self.assertEqual({r["amount"] for r in later["fare_products"]}, {"3500.00", "3600.00"})
+        for t in (self.t, later):
+            days = [r["date"] for r in t["calendar_dates"] if r["service_id"].startswith("fare-")]
+            self.assertEqual(len(days), len(set(days)))
+        with_fare = {r["route_id"] for r in self.t["route_networks"]}
+        self.assertEqual(len(with_fare), 38)
+        self.assertNotIn("basa-24", with_fare)
 
 
 if __name__ == "__main__":

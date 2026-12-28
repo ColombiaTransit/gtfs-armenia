@@ -45,8 +45,11 @@ Valid from {day(info['feed_start_date'])} to {day(info['feed_end_date'])}. {len(
 - **TUCM headways and hours on weekdays:** the [route page of the operator](https://tucm.com.co/rutas/), read in December 2026.
 - **Detours near Coliseo del Café:** Carrera 19 is closed to buses for the construction of an underpass, planned until August 2027. The feed follows the [detours of the city](https://www.armenia.gov.co/conozca-los-cambios-en-las-rutas-de-bus-por-cierre-total-en-sector-del-coliseo) of 10 August 2026.
 
+- **Fares inside the municipality:** COP 3,500, and COP 3,600 on Sundays and public holidays, from 2 January 2027 ([Decreto 380 de 2026](https://www.alerta.com.co/bolsillo/armenia-aumento-tarifas-taxi-bus-enero-2027-257253), read in the press). Until then COP 3,200 and 3,300.
+
 ## Assumptions
 
+- **Fares:** every boarding pays again, because no transfer discount was found. El Caimo (BASA 2) is taken to have the municipal fare.
 - **Headways of Cooburquin and most BASA routes:** the departures per day in the mobility plan of 2023, spread evenly between 05:30 and 21:30. In reality buses run more often in the rush hour and less often in the evening. The plan gives Cooburquin separate numbers for Saturdays and holidays. For BASA it gives one number, so Saturday is the same as a weekday and Sunday has half the service.
 - **BASA 33, Cooburquin 21 and Cooburquin 30:** 45, 71 and 14 departures per day according to the bus terminal in 2021, on all days, spread evenly from 05:30 to 21:30. A bus to Circasia that leaves only every 69 minutes can be far from the time in a journey planner.
 - **BASA 24 and 25:** no source gives a headway. The values of 12 and 20 minutes are estimates.
@@ -60,7 +63,7 @@ Valid from {day(info['feed_start_date'])} to {day(info['feed_end_date'])}. {len(
 **Not included:**
 - **BASA Portugalito.** It has only four departures a day and the departure times are not known. A guess could leave passengers waiting for hours.
 - **Extra trips to SENA Agropecuario, Pantanillo and San Juan**, because their times and streets are not known, and other companies between Armenia and nearby towns.
-- **Fares.**
+- **Fares of the routes to other municipalities:** BASA 24, 25 and 33 and Cooburquin 21 and 30.
 
 Corrections are welcome as an [issue](https://github.com/ColombiaTransit/gtfs-armenia/issues), in Spanish or English. [PROVENANCE.md](https://github.com/ColombiaTransit/gtfs-armenia/blob/main/data/PROVENANCE.md) describes how the data was made.
 

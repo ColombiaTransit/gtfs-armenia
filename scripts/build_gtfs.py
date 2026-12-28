@@ -22,6 +22,8 @@ AGENCIES = {
     "cooburquin": ("Cooburquin", "https://www.cooburquin.com/"),
     "tucm": ("TUCM", "https://tucm.com.co/rutas/"),
 }
+# Routes to other municipalities have fares of their own, which are not in the feed.
+INTERMUNICIPAL = {"basa-24", "basa-25", "basa-33", "cooburquin-21", "cooburquin-30"}
 NOTE = "Paraderos, frecuencia y horas de paso aproximados."
 DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 SERVICES = {"weekday": (1, 1, 1, 1, 1, 0, 0), "saturday": (0, 0, 0, 0, 0, 1, 0), "sunday": (0, 0, 0, 0, 0, 0, 1)}
@@ -49,6 +51,32 @@ def end_date(start, months):
     return date(year, month + 1, min(start.day, calendar.monthrange(year, month + 1)[1])) - timedelta(days=1)
 
 
+def add_fares(t, start, end, sundays, routes):
+    """Fares v2: one flat fare per boarding, with a surcharge on Sundays and public holidays.
+
+    A new decree starts on a date, so every fare gets its own calendar dates through a timeframe.
+    """
+    if INTERMUNICIPAL - set(routes):
+        raise ValueError("Unknown intermunicipal route")
+    t["networks"].append(dict(network_id="municipal", network_name="Transporte público colectivo de Armenia"))
+    t["route_networks"] += [dict(network_id="municipal", route_id=rid) for rid in routes if rid not in INTERMUNICIPAL]
+    tariffs = [(date.fromisoformat(r["valid_from"]), r) for r in read("fares")]
+    if tariffs != sorted(tariffs, key=lambda x: x[0]) or tariffs[0][0] > start:
+        raise ValueError("fares.csv must be sorted and cover the start date")
+    days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    for i, (first, r) in enumerate(tariffs):
+        until = tariffs[i + 1][0] if i + 1 < len(tariffs) else date.max
+        for kind, name in (("ordinary", "Pasaje"), ("sunday_holiday", "Pasaje dominical o festivo")):
+            dates = [d for d in days if first <= d < until and (d in sundays) == (kind == "sunday_holiday")]
+            if not dates:
+                continue
+            fid = f"{kind}-{first.year}"
+            t["calendar_dates"] += [dict(service_id=f"fare-{fid}", date=d.strftime("%Y%m%d"), exception_type=1) for d in dates]
+            t["timeframes"].append(dict(timeframe_group_id=fid, start_time="00:00:00", end_time="24:00:00", service_id=f"fare-{fid}"))
+            t["fare_products"].append(dict(fare_product_id=fid, fare_product_name=name, amount=f"{int(r[kind])}.00", currency="COP"))
+            t["fare_leg_rules"].append(dict(network_id="municipal", from_timeframe_group_id=fid, fare_product_id=fid))
+
+
 def build(start):
     end = end_date(start, MONTHS)
     code = lambda d: d.strftime("%Y%m%d")
@@ -74,10 +102,13 @@ def build(start):
                                 shape_pt_sequence=r["sequence"], shape_dist_traveled=r["shape_dist_traveled"]))
     for name, days in SERVICES.items():
         t["calendar"].append(dict(service_id=name, **dict(zip(DAY_NAMES, days)), start_date=code(start), end_date=code(end)))
-    for day in sorted(holidays.country_holidays("CO", years=range(start.year, end.year + 1))):
+    festivos = holidays.country_holidays("CO", years=range(start.year, end.year + 1))
+    for day in sorted(festivos):
         if start <= day <= end and day.weekday() != 6:
             t["calendar_dates"].append(dict(service_id="saturday" if day.weekday() == 5 else "weekday", date=code(day), exception_type=2))
             t["calendar_dates"].append(dict(service_id="sunday", date=code(day), exception_type=1))
+    span = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    add_fares(t, start, end, {d for d in span if d.weekday() == 6 or d in festivos}, routes)
 
     for pid, stops in patterns.items():
         rid, loop = stops[0]["route_id"], stops[0]["headsign"] != stops[-1]["headsign"]

@@ -17,6 +17,7 @@ Made on 22 December 2026 from:
 | `patterns.csv` | Stop order per pattern, with the distance along the line in metres, the run time in seconds and the headsign from that stop |
 | `shapes.csv` | Route lines |
 | `service.csv` | Service hours and headway per pattern and day type |
+| `fares.csv` | Fare per boarding inside the municipality, from the date of each decree, with the source. Add a row for a new decree |
 
 ## How it was made
 
